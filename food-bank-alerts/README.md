@@ -26,11 +26,10 @@ Partners and the distribution calendar are optional.
 
 **Out:** one Excel file covering only the orders the warehouse processes next. The sample snapshot is Friday morning, so that's orders due Mon Dec 14–Tue Dec 15. Partners can still change these orders, and the warehouse processes each order 48 hours ahead. The checks still read the whole week, so a "freezer is full" note is compared with every frozen case that pantry has coming.
 
-| Tab | What's on it | Who uses it |
+| Tab | One row is | Who uses it |
 |---|---|---|
-| **1. Decide today** | 9 rows, one decision each: freezer clashes, short items, stock held off the portal, and a cancel request made on the wrong order. | Facilitator and warehouse lead, 5 minutes |
-| **2. Emails to approve** | 36 drafts, in English or Spanish, only for pantries that need to answer something. Each has a one-line "why we're writing" and an automatic number check, plus Approve/Edit/Skip and Told? columns. | Facilitator |
-| **3. Warehouse** | Frozen cases to hold (after asking the pantry), "keep 4 of 10" proposals for short items, held stock to post, and comment requests turned into order lines. | Warehouse lead, printed |
+| **1. Pantries to contact** | A pantry with an order due in the next 2 business days. Shows Type (Reply needed or Heads-up), what to ask, a drafted email under 70 words in English or Spanish, and a Status (Review, Check numbers, Approved, Sent, Replied). | Programs Facilitator |
+| **2. Warehouse changes** | At the top, the 4 short items and a suggested split. Below, one proposed order change each: hold frozen cases, add a requested line, swap, or remove. Each row pulls the pantry's Status from tab 1, so the warehouse acts once the pantry replies. | Warehouse lead, one printed page |
 
 **Alerts it raises**
 
@@ -44,7 +43,7 @@ Partners and the distribution calendar are optional.
 | B2 | **In the warehouse, not on the portal** | Eggs: the portal shows 83, the warehouse has 141, and open orders ask for 97. |
 | B3 | Confirmed cuts after processing | Replay only in the sample. |
 
-On the sample snapshot (Fri Dec 11), there are 153 open orders across 65 pantries. 47 pantries have an alert on an order due by Tue Dec 15, and 36 of them need to answer a question. The window is a setting: `--window 2` business days.
+On the sample snapshot (Fri Dec 11), there are 153 open orders across 65 pantries. 47 pantries have an order due by Tue Dec 15 that may change: 36 need to answer a question, and 11 get a heads-up about a likely cut. The window is a setting: `--window 2` business days.
 
 ## How to try it
 
@@ -73,7 +72,7 @@ python alerts.py prepare --data ../data --work out
 **Works today:** the full run on the sample exports.
 - **Accuracy test:** on past orders, warehouse staff hand-keyed 62 order lines from comments. Claude plus `alerts.py` proposed the same item on **62 of 62** lines and the same case count on **35 of 35** fully keyed lines. On 20 of 27 lines where staff keyed a placeholder quantity of 1, it also proposed the real count. Most of the other 7 gave a number of families instead of a quantity, so they're left for staff. Run it with `dev/accuracy.py`; results are in `sample_output/accuracy.json`.
 - Stock checks, cross-order comment checks, unit conversion, per-pantry emails and the Excel file.
-- Every draft is checked by code: any number in an email that isn't in the data gets flagged. In the first draft run, 2 of 61 drafts were flagged because Claude wrote "8 gallons", a number it worked out itself rather than one in the data. In the current run, 1 of 36 is flagged: Claude wrote "8 jugs", which isn't a number in the data.
+- Every draft is checked by code: any number in an email that isn't in the data gets flagged. In the first draft run, 2 of 61 drafts were flagged because Claude wrote "8 gallons", a number it worked out itself rather than one in the data. In the current run, 2 of 47 drafts are marked "Check numbers" because they contain a number Claude worked out itself.
 
 **Faked or assumed:**
 - The fill rule for shortages (delivery date, then order time) is our assumption; the warehouse's real rule is unknown.
