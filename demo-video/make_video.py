@@ -3,9 +3,11 @@
 The Programs Facilitator drops the four Primarius exports the skill needs
 (orders, order lines, available food list, warehouse pallet list) into Claude and asks for the
 morning alert check. Claude runs the skill and hands back morning_alerts.xlsx,
-which opens in Excel. The video walks through two real rows from the sample run:
-  - the oats cancel written on the wrong order (tab 1, Key into Primarius)
-  - the "freezer is full" pantries that still have frozen cases coming (tab 2, Contact today)
+which opens in Excel. The Excel walkthrough follows food-bank-alerts/HANDOFF.md (claude/p3-alert-engine branch):
+  - Example 1, tab 1 Key into Primarius, row SO900431: P-040's oats cancel written on the wrong order
+  - Example 2, tab 2 Contact today, row P-009: "freezer is full", but 38 frozen cases still ship
+  - then the point the two make together: a clear instruction becomes a line edit,
+    a note that only conflicts with the order becomes a question to the pantry.
 
 Every cell shown in the Excel window is read from morning_alerts.xlsx, a copy of
 food-bank-alerts/sample_output/morning_alerts.xlsx on the claude/p3-alert-engine branch.
@@ -96,16 +98,16 @@ def find_row(sheet, col, text):
 
 
 ROW_OATS = find_row(KEY, 3, "the wrong order")       # P-040's oats cancel
-ROW_FREEZER_1 = find_row(CONTACT, 0, "P-009")
-ROW_FREEZER_2 = find_row(CONTACT, 0, "P-040")
+ROW_FREEZER = find_row(CONTACT, 0, "P-009")
 
 YELLOW = (255, 244, 214)
 n_key = len(KEY["rows"]) - 2
 n_amount = sum(1 for r in KEY["rows"][2:] if r[0][1] == YELLOW)
 n_contact = len(CONTACT["rows"]) - 2
 n_freezer = sum(1 for r in CONTACT["rows"][2:] if "freezer" in str(r[2][0]).lower())
-frozen_p009 = re.search(r"(\d+) frozen", CONTACT["rows"][ROW_FREEZER_1][2][0]).group(1)
-frozen_p040 = re.search(r"(\d+) frozen", CONTACT["rows"][ROW_FREEZER_2][2][0]).group(1)
+frozen_p009 = re.search(r"(\d+) frozen", CONTACT["rows"][ROW_FREEZER][2][0]).group(1)
+# The email subject lists all of P-009's orders; the note was written on one of them.
+other_orders_p009 = len(re.findall(r"SO\d+", CONTACT["rows"][ROW_FREEZER][3][0].split("\n")[0])) - 1
 oats_order = KEY["rows"][ROW_OATS][0][0]
 oats_wrong = re.search(r"written on (SO\d+)", KEY["rows"][ROW_OATS][2][0]).group(1)
 
@@ -203,11 +205,11 @@ T_RESULTS, T_FILE, T_DONE = 4.2, 4.9, 5.3
 T_CLICK_FILE = T_ENTER + 6.7
 T_XL = T_CLICK_FILE + 0.3                 # Excel opens
 T_OATS = T_XL + 1.2                       # highlight oats row
-T_TAB2 = T_XL + 6.4                       # click sheet tab 2
-T_FRZ1 = T_TAB2 + 0.8
-T_FRZ2 = T_TAB2 + 4.2
-T_END = T_TAB2 + 8.2
-DURATION = T_END + 3.6
+T_TAB2 = T_XL + 7.4                       # click sheet tab 2
+T_FRZ = T_TAB2 + 0.8                      # highlight P-009 freezer row
+T_POINT = T_TAB2 + 8.0                    # the point the two examples make together
+T_END = T_POINT + 4.6
+DURATION = T_END + 4.0
 
 LAYOUT = {}  # filled while drawing: where things landed, so the cursor can find them
 
@@ -297,8 +299,7 @@ def draw_app(img, t):
         if te >= T_RESULTS:
             res = [
                 f"• {n_key} orders have lines to key in: {n_key - n_amount} ready, {n_amount} need an amount",
-                f"• {n_contact} pantries to contact today: {n_freezer} said their freezer is full, "
-                f"{n_contact - n_freezer} face a shortage",
+                f"• {PANTRIES_CHECKED} pantries checked, {n_contact} need you today",
                 "• Nothing has been sent. Every email waits for your approval.",
             ]
             for k, r in enumerate(res):
@@ -415,8 +416,8 @@ def draw_excel(img, t, slide):
     sel = None
     if sheet is KEY and t >= T_OATS:
         sel = ("D", ROW_OATS)
-    if sheet is CONTACT and t >= T_FRZ1:
-        sel = ("C", ROW_FREEZER_2 if t >= T_FRZ2 else ROW_FREEZER_1)
+    if sheet is CONTACT and t >= T_FRZ:
+        sel = ("C", ROW_FREEZER)
     name = f"{sel[0]}{sel[1] + 1}" if sel else "A1"
     val = sheet["rows"][sel[1]]["ABCD".index(sel[0])][0] if sel else sheet["rows"][0][0][0]
     d.line((x0, ry + 28, x1, ry + 28), fill=(215, 215, 215))
@@ -477,35 +478,36 @@ def draw_excel(img, t, slide):
     hl = None
     if sheet is KEY and t >= T_OATS:
         hl = (ROW_OATS, t - T_OATS,
-              f"P-040 asked to cancel oats on {oats_wrong}, but the oats are on {oats_order}.",
-              f"So the removal goes on {oats_order}, ready for the warehouse to key in.")
-    if sheet is CONTACT and T_FRZ1 <= t < T_FRZ2:
-        hl = (ROW_FREEZER_1, t - T_FRZ1,
-              f"P-009 wrote \"freezer is full\", but {frozen_p009} frozen cases still ship this week.",
-              "The email is drafted. Staff approve it before it goes out.")
-    if sheet is CONTACT and t >= T_FRZ2:
-        hl = (ROW_FREEZER_2, t - T_FRZ2,
-              f"P-040 again: no freezer space, but {frozen_p040} frozen cases are coming on two orders.",
-              "Caught before the truck, not at the dock.")
+              f"P-040 wrote \"cancel oats\" on {oats_wrong}, but its oats are on {oats_order}.",
+              "Read one order at a time, nothing gets cancelled and 3 cases ship anyway.",
+              f"A clear instruction, so it becomes a line edit on {oats_order} for the warehouse.")
+    if sheet is CONTACT and t >= T_FRZ:
+        hl = (ROW_FREEZER, t - T_FRZ,
+              f"P-009 wrote \"freezer is full\", but its other {other_orders_p009} orders carry "
+              f"{frozen_p009} frozen cases.",
+              "That's a fact, not an instruction, and removing food can't be undone.",
+              "So it becomes an email for the Facilitator to approve, not a removal.")
     if hl and hl[0] in row_boxes:
-        i, age, l1, l2 = hl
+        i, age, l1, l2, l3 = hl
         bx0, by0, bx1, by1 = row_boxes[i]
         pad = int(lerp(10, 2, ease(age / 0.35)))
         d.rectangle((bx0 - pad, by0 - pad, bx1 + pad, by1 + pad), outline=ORANGE, width=3)
         if age > 0.3:
             a = int(255 * ease((age - 0.3) / 0.3))
-            cw_ = max(d.textlength(l1, font=UI_B), d.textlength(l2, font=UI)) + 36
+            cw_ = max(d.textlength(l1, font=UI_B), d.textlength(l2, font=UI), d.textlength(l3, font=UI)) + 36
             cx_ = xs[1] + 20
-            below = by1 + 78 < bottom
-            cy_ = by1 + 14 if below else by0 - 76
+            ch = 84
+            below = by1 + ch + 16 < bottom
+            cy_ = by1 + 14 if below else by0 - ch - 14
             fill = (32, 30, 28, int(a * 0.95))
-            d.rounded_rectangle((cx_, cy_, cx_ + cw_, cy_ + 62), 10, fill=fill)
+            d.rounded_rectangle((cx_, cy_, cx_ + cw_, cy_ + ch), 10, fill=fill)
             if below:
                 d.polygon([(cx_ + 40, cy_ - 9), (cx_ + 30, cy_), (cx_ + 50, cy_)], fill=fill)
             else:
-                d.polygon([(cx_ + 40, cy_ + 71), (cx_ + 30, cy_ + 62), (cx_ + 50, cy_ + 62)], fill=fill)
+                d.polygon([(cx_ + 40, cy_ + ch + 9), (cx_ + 30, cy_ + ch), (cx_ + 50, cy_ + ch)], fill=fill)
             d.text((cx_ + 18, cy_ + 10), l1, font=UI_B, fill=(255, 255, 255, a))
-            d.text((cx_ + 18, cy_ + 34), l2, font=UI, fill=(240, 196, 176, a))
+            d.text((cx_ + 18, cy_ + 34), l2, font=UI, fill=(215, 210, 205, a))
+            d.text((cx_ + 18, cy_ + 56), l3, font=UI, fill=(240, 186, 160, a))
 
     if oy:
         layer = layer.transform(layer.size, Image.AFFINE, (1, 0, 0, 0, 1, -oy))
@@ -515,7 +517,7 @@ def draw_excel(img, t, slide):
 # ---------------------------------------------------------------- cursor, captions, end card
 def cursor_state(t):
     """Return the cursor position (or None) and which file is being dragged."""
-    if t >= T_END:
+    if t >= T_POINT:
         return None, None
     rest = (1180, 420)
     first, last = (ICONS[0][0] + 27, ICONS[0][1] + 33), (ICONS[3][0] + 27, ICONS[3][1] + 33)
@@ -525,7 +527,7 @@ def cursor_state(t):
         (0.0, rest), (T_PICK1 - 0.6, rest), (T_PICK1, first), (T_PICK4 - 0.5, first), (T_PICK4, last),
         (T_DRAG[0], last), (T_DRAG[1], DROP), (T_CLICK_FILE - 0.9, DROP), (T_CLICK_FILE, card),
         (T_XL + 0.6, card), (T_OATS + 0.6, (900, 300)), (T_TAB2 - 1.0, (900, 300)), (T_TAB2, tab2),
-        (T_TAB2 + 0.4, tab2), (T_FRZ1 + 0.6, (1000, 250)), (T_END, (1000, 250)),
+        (T_TAB2 + 0.4, tab2), (T_FRZ + 0.6, (1000, 250)), (T_POINT, (1000, 250)),
     ]
     held = T_DRAG[0] <= t < T_DRAG[1]
     for (ta, pa), (tb, pb) in zip(keys, keys[1:]):
@@ -550,8 +552,8 @@ def draw_caption(img, t):
         (0.0, T_DRAG[1] + 0.2, "Drop in this morning's four Primarius exports"),
         (T_TYPE[0], T_ENTER, "Ask Claude for the morning alert check"),
         (T_ENTER, T_XL, "The skill checks every order, comment box and pantry"),
-        (T_XL, T_TAB2, "Tab 1: comment requests turned into lines to key in"),
-        (T_TAB2, T_END, "Tab 2: the pantries to contact today, each with a drafted email"),
+        (T_XL, T_TAB2, "Example 1 (tab 1, Key into Primarius): a cancel written on the wrong order"),
+        (T_TAB2, T_POINT, "Example 2 (tab 2, Contact today): \"freezer is full\", but frozen food is coming"),
     ]
     for a, b, text in caps:
         if a <= t < b:
@@ -565,20 +567,46 @@ def draw_caption(img, t):
             img.alpha_composite(layer)
 
 
+def draw_point(img, t):
+    k = ease((t - T_POINT) / 0.5)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, int(120 * k)))
+    d = ImageDraw.Draw(layer)
+    a = int(255 * k)
+    box = (190, 230, 1090, 470)
+    d.rounded_rectangle(box, 16, fill=(32, 30, 28, int(245 * k)))
+    d.text((W / 2, 272), "What the two examples show", font=UI_B, fill=(170, 165, 158, a), anchor="mm")
+    rows = [("Oats", "A clear instruction", "becomes a line edit", "for the warehouse"),
+            ("Freezer", "A note that conflicts with the order", "becomes a question", "for the Facilitator")]
+    for i, (tag, what, becomes, who) in enumerate(rows):
+        y = 318 + i * 62
+        if t >= T_POINT + 0.4 + i * 0.6:
+            d.rounded_rectangle((230, y - 16, 330, y + 16), 16, fill=ORANGE + (a,))
+            d.text((280, y), tag, font=UI_B, fill=(255, 255, 255, a), anchor="mm")
+            d.text((350, y), what, font=UI_H, fill=(255, 255, 255, a), anchor="lm")
+            d.text((350 + d.textlength(what + "  ", font=UI_H), y), becomes + " " + who, font=UI_H,
+                   fill=(240, 186, 160, a), anchor="lm")
+    if t >= T_POINT + 1.8:
+        d.text((W / 2, 440), "That's Claude using judgment, not just reading text.", font=UI,
+               fill=(200, 196, 190, a), anchor="mm")
+    img.alpha_composite(layer)
+
+
 def draw_end(img, t):
     k = ease((t - T_END) / 0.6)
-    layer = Image.new("RGBA", img.size, (18, 18, 28, int(235 * k)))
+    layer = Image.new("RGBA", img.size, (18, 18, 28, int(255 * k)))
     d = ImageDraw.Draw(layer)
     a = int(255 * k)
     d.text((W / 2, 240), "Morning alert check", font=UI_BIG, fill=ORANGE + (a,), anchor="mm")
     d.text((W / 2, 300), "Exports in. One Excel file out, before the warehouse processes orders.", font=UI_MED,
            fill=(240, 240, 245, a), anchor="mm")
     lines = [
-        f"{OPEN_ORDERS} open orders checked  ·  {n_key} orders to key in  ·  {n_contact} pantries to contact today",
-        "Built beside Primarius  ·  Run by the Programs Facilitator  ·  Nothing is sent without approval",
+        f"{PANTRIES_CHECKED} pantries checked  ·  {n_contact} need you today  ·  "
+        f"{n_key - n_amount} of {n_key} orders ready to key in",
+        "Matched staff's hand-keyed lines on 62 of 62 items and 35 of 35 case counts",
+        "Python does every number  ·  Nothing is sent or changed in Primarius without a person",
     ]
     for i, ln in enumerate(lines):
-        d.text((W / 2, 370 + i * 34), ln, font=UI, fill=(170, 170, 185, a), anchor="mm")
+        d.text((W / 2, 360 + i * 32), ln, font=UI, fill=(170, 170, 185, a), anchor="mm")
     d.text((W / 2, 510), f"/{SKILL}  ·  mock-up built from the food bank's sample data", font=UI_S,
            fill=(120, 120, 135, a), anchor="mm")
     img.alpha_composite(layer)
@@ -609,6 +637,8 @@ def frame(t):
     click_ring(img, t, T_TAB2, pos)
     if pos:
         cursor(ImageDraw.Draw(img), *pos)
+    if T_POINT <= t:
+        draw_point(img, t)
     draw_caption(img, t)
     if t >= T_END:
         draw_end(img, t)
@@ -626,7 +656,7 @@ def main():
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--stills":
-        for s in (2.0, 3.0, 5.0, T_ENTER + 2.5, T_CLICK_FILE - 0.2, T_XL + 2.5, T_FRZ1 + 1.5, T_FRZ2 + 1.5, T_END + 1.5):
+        for s in (2.0, 3.0, 5.0, T_ENTER + 2.5, T_CLICK_FILE - 0.2, T_XL + 2.5, T_FRZ + 2.0, T_POINT + 2.5, T_END + 1.5):
             frame(s).save(os.path.join(HERE, f"still_{s:05.1f}.png"))
     else:
         main()
