@@ -1,24 +1,17 @@
-Subject: Your {date} {pickup|delivery} ({order numbers}): heads-up before we pack
+Subject: Your {date} {pickup|delivery} ({order numbers}): {N} quick question(s) before we pack
 
 Hi,
 
-A quick note about your {date} {pickup|delivery} ({order numbers}), before the warehouse packs it.
+[Questions they need to answer, numbered if more than one]
+1. You wrote "{their words}", but your orders that week include {N} frozen cases. Can you take them, or should we hold them?
+2. We read "{their words}" as {N} case(s) of {item}. Is that right?
 
-[If they said they can't take something]
-You wrote "{their words}". Your orders for that week include {N} {frozen|refrigerated} cases ({order}: {n}, {order}: {n}). Can you take these, or should we ask the warehouse to hold them?
+[Answers to their questions, from the food list only]
+{Item} comes {packing}, about {weight} lb a case.
 
-[If an item may come short]
-{Item} is running short this week, so your {N} cases may come in lower or not at all. We'll confirm once the warehouse processes your order.
+[One sentence for all likely shortages]
+Heads-up: {items} may come in lower than ordered; we'll confirm after packing.
 
-[If they asked for something]
-We read your note "{their words}" as {N} case(s) of {item} ({packing}). We've passed it to the warehouse; they'll add it if it's available.
-
-[If they asked a question]
-{Answer from the food list only, or: "We'll follow up on this."}
-
-[If they left a timing note]
-We saw "{their words}" and will pass it on.
-
-Reply to this email if anything changes.
+Just reply to this email.
 
 — MCFB Programs

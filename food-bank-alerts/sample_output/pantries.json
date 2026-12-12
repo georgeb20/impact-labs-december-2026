@@ -8,6 +8,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Community pantry",
@@ -99,83 +100,12 @@
    "priority": 1
   },
   {
-   "partner_id": "P-048",
-   "lang": "en",
-   "severity": 1,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-11",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Community pantry",
-    "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "68"
-   },
-   "orders": [
-    {
-     "order_no": "SO900516",
-     "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900740",
-     "requested_date": "2026-12-18",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "volunteers out at noon, before 11 please",
-     "order_no": "SO900516",
-     "lang": "en",
-     "facts": {},
-     "proof": "'volunteers out at noon, before 11 please' on SO900516"
-    },
-    {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
-     "quote": "Cancel the oats line please",
-     "order_no": "SO900740",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [],
-      "week": "2026-12-14 to 2026-12-20",
-      "needs_confirming": true
-     },
-     "proof": "'Cancel the oats line please' on SO900740; OATS QUICK 42 OZ that week on: none"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900740",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-18"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900740 gets 0 of 2"
-    }
-   ],
-   "due_soon": true,
-   "priority": 2
-  },
-  {
    "partner_id": "P-009",
    "lang": "en",
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -351,7 +281,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 3
+   "priority": 2
   },
   {
    "partner_id": "P-088",
@@ -359,6 +289,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Meal site",
@@ -394,7 +325,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 4
+   "priority": 3
   },
   {
    "partner_id": "P-035",
@@ -402,6 +333,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -416,18 +348,8 @@
      "mode": "Delivery"
     },
     {
-     "order_no": "SO900589",
-     "requested_date": "2026-12-18",
-     "mode": "Delivery"
-    },
-    {
      "order_no": "SO900637",
      "requested_date": "2026-12-15",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900776",
-     "requested_date": "2026-12-18",
      "mode": "Delivery"
     }
    ],
@@ -470,45 +392,6 @@
      "proof": "'more protein pls - ran out early last week' -> F5001 1 CS ~40 LB; no quantity given"
     },
     {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
-     "quote": "Cancel the oats line",
-     "order_no": "SO900589",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [],
-      "week": "2026-12-14 to 2026-12-20",
-      "needs_confirming": true
-     },
-     "proof": "'Cancel the oats line' on SO900589; OATS QUICK 42 OZ that week on: none"
-    },
-    {
-     "type": "A2",
-     "title": "Request: BREAD ASST",
-     "quote": "Please add bread if you have it",
-     "order_no": "SO900776",
-     "lang": "en",
-     "facts": {
-      "item_code": "B3001",
-      "item": "BREAD ASST",
-      "packing": "1 TOTE ~25 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 1,
-      "checks": [
-       "already 1 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": null
-     },
-     "proof": "'Please add bread if you have it' -> B3001 1 TOTE ~25 LB; no quantity given"
-    },
-    {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
@@ -541,68 +424,18 @@
       "requested_date": "2026-12-15"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900637 gets 0 of 4"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900589",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-18"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900589 gets 0 of 2"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900776",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 10,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-18"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900776 gets 0 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900589",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 10,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-18"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900589 gets 0 of 10"
     }
    ],
    "due_soon": true,
-   "priority": 5
+   "priority": 4
   },
   {
    "partner_id": "P-026",
-   "lang": "es",
+   "lang": "en",
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-15",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -713,50 +546,6 @@
      "proof": "'no room in our freezer this week' on SO900366; frozen cases this week: SO900567 (2026-12-14) 1, SO900689 (2026-12-15) 10, SO900706 (2026-12-17) 5, SO900758 (2026-12-17) 7"
     },
     {
-     "type": "A2",
-     "title": "Request: EGGS 15 DZ",
-     "quote": "Need eggs",
-     "order_no": "SO900706",
-     "lang": "en",
-     "facts": {
-      "item_code": "D2020",
-      "item": "EGGS 15 DZ",
-      "packing": "15 DZ",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": true,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [
-       "$7.25 per case"
-      ],
-      "swap_out": null
-     },
-     "proof": "'Need eggs' -> D2020 15 DZ; no quantity given"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Leche 6 galones",
-     "order_no": "SO900758",
-     "lang": "es",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "6.0 galones",
-      "proposed_cases": 2,
-      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Leche 6 galones' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
@@ -772,27 +561,10 @@
       "requested_date": "2026-12-15"
      },
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900689 gets 0 of 2"
-    },
-    {
-     "type": "B1",
-     "title": "ORANGES 88CT may come short",
-     "quote": "",
-     "order_no": "SO900706",
-     "lang": null,
-     "facts": {
-      "item": "ORANGES 88CT",
-      "item_code": "P1131",
-      "cases_ordered": 5,
-      "cases_likely": 0,
-      "all_orders_ask": 99,
-      "on_hand": 80,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "ORANGES 88CT: 99 cases asked on open orders vs 80 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900706 gets 0 of 5"
     }
    ],
    "due_soon": true,
-   "priority": 6
+   "priority": 5
   },
   {
    "partner_id": "P-029",
@@ -800,6 +572,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-15",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -833,363 +606,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 7
-  },
-  {
-   "partner_id": "P-005",
-   "lang": "en",
-   "severity": 1,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-16",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "126"
-   },
-   "orders": [
-    {
-     "order_no": "SO900296",
-     "requested_date": "2026-12-15",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900301",
-     "requested_date": "2026-12-14",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900716",
-     "requested_date": "2026-12-21",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900721",
-     "requested_date": "2026-12-15",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900755",
-     "requested_date": "2026-12-21",
-     "mode": "Delivery"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "Do you have any diapers?",
-     "order_no": "SO900721",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'Do you have any diapers?' on SO900721"
-    },
-    {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
-     "quote": "Cancel the oats line please",
-     "order_no": "SO900716",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [],
-      "week": "2026-12-21 to 2026-12-27",
-      "needs_confirming": true
-     },
-     "proof": "'Cancel the oats line please' on SO900716; OATS QUICK 42 OZ that week on: none"
-    },
-    {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "Volunteers leave at noon, please come before 11",
-     "order_no": "SO900755",
-     "lang": "en",
-     "facts": {},
-     "proof": "'Volunteers leave at noon, please come before 11' on SO900755"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900296",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-15"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900296 gets 0 of 1"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900301",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-14"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900301 gets 0 of 2"
-    },
-    {
-     "type": "B1",
-     "title": "PORK LOIN FRZ may come short",
-     "quote": "",
-     "order_no": "SO900716",
-     "lang": null,
-     "facts": {
-      "item": "PORK LOIN FRZ",
-      "item_code": "F5030",
-      "cases_ordered": 8,
-      "cases_likely": 1,
-      "all_orders_ask": 102,
-      "on_hand": 87,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "PORK LOIN FRZ: 102 cases asked on open orders vs 87 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900716 gets 1 of 8"
-    }
-   ],
-   "due_soon": true,
-   "priority": 8
-  },
-  {
-   "partner_id": "P-018",
-   "lang": "en",
-   "severity": 1,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "98"
-   },
-   "orders": [
-    {
-     "order_no": "SO900419",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900610",
-     "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX",
-     "quote": "need produce 120 fam",
-     "order_no": "SO900610",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'need produce 120 fam' -> M3000 1 BOX ~30 LB; no quantity given"
-    },
-    {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
-     "quote": "cancel oats line pls",
-     "order_no": "SO900419",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [],
-      "week": "2026-12-14 to 2026-12-20",
-      "needs_confirming": true
-     },
-     "proof": "'cancel oats line pls' on SO900419; OATS QUICK 42 OZ that week on: none"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900419",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900419 gets 0 of 1"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900610",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 3,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-14"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900610 gets 0 of 3"
-    }
-   ],
-   "due_soon": true,
-   "priority": 9
-  },
-  {
-   "partner_id": "P-082",
-   "lang": "en",
-   "severity": 1,
-   "first_order_date": "2026-12-15",
-   "next_distribution": "",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Shelter or residential program",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "70"
-   },
-   "orders": [
-    {
-     "order_no": "SO900483",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900540",
-     "requested_date": "2026-12-15",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900577",
-     "requested_date": "2026-12-16",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
-     "quote": "cancel the oats",
-     "order_no": "SO900577",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [],
-      "week": "2026-12-14 to 2026-12-20",
-      "needs_confirming": true
-     },
-     "proof": "'cancel the oats' on SO900577; OATS QUICK 42 OZ that week on: none"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900540",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-15"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900540 gets 0 of 2"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900483",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 10,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900483 gets 0 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900577",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 4,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900577 gets 0 of 4"
-    },
-    {
-     "type": "B1",
-     "title": "COOKING OIL 48 OZ may come short",
-     "quote": "",
-     "order_no": "SO900483",
-     "lang": null,
-     "facts": {
-      "item": "COOKING OIL 48 OZ",
-      "item_code": "G7090",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 111,
-      "on_hand": 96,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "COOKING OIL 48 OZ: 111 cases asked on open orders vs 96 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900483 gets 0 of 2"
-    }
-   ],
-   "due_soon": true,
-   "priority": 10
+   "priority": 6
   },
   {
    "partner_id": "P-041",
@@ -1197,6 +614,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Community pantry",
@@ -1295,110 +713,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 11
-  },
-  {
-   "partner_id": "P-044",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-11",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Community pantry",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "92"
-   },
-   "orders": [
-    {
-     "order_no": "SO900478",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900620",
-     "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900724",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "volunteers leave at noon, pls before 11",
-     "order_no": "SO900620",
-     "lang": "en",
-     "facts": {},
-     "proof": "'volunteers leave at noon, pls before 11' on SO900620"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "milk 8 gallons",
-     "order_no": "SO900478",
-     "lang": "en",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "8.0 gallons",
-      "proposed_cases": 2,
-      "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": false,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'milk 8 gallons' -> D2001 4/1 GAL; 8 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX -> 10 case(s)",
-     "quote": "produce 10 boxes",
-     "order_no": "SO900478",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "10.0 boxes",
-      "proposed_cases": 10,
-      "conversion": "10 case(s)",
-      "stock_tight": false,
-      "needs_confirming": false,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'produce 10 boxes' -> M3000 1 BOX ~30 LB; 10 case(s)"
-    },
-    {
-     "type": "B1",
-     "title": "COOKING OIL 48 OZ may come short",
-     "quote": "",
-     "order_no": "SO900724",
-     "lang": null,
-     "facts": {
-      "item": "COOKING OIL 48 OZ",
-      "item_code": "G7090",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 111,
-      "on_hand": 96,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "COOKING OIL 48 OZ: 111 cases asked on open orders vs 96 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900724 gets 0 of 1"
-    }
-   ],
-   "due_soon": true,
-   "priority": 12
+   "priority": 7
   },
   {
    "partner_id": "P-049",
@@ -1406,6 +721,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Community pantry",
@@ -1414,11 +730,6 @@
     "families_per_week": "135"
    },
    "orders": [
-    {
-     "order_no": "SO900456",
-     "requested_date": "2026-12-17",
-     "mode": "Delivery"
-    },
     {
      "order_no": "SO900552",
      "requested_date": "2026-12-14",
@@ -1471,29 +782,6 @@
      "proof": "'4 boxes produce' -> M3000 1 BOX ~30 LB; 4 case(s)"
     },
     {
-     "type": "A2",
-     "title": "Request: PASTA ASST",
-     "quote": "Can we get pasta in place of rice?",
-     "order_no": "SO900456",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7011",
-      "item": "PASTA ASST",
-      "packing": "20/1 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [
-       "swap out RICE LONG GRAIN 2#"
-      ],
-      "swap_out": "G7001"
-     },
-     "proof": "'Can we get pasta in place of rice?' -> G7011 20/1 LB; no quantity given"
-    },
-    {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
@@ -1512,206 +800,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 13
-  },
-  {
-   "partner_id": "P-055",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-11",
-   "contact_route": "School counselor (placed the order)",
-   "context": {
-    "type": "School pantry",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "25"
-   },
-   "orders": [
-    {
-     "order_no": "SO900545",
-     "requested_date": "2026-12-18",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900586",
-     "requested_date": "2026-12-14",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900765",
-     "requested_date": "2026-12-16",
-     "mode": "Delivery"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "diapers - any?",
-     "order_no": "SO900586",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'diapers - any?' on SO900586"
-    },
-    {
-     "type": "A3",
-     "title": "Question: MIXED GOODS",
-     "quote": "How big is the MIXED GOODS pallet?",
-     "order_no": "SO900765",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9001",
-      "item": "MIXED GOODS",
-      "packing": "1 PALLET",
-      "weight_per_case_lb": "400",
-      "stock_tight": true
-     },
-     "proof": "'How big is the MIXED GOODS pallet?' on SO900765"
-    },
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "Have any diapers?",
-     "order_no": "SO900545",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'Have any diapers?' on SO900545"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900545",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-18"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900545 gets 0 of 2"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900765",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 5,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900765 gets 0 of 5"
-    }
-   ],
-   "due_soon": true,
-   "priority": 14
-  },
-  {
-   "partner_id": "P-060",
-   "lang": "es",
-   "severity": 2,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-11",
-   "contact_route": "School counselor (placed the order)",
-   "context": {
-    "type": "School pantry",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "23"
-   },
-   "orders": [
-    {
-     "order_no": "SO900244",
-     "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900542",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Leche (6 galones) si tienen",
-     "order_no": "SO900244",
-     "lang": "es",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "6.0 galones",
-      "proposed_cases": 2,
-      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Leche (6 galones) si tienen' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900542",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 4,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900542 gets 0 of 4"
-    },
-    {
-     "type": "B1",
-     "title": "COOKING OIL 48 OZ may come short",
-     "quote": "",
-     "order_no": "SO900542",
-     "lang": null,
-     "facts": {
-      "item": "COOKING OIL 48 OZ",
-      "item_code": "G7090",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 111,
-      "on_hand": 96,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "COOKING OIL 48 OZ: 111 cases asked on open orders vs 96 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900542 gets 0 of 8"
-    }
-   ],
-   "due_soon": true,
-   "priority": 15
+   "priority": 8
   },
   {
    "partner_id": "P-061",
@@ -1719,6 +808,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -1776,14 +866,15 @@
     }
    ],
    "due_soon": true,
-   "priority": 16
+   "priority": 9
   },
   {
    "partner_id": "P-063",
-   "lang": "es",
+   "lang": "en",
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -1793,11 +884,6 @@
    },
    "orders": [
     {
-     "order_no": "SO900443",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
      "order_no": "SO900663",
      "requested_date": "2026-12-14",
      "mode": "Pickup"
@@ -1805,11 +891,6 @@
     {
      "order_no": "SO900674",
      "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900675",
-     "requested_date": "2026-12-21",
      "mode": "Pickup"
     }
    ],
@@ -1881,65 +962,6 @@
      "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
     },
     {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Leche: 6 galones",
-     "order_no": "SO900443",
-     "lang": "es",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "6.0 galones",
-      "proposed_cases": 2,
-      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Leche: 6 galones' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "A2",
-     "title": "Request: BREAD ASST",
-     "quote": "Please add bread if you have it",
-     "order_no": "SO900675",
-     "lang": "en",
-     "facts": {
-      "item_code": "B3001",
-      "item": "BREAD ASST",
-      "packing": "1 TOTE ~25 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Please add bread if you have it' -> B3001 1 TOTE ~25 LB; no quantity given"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900443",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900443 gets 0 of 8"
-    },
-    {
      "type": "B1",
      "title": "MIXED GOODS may come short",
      "quote": "",
@@ -1955,27 +977,10 @@
       "requested_date": "2026-12-14"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900663 gets 0 of 1"
-    },
-    {
-     "type": "B1",
-     "title": "OATS QUICK 42 OZ may come short",
-     "quote": "",
-     "order_no": "SO900675",
-     "lang": null,
-     "facts": {
-      "item": "OATS QUICK 42 OZ",
-      "item_code": "G7035",
-      "cases_ordered": 4,
-      "cases_likely": 0,
-      "all_orders_ask": 95,
-      "on_hand": 69,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "OATS QUICK 42 OZ: 95 cases asked on open orders vs 69 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900675 gets 0 of 4"
     }
    ],
    "due_soon": true,
-   "priority": 17
+   "priority": 10
   },
   {
    "partner_id": "P-064",
@@ -1983,6 +988,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": false,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -1992,54 +998,12 @@
    },
    "orders": [
     {
-     "order_no": "SO900578",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900644",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    },
-    {
      "order_no": "SO900651",
      "requested_date": "2026-12-14",
      "mode": "Pickup"
     }
    ],
    "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: TURKEY WHOLE FRZ",
-     "quote": "Any turkeys left?",
-     "order_no": "SO900578",
-     "lang": "en",
-     "facts": {
-      "item_code": "F5020",
-      "item": "TURKEY WHOLE FRZ",
-      "packing": "4 EA ~48 LB",
-      "weight_per_case_lb": "48",
-      "portal_cases_available_as_of_dec_11": 122
-     },
-     "proof": "'Any turkeys left?' on SO900578"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900644",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900644 gets 0 of 2"
-    },
     {
      "type": "B1",
      "title": "MIXED GOODS may come short",
@@ -2056,27 +1020,10 @@
       "requested_date": "2026-12-14"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900651 gets 0 of 2"
-    },
-    {
-     "type": "B1",
-     "title": "ORANGES 88CT may come short",
-     "quote": "",
-     "order_no": "SO900644",
-     "lang": null,
-     "facts": {
-      "item": "ORANGES 88CT",
-      "item_code": "P1131",
-      "cases_ordered": 5,
-      "cases_likely": 0,
-      "all_orders_ask": 99,
-      "on_hand": 80,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "ORANGES 88CT: 99 cases asked on open orders vs 80 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900644 gets 0 of 5"
     }
    ],
    "due_soon": true,
-   "priority": 18
+   "priority": 11
   },
   {
    "partner_id": "P-069",
@@ -2084,6 +1031,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -2100,11 +1048,6 @@
     {
      "order_no": "SO900528",
      "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900746",
-     "requested_date": "2026-12-17",
      "mode": "Pickup"
     }
    ],
@@ -2155,29 +1098,6 @@
      "proof": "'can we split it' on SO900528"
     },
     {
-     "type": "A2",
-     "title": "Request: PASTA ASST",
-     "quote": "Can we swap the rice for pasta?",
-     "order_no": "SO900746",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7011",
-      "item": "PASTA ASST",
-      "packing": "20/1 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [
-       "swap out RICE LONG GRAIN 2#"
-      ],
-      "swap_out": "G7001"
-     },
-     "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
-    },
-    {
      "type": "B1",
      "title": "MIXED GOODS may come short",
      "quote": "",
@@ -2193,157 +1113,10 @@
       "requested_date": "2026-12-14"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900264 gets 4 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "OATS QUICK 42 OZ may come short",
-     "quote": "",
-     "order_no": "SO900746",
-     "lang": null,
-     "facts": {
-      "item": "OATS QUICK 42 OZ",
-      "item_code": "G7035",
-      "cases_ordered": 8,
-      "cases_likely": 3,
-      "all_orders_ask": 95,
-      "on_hand": 69,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "OATS QUICK 42 OZ: 95 cases asked on open orders vs 69 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900746 gets 3 of 8"
     }
    ],
    "due_soon": true,
-   "priority": 19
-  },
-  {
-   "partner_id": "P-070",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-11",
-   "contact_route": "School counselor (placed the order)",
-   "context": {
-    "type": "School pantry",
-    "has_cooler": "no",
-    "has_freezer": "yes",
-    "families_per_week": "29"
-   },
-   "orders": [
-    {
-     "order_no": "SO900231",
-     "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900465",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900531",
-     "requested_date": "2026-12-15",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: PASTA ASST",
-     "quote": "can you do pasta instead of the rice",
-     "order_no": "SO900231",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7011",
-      "item": "PASTA ASST",
-      "packing": "20/1 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [
-       "swap out RICE LONG GRAIN 2#"
-      ],
-      "swap_out": "G7001"
-     },
-     "proof": "'can you do pasta instead of the rice' -> G7011 20/1 LB; no quantity given"
-    },
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "Diapers??",
-     "order_no": "SO900531",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'Diapers??' on SO900531"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX",
-     "quote": "Need produce - 120 families",
-     "order_no": "SO900465",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 2,
-      "checks": [
-       "already 2 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": null
-     },
-     "proof": "'Need produce - 120 families' -> M3000 1 BOX ~30 LB; no quantity given"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900465",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 4,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900465 gets 0 of 4"
-    },
-    {
-     "type": "B1",
-     "title": "ORANGES 88CT may come short",
-     "quote": "",
-     "order_no": "SO900465",
-     "lang": null,
-     "facts": {
-      "item": "ORANGES 88CT",
-      "item_code": "P1131",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 99,
-      "on_hand": 80,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "ORANGES 88CT: 99 cases asked on open orders vs 80 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900465 gets 0 of 1"
-    }
-   ],
-   "due_soon": true,
-   "priority": 20
+   "priority": 12
   },
   {
    "partner_id": "P-072",
@@ -2351,6 +1124,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -2422,7 +1196,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 21
+   "priority": 13
   },
   {
    "partner_id": "P-024",
@@ -2430,6 +1204,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -2444,18 +1219,8 @@
      "mode": "Pickup"
     },
     {
-     "order_no": "SO900635",
-     "requested_date": "2026-12-22",
-     "mode": "Pickup"
-    },
-    {
      "order_no": "SO900687",
      "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900714",
-     "requested_date": "2026-12-16",
      "mode": "Pickup"
     },
     {
@@ -2540,69 +1305,6 @@
      "proof": "'Please add bread if you have it' -> B3001 1 TOTE ~25 LB; no quantity given"
     },
     {
-     "type": "A2",
-     "title": "Request: PASTA ASST",
-     "quote": "Can we swap the rice for pasta?",
-     "order_no": "SO900714",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7011",
-      "item": "PASTA ASST",
-      "packing": "20/1 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [
-       "swap out RICE LONG GRAIN 2#"
-      ],
-      "swap_out": "G7001"
-     },
-     "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
-    },
-    {
-     "type": "A2",
-     "title": "Request: PASTA ASST",
-     "quote": "can we swap rice for pasta",
-     "order_no": "SO900635",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7011",
-      "item": "PASTA ASST",
-      "packing": "20/1 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [
-       "swap out RICE LONG GRAIN 2#"
-      ],
-      "swap_out": "G7001"
-     },
-     "proof": "'can we swap rice for pasta' -> G7011 20/1 LB; no quantity given"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900635",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 6,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-22"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900635 gets 0 of 6"
-    },
-    {
      "type": "B1",
      "title": "MIXED GOODS may come short",
      "quote": "",
@@ -2618,44 +1320,10 @@
       "requested_date": "2026-12-14"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900687 gets 0 of 1"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900714",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 5,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900714 gets 0 of 5"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900714",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900714 gets 0 of 8"
     }
    ],
    "due_soon": true,
-   "priority": 22
+   "priority": 14
   },
   {
    "partner_id": "P-086",
@@ -2663,6 +1331,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Meal site",
@@ -2674,11 +1343,6 @@
     {
      "order_no": "SO900505",
      "requested_date": "2026-12-14",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900629",
-     "requested_date": "2026-12-22",
      "mode": "Delivery"
     }
    ],
@@ -2708,137 +1372,10 @@
       "requested_date": "2026-12-14"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900505 gets 0 of 3"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900629",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 6,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-22"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900629 gets 0 of 6"
     }
    ],
    "due_soon": true,
-   "priority": 23
-  },
-  {
-   "partner_id": "P-021",
-   "lang": "es",
-   "severity": 2,
-   "first_order_date": "2026-12-14",
-   "next_distribution": "2026-12-14",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "56"
-   },
-   "orders": [
-    {
-     "order_no": "SO900593",
-     "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900630",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Seis galones de leche",
-     "order_no": "SO900593",
-     "lang": "es",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "6.0 galones",
-      "proposed_cases": 2,
-      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Seis galones de leche' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "milk 8 gal",
-     "order_no": "SO900630",
-     "lang": "en",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "8.0 gal",
-      "proposed_cases": 2,
-      "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": false,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'milk 8 gal' -> D2001 4/1 GAL; 8 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX -> 10 case(s)",
-     "quote": "produce 10 boxes",
-     "order_no": "SO900630",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "10.0 boxes",
-      "proposed_cases": 10,
-      "conversion": "10 case(s)",
-      "stock_tight": false,
-      "needs_confirming": false,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'produce 10 boxes' -> M3000 1 BOX ~30 LB; 10 case(s)"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900630",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900630 gets 0 of 8"
-    }
-   ],
-   "due_soon": true,
-   "priority": 24
+   "priority": 15
   },
   {
    "partner_id": "P-022",
@@ -2846,6 +1383,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-15",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -2855,28 +1393,8 @@
    },
    "orders": [
     {
-     "order_no": "SO900429",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900515",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900563",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    },
-    {
      "order_no": "SO900660",
      "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900761",
-     "requested_date": "2026-12-21",
      "mode": "Pickup"
     }
    ],
@@ -2928,57 +1446,6 @@
      "proof": "'4 produce boxes' -> M3000 1 BOX ~30 LB; 4 case(s)"
     },
     {
-     "type": "A2",
-     "title": "Request: PROTEIN ASST FRZ",
-     "quote": "protein - more if possible, ran out early last week",
-     "order_no": "SO900515",
-     "lang": "en",
-     "facts": {
-      "item_code": "F5001",
-      "item": "PROTEIN ASST FRZ",
-      "packing": "1 CS ~40 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'protein - more if possible, ran out early last week' -> F5001 1 CS ~40 LB; no quantity given"
-    },
-    {
-     "type": "A2",
-     "title": "Request: PROTEIN ASST FRZ",
-     "quote": "Please more protein if possible",
-     "order_no": "SO900761",
-     "lang": "en",
-     "facts": {
-      "item_code": "F5001",
-      "item": "PROTEIN ASST FRZ",
-      "packing": "1 CS ~40 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Please more protein if possible' -> F5001 1 CS ~40 LB; no quantity given"
-    },
-    {
-     "type": "A3",
-     "title": "Note",
-     "quote": "we ran out early last week",
-     "order_no": "SO900761",
-     "lang": "en",
-     "facts": {},
-     "proof": "'we ran out early last week' on SO900761"
-    },
-    {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
@@ -2997,40 +1464,6 @@
     },
     {
      "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900429",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900429 gets 0 of 8"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900563",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900563 gets 0 of 2"
-    },
-    {
-     "type": "B1",
      "title": "MIXED GOODS may come short",
      "quote": "",
      "order_no": "SO900660",
@@ -3045,61 +1478,10 @@
       "requested_date": "2026-12-14"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900660 gets 0 of 3"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900429",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 3,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900429 gets 0 of 3"
-    },
-    {
-     "type": "B1",
-     "title": "FLOUR AP 5# may come short",
-     "quote": "",
-     "order_no": "SO900429",
-     "lang": null,
-     "facts": {
-      "item": "FLOUR AP 5#",
-      "item_code": "G7080",
-      "cases_ordered": 10,
-      "cases_likely": 0,
-      "all_orders_ask": 108,
-      "on_hand": 74,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900429 gets 0 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "ORANGES 88CT may come short",
-     "quote": "",
-     "order_no": "SO900563",
-     "lang": null,
-     "facts": {
-      "item": "ORANGES 88CT",
-      "item_code": "P1131",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 99,
-      "on_hand": 80,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "ORANGES 88CT: 99 cases asked on open orders vs 80 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900563 gets 0 of 2"
     }
    ],
    "due_soon": true,
-   "priority": 25
+   "priority": 16
   },
   {
    "partner_id": "P-025",
@@ -3107,6 +1489,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-15",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -3128,11 +1511,6 @@
     {
      "order_no": "SO900607",
      "requested_date": "2026-12-14",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900695",
-     "requested_date": "2026-12-21",
      "mode": "Delivery"
     },
     {
@@ -3208,15 +1586,6 @@
      "proof": "'Need eggs' -> D2020 15 DZ; no quantity given"
     },
     {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "Volunteers leave at noon, please come before 11",
-     "order_no": "SO900695",
-     "lang": "en",
-     "facts": {},
-     "proof": "'Volunteers leave at noon, please come before 11' on SO900695"
-    },
-    {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
@@ -3232,23 +1601,6 @@
       "requested_date": "2026-12-15"
      },
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900569 gets 0 of 5"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900695",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 6,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900695 gets 0 of 6"
     },
     {
      "type": "B1",
@@ -3269,121 +1621,92 @@
     }
    ],
    "due_soon": true,
-   "priority": 26
+   "priority": 17
   },
   {
-   "partner_id": "P-013",
+   "partner_id": "P-005",
    "lang": "en",
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-16",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "203"
+    "has_cooler": "no",
+    "has_freezer": "no",
+    "families_per_week": "126"
    },
    "orders": [
     {
-     "order_no": "SO900350",
+     "order_no": "SO900296",
+     "requested_date": "2026-12-15",
+     "mode": "Delivery"
+    },
+    {
+     "order_no": "SO900301",
      "requested_date": "2026-12-14",
      "mode": "Delivery"
     },
     {
-     "order_no": "SO900770",
-     "requested_date": "2026-12-16",
+     "order_no": "SO900721",
+     "requested_date": "2026-12-15",
      "mode": "Delivery"
     }
    ],
    "alerts": [
     {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX",
-     "quote": "Produce for 120 families please",
-     "order_no": "SO900350",
+     "type": "A3",
+     "title": "Question: DIAPERS ASST",
+     "quote": "Do you have any diapers?",
+     "order_no": "SO900721",
      "lang": "en",
      "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 8,
-      "checks": [
-       "already 8 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": null
+      "item_code": "N9005",
+      "item": "DIAPERS ASST",
+      "packing": "1 CS",
+      "weight_per_case_lb": "22",
+      "stock_tight": true
      },
-     "proof": "'Produce for 120 families please' -> M3000 1 BOX ~30 LB; no quantity given"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Need 8 gallons of milk",
-     "order_no": "SO900770",
-     "lang": "en",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "8.0 gallons",
-      "proposed_cases": 2,
-      "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": false,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Need 8 gallons of milk' -> D2001 4/1 GAL; 8 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX -> 10 case(s)",
-     "quote": "10 boxes produce",
-     "order_no": "SO900770",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "10.0 boxes",
-      "proposed_cases": 10,
-      "conversion": "10 case(s)",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 2,
-      "checks": [
-       "already 2 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": null
-     },
-     "proof": "'10 boxes produce' -> M3000 1 BOX ~30 LB; 10 case(s)"
+     "proof": "'Do you have any diapers?' on SO900721"
     },
     {
      "type": "B1",
-     "title": "COOKING OIL 48 OZ may come short",
+     "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
-     "order_no": "SO900770",
+     "order_no": "SO900296",
      "lang": null,
      "facts": {
-      "item": "COOKING OIL 48 OZ",
-      "item_code": "G7090",
-      "cases_ordered": 4,
-      "cases_likely": 1,
-      "all_orders_ask": 111,
-      "on_hand": 96,
-      "requested_date": "2026-12-16"
+      "item": "PRODUCE MIXED PALLET",
+      "item_code": "M5500",
+      "cases_ordered": 1,
+      "cases_likely": 0,
+      "all_orders_ask": 127,
+      "on_hand": 6,
+      "requested_date": "2026-12-15"
      },
-     "proof": "COOKING OIL 48 OZ: 111 cases asked on open orders vs 96 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900770 gets 1 of 4"
+     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900296 gets 0 of 1"
+    },
+    {
+     "type": "B1",
+     "title": "MIXED GOODS may come short",
+     "quote": "",
+     "order_no": "SO900301",
+     "lang": null,
+     "facts": {
+      "item": "MIXED GOODS",
+      "item_code": "N9001",
+      "cases_ordered": 2,
+      "cases_likely": 0,
+      "all_orders_ask": 100,
+      "on_hand": 4,
+      "requested_date": "2026-12-14"
+     },
+     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900301 gets 0 of 2"
     }
    ],
    "due_soon": true,
-   "priority": 27
+   "priority": 18
   },
   {
    "partner_id": "P-012",
@@ -3391,6 +1714,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -3410,18 +1734,8 @@
      "mode": "Pickup"
     },
     {
-     "order_no": "SO900565",
-     "requested_date": "2026-12-18",
-     "mode": "Pickup"
-    },
-    {
      "order_no": "SO900613",
      "requested_date": "2026-12-15",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900626",
-     "requested_date": "2026-12-16",
      "mode": "Pickup"
     }
    ],
@@ -3442,29 +1756,6 @@
      "proof": "'any diapers?' on SO900501"
     },
     {
-     "type": "A2",
-     "title": "Request: PROTEIN ASST FRZ",
-     "quote": "We ran out of protein early last week. More if possible please",
-     "order_no": "SO900565",
-     "lang": "en",
-     "facts": {
-      "item_code": "F5001",
-      "item": "PROTEIN ASST FRZ",
-      "packing": "1 CS ~40 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 2,
-      "checks": [
-       "already 2 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": null
-     },
-     "proof": "'We ran out of protein early last week. More if possible please' -> F5001 1 CS ~40 LB; no quantity given"
-    },
-    {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
      "quote": "",
@@ -3483,23 +1774,6 @@
     },
     {
      "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900626",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 6,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900626 gets 0 of 6"
-    },
-    {
-     "type": "B1",
      "title": "MIXED GOODS may come short",
      "quote": "",
      "order_no": "SO900613",
@@ -3514,27 +1788,10 @@
       "requested_date": "2026-12-15"
      },
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900613 gets 0 of 1"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900626",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900626 gets 0 of 2"
     }
    ],
    "due_soon": true,
-   "priority": 28
+   "priority": 19
   },
   {
    "partner_id": "P-027",
@@ -3542,6 +1799,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -3550,11 +1808,6 @@
     "families_per_week": "88"
    },
    "orders": [
-    {
-     "order_no": "SO900445",
-     "requested_date": "2026-12-17",
-     "mode": "Delivery"
-    },
     {
      "order_no": "SO900645",
      "requested_date": "2026-12-15",
@@ -3604,98 +1857,74 @@
       "requested_date": "2026-12-14"
      },
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900682 gets 0 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900445",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900445 gets 0 of 1"
     }
    ],
    "due_soon": true,
-   "priority": 29
+   "priority": 20
   },
   {
-   "partner_id": "P-079",
+   "partner_id": "P-018",
    "lang": "en",
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
-    "type": "Shelter or residential program",
+    "type": "Church pantry",
     "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "160"
+    "has_freezer": "yes",
+    "families_per_week": "98"
    },
    "orders": [
     {
-     "order_no": "SO900601",
+     "order_no": "SO900610",
      "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900669",
-     "requested_date": "2026-12-22",
      "mode": "Pickup"
     }
    ],
    "alerts": [
     {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "any diapers",
-     "order_no": "SO900601",
+     "type": "A2",
+     "title": "Request: MIXED PRODUCE BOX",
+     "quote": "need produce 120 fam",
+     "order_no": "SO900610",
      "lang": "en",
      "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
+      "item_code": "M3000",
+      "item": "MIXED PRODUCE BOX",
+      "packing": "1 BOX ~30 LB",
+      "asked": "",
+      "proposed_cases": null,
+      "conversion": "no quantity given",
+      "stock_tight": false,
+      "needs_confirming": true,
+      "already_on_order": 0,
+      "checks": [],
+      "swap_out": null
      },
-     "proof": "'any diapers' on SO900601"
-    },
-    {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "our volunteers leave at noon, before 11 please",
-     "order_no": "SO900669",
-     "lang": "en",
-     "facts": {},
-     "proof": "'our volunteers leave at noon, before 11 please' on SO900669"
+     "proof": "'need produce 120 fam' -> M3000 1 BOX ~30 LB; no quantity given"
     },
     {
      "type": "B1",
-     "title": "PORK LOIN FRZ may come short",
+     "title": "MIXED GOODS may come short",
      "quote": "",
-     "order_no": "SO900669",
+     "order_no": "SO900610",
      "lang": null,
      "facts": {
-      "item": "PORK LOIN FRZ",
-      "item_code": "F5030",
-      "cases_ordered": 8,
+      "item": "MIXED GOODS",
+      "item_code": "N9001",
+      "cases_ordered": 3,
       "cases_likely": 0,
-      "all_orders_ask": 102,
-      "on_hand": 87,
-      "requested_date": "2026-12-22"
+      "all_orders_ask": 100,
+      "on_hand": 4,
+      "requested_date": "2026-12-14"
      },
-     "proof": "PORK LOIN FRZ: 102 cases asked on open orders vs 87 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900669 gets 0 of 8"
+     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900610 gets 0 of 3"
     }
    ],
    "due_soon": true,
-   "priority": 30
+   "priority": 21
   },
   {
    "partner_id": "P-068",
@@ -3703,6 +1932,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -3769,7 +1999,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 31
+   "priority": 22
   },
   {
    "partner_id": "P-046",
@@ -3777,6 +2007,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-12",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Community pantry",
@@ -3811,7 +2042,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 32
+   "priority": 23
   },
   {
    "partner_id": "P-001",
@@ -3819,6 +2050,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-14",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -3828,55 +2060,12 @@
    },
    "orders": [
     {
-     "order_no": "SO900477",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    },
-    {
      "order_no": "SO900777",
      "requested_date": "2026-12-15",
      "mode": "Pickup"
     }
    ],
    "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX",
-     "quote": "produce for 120 families",
-     "order_no": "SO900477",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'produce for 120 families' -> M3000 1 BOX ~30 LB; no quantity given"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900477",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 4,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900477 gets 0 of 4"
-    },
     {
      "type": "B1",
      "title": "CABBAGE may come short",
@@ -3893,27 +2082,10 @@
       "requested_date": "2026-12-15"
      },
      "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900777 gets 4 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "OATS QUICK 42 OZ may come short",
-     "quote": "",
-     "order_no": "SO900477",
-     "lang": null,
-     "facts": {
-      "item": "OATS QUICK 42 OZ",
-      "item_code": "G7035",
-      "cases_ordered": 3,
-      "cases_likely": 0,
-      "all_orders_ask": 95,
-      "on_hand": 69,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "OATS QUICK 42 OZ: 95 cases asked on open orders vs 69 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900477 gets 0 of 3"
     }
    ],
    "due_soon": true,
-   "priority": 33
+   "priority": 24
   },
   {
    "partner_id": "P-045",
@@ -3921,6 +2093,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-15",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Community pantry",
@@ -3955,7 +2128,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 34
+   "priority": 25
   },
   {
    "partner_id": "P-010",
@@ -3963,6 +2136,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4046,7 +2220,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 35
+   "priority": 26
   },
   {
    "partner_id": "P-015",
@@ -4054,6 +2228,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4103,7 +2278,120 @@
     }
    ],
    "due_soon": true,
-   "priority": 36
+   "priority": 27
+  },
+  {
+   "partner_id": "P-082",
+   "lang": "en",
+   "severity": 2,
+   "first_order_date": "2026-12-15",
+   "next_distribution": "",
+   "needs_email": false,
+   "contact_route": "Pantry",
+   "context": {
+    "type": "Shelter or residential program",
+    "has_cooler": "yes",
+    "has_freezer": "yes",
+    "families_per_week": "70"
+   },
+   "orders": [
+    {
+     "order_no": "SO900540",
+     "requested_date": "2026-12-15",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "B1",
+     "title": "PRODUCE MIXED PALLET may come short",
+     "quote": "",
+     "order_no": "SO900540",
+     "lang": null,
+     "facts": {
+      "item": "PRODUCE MIXED PALLET",
+      "item_code": "M5500",
+      "cases_ordered": 2,
+      "cases_likely": 0,
+      "all_orders_ask": 127,
+      "on_hand": 6,
+      "requested_date": "2026-12-15"
+     },
+     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900540 gets 0 of 2"
+    }
+   ],
+   "due_soon": true,
+   "priority": 28
+  },
+  {
+   "partner_id": "P-044",
+   "lang": "en",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-11",
+   "needs_email": false,
+   "contact_route": "Pantry",
+   "context": {
+    "type": "Community pantry",
+    "has_cooler": "no",
+    "has_freezer": "no",
+    "families_per_week": "92"
+   },
+   "orders": [
+    {
+     "order_no": "SO900620",
+     "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A3",
+     "title": "Timing note",
+     "quote": "volunteers leave at noon, pls before 11",
+     "order_no": "SO900620",
+     "lang": "en",
+     "facts": {},
+     "proof": "'volunteers leave at noon, pls before 11' on SO900620"
+    }
+   ],
+   "due_soon": true,
+   "priority": 29
+  },
+  {
+   "partner_id": "P-048",
+   "lang": "en",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-11",
+   "needs_email": false,
+   "contact_route": "Pantry",
+   "context": {
+    "type": "Community pantry",
+    "has_cooler": "yes",
+    "has_freezer": "no",
+    "families_per_week": "68"
+   },
+   "orders": [
+    {
+     "order_no": "SO900516",
+     "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A3",
+     "title": "Timing note",
+     "quote": "volunteers out at noon, before 11 please",
+     "order_no": "SO900516",
+     "lang": "en",
+     "facts": {},
+     "proof": "'volunteers out at noon, before 11 please' on SO900516"
+    }
+   ],
+   "due_soon": true,
+   "priority": 30
   },
   {
    "partner_id": "P-054",
@@ -4111,6 +2399,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -4172,7 +2461,95 @@
     }
    ],
    "due_soon": true,
-   "priority": 37
+   "priority": 31
+  },
+  {
+   "partner_id": "P-055",
+   "lang": "en",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-11",
+   "needs_email": true,
+   "contact_route": "School counselor (placed the order)",
+   "context": {
+    "type": "School pantry",
+    "has_cooler": "yes",
+    "has_freezer": "yes",
+    "families_per_week": "25"
+   },
+   "orders": [
+    {
+     "order_no": "SO900586",
+     "requested_date": "2026-12-14",
+     "mode": "Delivery"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A3",
+     "title": "Question: DIAPERS ASST",
+     "quote": "diapers - any?",
+     "order_no": "SO900586",
+     "lang": "en",
+     "facts": {
+      "item_code": "N9005",
+      "item": "DIAPERS ASST",
+      "packing": "1 CS",
+      "weight_per_case_lb": "22",
+      "stock_tight": true
+     },
+     "proof": "'diapers - any?' on SO900586"
+    }
+   ],
+   "due_soon": true,
+   "priority": 32
+  },
+  {
+   "partner_id": "P-060",
+   "lang": "es",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-11",
+   "needs_email": true,
+   "contact_route": "School counselor (placed the order)",
+   "context": {
+    "type": "School pantry",
+    "has_cooler": "yes",
+    "has_freezer": "yes",
+    "families_per_week": "23"
+   },
+   "orders": [
+    {
+     "order_no": "SO900244",
+     "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A2",
+     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
+     "quote": "Leche (6 galones) si tienen",
+     "order_no": "SO900244",
+     "lang": "es",
+     "facts": {
+      "item_code": "D2001",
+      "item": "MILK 1 GAL ASST",
+      "packing": "4/1 GAL",
+      "asked": "6.0 galones",
+      "proposed_cases": 2,
+      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
+      "stock_tight": false,
+      "needs_confirming": true,
+      "already_on_order": 0,
+      "checks": [],
+      "swap_out": null
+     },
+     "proof": "'Leche (6 galones) si tienen' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
+    }
+   ],
+   "due_soon": true,
+   "priority": 33
   },
   {
    "partner_id": "P-065",
@@ -4180,6 +2557,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
+   "needs_email": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
     "type": "School pantry",
@@ -4188,11 +2566,6 @@
     "families_per_week": "30"
    },
    "orders": [
-    {
-     "order_no": "SO900374",
-     "requested_date": "2026-12-16",
-     "mode": "Pickup"
-    },
     {
      "order_no": "SO900526",
      "requested_date": "2026-12-14",
@@ -4214,25 +2587,79 @@
       "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'turkeys for holiday dist?' on SO900526"
-    },
-    {
-     "type": "A3",
-     "title": "Question: MIXED GOODS",
-     "quote": "what are the dimensions of the mixed goods pallet",
-     "order_no": "SO900374",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9001",
-      "item": "MIXED GOODS",
-      "packing": "1 PALLET",
-      "weight_per_case_lb": "400",
-      "stock_tight": true
-     },
-     "proof": "'what are the dimensions of the mixed goods pallet' on SO900374"
     }
    ],
    "due_soon": true,
-   "priority": 38
+   "priority": 34
+  },
+  {
+   "partner_id": "P-070",
+   "lang": "en",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-11",
+   "needs_email": true,
+   "contact_route": "School counselor (placed the order)",
+   "context": {
+    "type": "School pantry",
+    "has_cooler": "no",
+    "has_freezer": "yes",
+    "families_per_week": "29"
+   },
+   "orders": [
+    {
+     "order_no": "SO900231",
+     "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    },
+    {
+     "order_no": "SO900531",
+     "requested_date": "2026-12-15",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A2",
+     "title": "Request: PASTA ASST",
+     "quote": "can you do pasta instead of the rice",
+     "order_no": "SO900231",
+     "lang": "en",
+     "facts": {
+      "item_code": "G7011",
+      "item": "PASTA ASST",
+      "packing": "20/1 LB",
+      "asked": "",
+      "proposed_cases": null,
+      "conversion": "no quantity given",
+      "stock_tight": false,
+      "needs_confirming": true,
+      "already_on_order": 0,
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
+      "swap_out": "G7001"
+     },
+     "proof": "'can you do pasta instead of the rice' -> G7011 20/1 LB; no quantity given"
+    },
+    {
+     "type": "A3",
+     "title": "Question: DIAPERS ASST",
+     "quote": "Diapers??",
+     "order_no": "SO900531",
+     "lang": "en",
+     "facts": {
+      "item_code": "N9005",
+      "item": "DIAPERS ASST",
+      "packing": "1 CS",
+      "weight_per_case_lb": "22",
+      "stock_tight": true
+     },
+     "proof": "'Diapers??' on SO900531"
+    }
+   ],
+   "due_soon": true,
+   "priority": 35
   },
   {
    "partner_id": "P-004",
@@ -4240,6 +2667,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4299,7 +2727,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 39
+   "priority": 36
   },
   {
    "partner_id": "P-023",
@@ -4307,6 +2735,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4348,7 +2777,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 40
+   "priority": 37
   },
   {
    "partner_id": "P-002",
@@ -4356,6 +2785,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4367,11 +2797,6 @@
     {
      "order_no": "SO900423",
      "requested_date": "2026-12-14",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900749",
-     "requested_date": "2026-12-21",
      "mode": "Pickup"
     }
    ],
@@ -4399,52 +2824,57 @@
      "lang": "en",
      "facts": {},
      "proof": "'We only have a van' on SO900423"
-    },
+    }
+   ],
+   "due_soon": true,
+   "priority": 38
+  },
+  {
+   "partner_id": "P-021",
+   "lang": "es",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-14",
+   "needs_email": true,
+   "contact_route": "Pantry",
+   "context": {
+    "type": "Church pantry",
+    "has_cooler": "yes",
+    "has_freezer": "yes",
+    "families_per_week": "56"
+   },
+   "orders": [
+    {
+     "order_no": "SO900593",
+     "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Need 8 gallons of milk",
-     "order_no": "SO900749",
-     "lang": "en",
+     "quote": "Seis galones de leche",
+     "order_no": "SO900593",
+     "lang": "es",
      "facts": {
       "item_code": "D2001",
       "item": "MILK 1 GAL ASST",
       "packing": "4/1 GAL",
-      "asked": "8.0 gallons",
+      "asked": "6.0 galones",
       "proposed_cases": 2,
-      "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
+      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
       "stock_tight": false,
-      "needs_confirming": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
      },
-     "proof": "'Need 8 gallons of milk' -> D2001 4/1 GAL; 8 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX -> 10 case(s)",
-     "quote": "10 boxes produce",
-     "order_no": "SO900749",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "10.0 boxes",
-      "proposed_cases": 10,
-      "conversion": "10 case(s)",
-      "stock_tight": false,
-      "needs_confirming": false,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'10 boxes produce' -> M3000 1 BOX ~30 LB; 10 case(s)"
+     "proof": "'Seis galones de leche' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
     }
    ],
    "due_soon": true,
-   "priority": 41
+   "priority": 39
   },
   {
    "partner_id": "P-038",
@@ -4452,6 +2882,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4468,11 +2899,6 @@
     {
      "order_no": "SO900556",
      "requested_date": "2026-12-14",
-     "mode": "Delivery"
-    },
-    {
-     "order_no": "SO900773",
-     "requested_date": "2026-12-21",
      "mode": "Delivery"
     }
    ],
@@ -4514,25 +2940,59 @@
       "swap_out": null
      },
      "proof": "'eggs needed' -> D2020 15 DZ; no quantity given"
-    },
-    {
-     "type": "A3",
-     "title": "Question: TURKEY WHOLE FRZ",
-     "quote": "Any turkeys left for holiday distribution?",
-     "order_no": "SO900773",
-     "lang": "en",
-     "facts": {
-      "item_code": "F5020",
-      "item": "TURKEY WHOLE FRZ",
-      "packing": "4 EA ~48 LB",
-      "weight_per_case_lb": "48",
-      "portal_cases_available_as_of_dec_11": 122
-     },
-     "proof": "'Any turkeys left for holiday distribution?' on SO900773"
     }
    ],
    "due_soon": true,
-   "priority": 42
+   "priority": 40
+  },
+  {
+   "partner_id": "P-013",
+   "lang": "en",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "2026-12-16",
+   "needs_email": true,
+   "contact_route": "Pantry",
+   "context": {
+    "type": "Church pantry",
+    "has_cooler": "yes",
+    "has_freezer": "yes",
+    "families_per_week": "203"
+   },
+   "orders": [
+    {
+     "order_no": "SO900350",
+     "requested_date": "2026-12-14",
+     "mode": "Delivery"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A2",
+     "title": "Request: MIXED PRODUCE BOX",
+     "quote": "Produce for 120 families please",
+     "order_no": "SO900350",
+     "lang": "en",
+     "facts": {
+      "item_code": "M3000",
+      "item": "MIXED PRODUCE BOX",
+      "packing": "1 BOX ~30 LB",
+      "asked": "",
+      "proposed_cases": null,
+      "conversion": "no quantity given",
+      "stock_tight": false,
+      "needs_confirming": true,
+      "already_on_order": 8,
+      "checks": [
+       "already 8 case(s) of this item on the order: more, or in total?"
+      ],
+      "swap_out": null
+     },
+     "proof": "'Produce for 120 families please' -> M3000 1 BOX ~30 LB; no quantity given"
+    }
+   ],
+   "due_soon": true,
+   "priority": 41
   },
   {
    "partner_id": "P-014",
@@ -4540,6 +3000,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4578,7 +3039,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 43
+   "priority": 42
   },
   {
    "partner_id": "P-030",
@@ -4586,6 +3047,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4618,7 +3080,7 @@
     }
    ],
    "due_soon": true,
-   "priority": 44
+   "priority": 43
   },
   {
    "partner_id": "P-037",
@@ -4626,6 +3088,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
+   "needs_email": true,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4658,6 +3121,47 @@
     }
    ],
    "due_soon": true,
+   "priority": 44
+  },
+  {
+   "partner_id": "P-079",
+   "lang": "en",
+   "severity": 3,
+   "first_order_date": "2026-12-14",
+   "next_distribution": "",
+   "needs_email": true,
+   "contact_route": "Pantry",
+   "context": {
+    "type": "Shelter or residential program",
+    "has_cooler": "yes",
+    "has_freezer": "no",
+    "families_per_week": "160"
+   },
+   "orders": [
+    {
+     "order_no": "SO900601",
+     "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    }
+   ],
+   "alerts": [
+    {
+     "type": "A3",
+     "title": "Question: DIAPERS ASST",
+     "quote": "any diapers",
+     "order_no": "SO900601",
+     "lang": "en",
+     "facts": {
+      "item_code": "N9005",
+      "item": "DIAPERS ASST",
+      "packing": "1 CS",
+      "weight_per_case_lb": "22",
+      "stock_tight": true
+     },
+     "proof": "'any diapers' on SO900601"
+    }
+   ],
+   "due_soon": true,
    "priority": 45
   },
   {
@@ -4666,6 +3170,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Shelter or residential program",
@@ -4700,6 +3205,7 @@
    "severity": 3,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-31",
+   "needs_email": false,
    "contact_route": "Pantry",
    "context": {
     "type": "Church pantry",
@@ -4760,850 +3266,6 @@
    ],
    "due_soon": true,
    "priority": 47
-  },
-  {
-   "partner_id": "P-053",
-   "lang": "en",
-   "severity": 1,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-11",
-   "contact_route": "School counselor (placed the order)",
-   "context": {
-    "type": "School pantry",
-    "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "39"
-   },
-   "orders": [
-    {
-     "order_no": "SO900618",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900697",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900727",
-     "requested_date": "2026-12-23",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "Call me before delivery",
-     "order_no": "SO900697",
-     "lang": "en",
-     "facts": {},
-     "proof": "'Call me before delivery' on SO900697"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MIXED PRODUCE BOX",
-     "quote": "Produce for our 120 families",
-     "order_no": "SO900618",
-     "lang": "en",
-     "facts": {
-      "item_code": "M3000",
-      "item": "MIXED PRODUCE BOX",
-      "packing": "1 BOX ~30 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Produce for our 120 families' -> M3000 1 BOX ~30 LB; no quantity given"
-    },
-    {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on this order; it's on SO900618 (same week): confirm",
-     "quote": "Cancel the oats line please",
-     "order_no": "SO900727",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [
-       "SO900618"
-      ],
-      "week": "2026-12-21 to 2026-12-27",
-      "needs_confirming": true
-     },
-     "proof": "'Cancel the oats line please' on SO900727; OATS QUICK 42 OZ that week on: SO900618"
-    },
-    {
-     "type": "B1",
-     "title": "MIXED GOODS may come short",
-     "quote": "",
-     "order_no": "SO900727",
-     "lang": null,
-     "facts": {
-      "item": "MIXED GOODS",
-      "item_code": "N9001",
-      "cases_ordered": 10,
-      "cases_likely": 0,
-      "all_orders_ask": 100,
-      "on_hand": 4,
-      "requested_date": "2026-12-23"
-     },
-     "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900727 gets 0 of 10"
-    },
-    {
-     "type": "B1",
-     "title": "OATS QUICK 42 OZ may come short",
-     "quote": "",
-     "order_no": "SO900618",
-     "lang": null,
-     "facts": {
-      "item": "OATS QUICK 42 OZ",
-      "item_code": "G7035",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 95,
-      "on_hand": 69,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "OATS QUICK 42 OZ: 95 cases asked on open orders vs 69 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900618 gets 0 of 8"
-    }
-   ],
-   "due_soon": false,
-   "priority": 48
-  },
-  {
-   "partner_id": "P-087",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-16",
-   "next_distribution": "2026-12-11",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Meal site",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "62"
-   },
-   "orders": [
-    {
-     "order_no": "SO900337",
-     "requested_date": "2026-12-16",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "do you have diapers this month",
-     "order_no": "SO900337",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'do you have diapers this month' on SO900337"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900337",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900337 gets 0 of 2"
-    }
-   ],
-   "due_soon": false,
-   "priority": 49
-  },
-  {
-   "partner_id": "P-019",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-16",
-   "next_distribution": "2026-12-14",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "148"
-   },
-   "orders": [
-    {
-     "order_no": "SO900404",
-     "requested_date": "2026-12-16",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Timing note",
-     "quote": "volunteers leave at noon, come before 11",
-     "order_no": "SO900404",
-     "lang": "en",
-     "facts": {},
-     "proof": "'volunteers leave at noon, come before 11' on SO900404"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900404",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 3,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900404 gets 0 of 3"
-    },
-    {
-     "type": "B1",
-     "title": "FLOUR AP 5# may come short",
-     "quote": "",
-     "order_no": "SO900404",
-     "lang": null,
-     "facts": {
-      "item": "FLOUR AP 5#",
-      "item_code": "G7080",
-      "cases_ordered": 8,
-      "cases_likely": 0,
-      "all_orders_ask": 108,
-      "on_hand": 74,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900404 gets 0 of 8"
-    }
-   ],
-   "due_soon": false,
-   "priority": 50
-  },
-  {
-   "partner_id": "P-052",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-16",
-   "next_distribution": "2026-12-15",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Community pantry",
-    "has_cooler": "no",
-    "has_freezer": "yes",
-    "families_per_week": "43"
-   },
-   "orders": [
-    {
-     "order_no": "SO900632",
-     "requested_date": "2026-12-16",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900632",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 2,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-16"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900632 gets 0 of 2"
-    }
-   ],
-   "due_soon": false,
-   "priority": 51
-  },
-  {
-   "partner_id": "P-039",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-11",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Community pantry",
-    "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "32"
-   },
-   "orders": [
-    {
-     "order_no": "SO900432",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: BREAD ASST",
-     "quote": "Bread if you have any",
-     "order_no": "SO900432",
-     "lang": "en",
-     "facts": {
-      "item_code": "B3001",
-      "item": "BREAD ASST",
-      "packing": "1 TOTE ~25 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Bread if you have any' -> B3001 1 TOTE ~25 LB; no quantity given"
-    },
-    {
-     "type": "B1",
-     "title": "CABBAGE may come short",
-     "quote": "",
-     "order_no": "SO900432",
-     "lang": null,
-     "facts": {
-      "item": "CABBAGE",
-      "item_code": "P1160",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 175,
-      "on_hand": 113,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900432 gets 0 of 1"
-    }
-   ],
-   "due_soon": false,
-   "priority": 52
-  },
-  {
-   "partner_id": "P-085",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-12",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Meal site",
-    "has_cooler": "no",
-    "has_freezer": "yes",
-    "families_per_week": "79"
-   },
-   "orders": [
-    {
-     "order_no": "SO900492",
-     "requested_date": "2026-12-17",
-     "mode": "Delivery"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "Do you have diapers",
-     "order_no": "SO900492",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'Do you have diapers' on SO900492"
-    },
-    {
-     "type": "B1",
-     "title": "ORANGES 88CT may come short",
-     "quote": "",
-     "order_no": "SO900492",
-     "lang": null,
-     "facts": {
-      "item": "ORANGES 88CT",
-      "item_code": "P1131",
-      "cases_ordered": 10,
-      "cases_likely": 7,
-      "all_orders_ask": 99,
-      "on_hand": 80,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "ORANGES 88CT: 99 cases asked on open orders vs 80 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900492 gets 7 of 10"
-    }
-   ],
-   "due_soon": false,
-   "priority": 53
-  },
-  {
-   "partner_id": "P-043",
-   "lang": "es",
-   "severity": 2,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-15",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Community pantry",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "27"
-   },
-   "orders": [
-    {
-     "order_no": "SO900444",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900523",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    },
-    {
-     "order_no": "SO900533",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: BREAD ASST",
-     "quote": "please add bread if available",
-     "order_no": "SO900444",
-     "lang": "en",
-     "facts": {
-      "item_code": "B3001",
-      "item": "BREAD ASST",
-      "packing": "1 TOTE ~25 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 2,
-      "checks": [
-       "already 2 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": null
-     },
-     "proof": "'please add bread if available' -> B3001 1 TOTE ~25 LB; no quantity given"
-    },
-    {
-     "type": "A2",
-     "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
-     "quote": "Leche por favor - 6 galones",
-     "order_no": "SO900533",
-     "lang": "es",
-     "facts": {
-      "item_code": "D2001",
-      "item": "MILK 1 GAL ASST",
-      "packing": "4/1 GAL",
-      "asked": "6.0 galones",
-      "proposed_cases": 2,
-      "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 0,
-      "checks": [],
-      "swap_out": null
-     },
-     "proof": "'Leche por favor - 6 galones' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
-    },
-    {
-     "type": "B1",
-     "title": "FLOUR AP 5# may come short",
-     "quote": "",
-     "order_no": "SO900523",
-     "lang": null,
-     "facts": {
-      "item": "FLOUR AP 5#",
-      "item_code": "G7080",
-      "cases_ordered": 3,
-      "cases_likely": 0,
-      "all_orders_ask": 108,
-      "on_hand": 74,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900523 gets 0 of 3"
-    },
-    {
-     "type": "B1",
-     "title": "ORANGES 88CT may come short",
-     "quote": "",
-     "order_no": "SO900533",
-     "lang": null,
-     "facts": {
-      "item": "ORANGES 88CT",
-      "item_code": "P1131",
-      "cases_ordered": 3,
-      "cases_likely": 0,
-      "all_orders_ask": 99,
-      "on_hand": 80,
-      "requested_date": "2026-12-21"
-     },
-     "proof": "ORANGES 88CT: 99 cases asked on open orders vs 80 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900533 gets 0 of 3"
-    }
-   ],
-   "due_soon": false,
-   "priority": 54
-  },
-  {
-   "partner_id": "P-003",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-17",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "105"
-   },
-   "orders": [
-    {
-     "order_no": "SO900670",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "B1",
-     "title": "FLOUR AP 5# may come short",
-     "quote": "",
-     "order_no": "SO900670",
-     "lang": null,
-     "facts": {
-      "item": "FLOUR AP 5#",
-      "item_code": "G7080",
-      "cases_ordered": 6,
-      "cases_likely": 0,
-      "all_orders_ask": 108,
-      "on_hand": 74,
-      "requested_date": "2026-12-17"
-     },
-     "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900670 gets 0 of 6"
-    }
-   ],
-   "due_soon": false,
-   "priority": 55
-  },
-  {
-   "partner_id": "P-084",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-23",
-   "next_distribution": "2026-12-11",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Meal site",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "84"
-   },
-   "orders": [
-    {
-     "order_no": "SO900771",
-     "requested_date": "2026-12-23",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: DIAPERS ASST",
-     "quote": "Do you have any diapers?",
-     "order_no": "SO900771",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9005",
-      "item": "DIAPERS ASST",
-      "packing": "1 CS",
-      "weight_per_case_lb": "22",
-      "stock_tight": true
-     },
-     "proof": "'Do you have any diapers?' on SO900771"
-    },
-    {
-     "type": "B1",
-     "title": "PRODUCE MIXED PALLET may come short",
-     "quote": "",
-     "order_no": "SO900771",
-     "lang": null,
-     "facts": {
-      "item": "PRODUCE MIXED PALLET",
-      "item_code": "M5500",
-      "cases_ordered": 5,
-      "cases_likely": 0,
-      "all_orders_ask": 127,
-      "on_hand": 6,
-      "requested_date": "2026-12-23"
-     },
-     "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900771 gets 0 of 5"
-    },
-    {
-     "type": "B1",
-     "title": "COOKING OIL 48 OZ may come short",
-     "quote": "",
-     "order_no": "SO900771",
-     "lang": null,
-     "facts": {
-      "item": "COOKING OIL 48 OZ",
-      "item_code": "G7090",
-      "cases_ordered": 1,
-      "cases_likely": 0,
-      "all_orders_ask": 111,
-      "on_hand": 96,
-      "requested_date": "2026-12-23"
-     },
-     "proof": "COOKING OIL 48 OZ: 111 cases asked on open orders vs 96 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900771 gets 0 of 1"
-    }
-   ],
-   "due_soon": false,
-   "priority": 56
-  },
-  {
-   "partner_id": "P-020",
-   "lang": "en",
-   "severity": 2,
-   "first_order_date": "2026-12-23",
-   "next_distribution": "2026-12-12",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "yes",
-    "has_freezer": "yes",
-    "families_per_week": "321"
-   },
-   "orders": [
-    {
-     "order_no": "SO900789",
-     "requested_date": "2026-12-23",
-     "mode": "Delivery"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "B1",
-     "title": "OATS QUICK 42 OZ may come short",
-     "quote": "",
-     "order_no": "SO900789",
-     "lang": null,
-     "facts": {
-      "item": "OATS QUICK 42 OZ",
-      "item_code": "G7035",
-      "cases_ordered": 6,
-      "cases_likely": 0,
-      "all_orders_ask": 95,
-      "on_hand": 69,
-      "requested_date": "2026-12-23"
-     },
-     "proof": "OATS QUICK 42 OZ: 95 cases asked on open orders vs 69 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900789 gets 0 of 6"
-    }
-   ],
-   "due_soon": false,
-   "priority": 57
-  },
-  {
-   "partner_id": "P-066",
-   "lang": "en",
-   "severity": 3,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-11",
-   "contact_route": "School counselor (placed the order)",
-   "context": {
-    "type": "School pantry",
-    "has_cooler": "no",
-    "has_freezer": "yes",
-    "families_per_week": "33"
-   },
-   "orders": [
-    {
-     "order_no": "SO900751",
-     "requested_date": "2026-12-17",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A2",
-     "title": "Request: PASTA ASST",
-     "quote": "Can we swap the rice for pasta?",
-     "order_no": "SO900751",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7011",
-      "item": "PASTA ASST",
-      "packing": "20/1 LB",
-      "asked": "",
-      "proposed_cases": null,
-      "conversion": "no quantity given",
-      "stock_tight": false,
-      "needs_confirming": true,
-      "already_on_order": 8,
-      "checks": [
-       "swap out RICE LONG GRAIN 2#",
-       "already 8 case(s) of this item on the order: more, or in total?"
-      ],
-      "swap_out": "G7001"
-     },
-     "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
-    }
-   ],
-   "due_soon": false,
-   "priority": 58
-  },
-  {
-   "partner_id": "P-033",
-   "lang": "en",
-   "severity": 3,
-   "first_order_date": "2026-12-17",
-   "next_distribution": "2026-12-12",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "no",
-    "has_freezer": "no",
-    "families_per_week": "101"
-   },
-   "orders": [
-    {
-     "order_no": "SO900734",
-     "requested_date": "2026-12-17",
-     "mode": "Delivery"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: MIXED GOODS",
-     "quote": "How big is the MIXED GOODS pallet?",
-     "order_no": "SO900734",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9001",
-      "item": "MIXED GOODS",
-      "packing": "1 PALLET",
-      "weight_per_case_lb": "400",
-      "stock_tight": true
-     },
-     "proof": "'How big is the MIXED GOODS pallet?' on SO900734"
-    }
-   ],
-   "due_soon": false,
-   "priority": 59
-  },
-  {
-   "partner_id": "P-058",
-   "lang": "en",
-   "severity": 3,
-   "first_order_date": "2026-12-21",
-   "next_distribution": "2026-12-11",
-   "contact_route": "School counselor (placed the order)",
-   "context": {
-    "type": "School pantry",
-    "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "20"
-   },
-   "orders": [
-    {
-     "order_no": "SO900640",
-     "requested_date": "2026-12-21",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: TURKEY WHOLE FRZ",
-     "quote": "Turkeys left?",
-     "order_no": "SO900640",
-     "lang": "en",
-     "facts": {
-      "item_code": "F5020",
-      "item": "TURKEY WHOLE FRZ",
-      "packing": "4 EA ~48 LB",
-      "weight_per_case_lb": "48",
-      "portal_cases_available_as_of_dec_11": 122
-     },
-     "proof": "'Turkeys left?' on SO900640"
-    }
-   ],
-   "due_soon": false,
-   "priority": 60
-  },
-  {
-   "partner_id": "P-032",
-   "lang": "en",
-   "severity": 3,
-   "first_order_date": "2026-12-22",
-   "next_distribution": "2026-12-12",
-   "contact_route": "Pantry",
-   "context": {
-    "type": "Church pantry",
-    "has_cooler": "yes",
-    "has_freezer": "no",
-    "families_per_week": "108"
-   },
-   "orders": [
-    {
-     "order_no": "SO900667",
-     "requested_date": "2026-12-22",
-     "mode": "Pickup"
-    }
-   ],
-   "alerts": [
-    {
-     "type": "A3",
-     "title": "Question: MIXED GOODS",
-     "quote": "size of MIXED GOODS pallet?",
-     "order_no": "SO900667",
-     "lang": "en",
-     "facts": {
-      "item_code": "N9001",
-      "item": "MIXED GOODS",
-      "packing": "1 PALLET",
-      "weight_per_case_lb": "400",
-      "stock_tight": true
-     },
-     "proof": "'size of MIXED GOODS pallet?' on SO900667"
-    }
-   ],
-   "due_soon": false,
-   "priority": 61
   }
  ],
  "b1_likely_cuts": [
@@ -7185,15 +4847,6 @@
    "note": "Pantry wrote on SO900588: 'Freezer is full this week'"
   },
   {
-   "kind": "Hold? (ask pantry first)",
-   "order_no": "SO900719",
-   "partner_id": "P-009",
-   "item_code": "",
-   "item": "Frozen items",
-   "cases": 7,
-   "note": "Pantry wrote on SO900588: 'Freezer is full this week'"
-  },
-  {
    "kind": "Key in (after approval)",
    "order_no": "SO900645",
    "partner_id": "P-027",
@@ -7266,24 +4919,6 @@
    "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
   },
   {
-   "kind": "Hold? (ask pantry first)",
-   "order_no": "SO900706",
-   "partner_id": "P-026",
-   "item_code": "",
-   "item": "Frozen items",
-   "cases": 5,
-   "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
-  },
-  {
-   "kind": "Hold? (ask pantry first)",
-   "order_no": "SO900758",
-   "partner_id": "P-026",
-   "item_code": "",
-   "item": "Frozen items",
-   "cases": 7,
-   "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
-  },
-  {
    "kind": "Pull (ask pantry first)",
    "order_no": "SO900431",
    "partner_id": "P-040",
@@ -7291,258 +4926,6 @@
    "item": "OATS QUICK 42 OZ",
    "cases": 3,
    "note": "Pantry wrote on SO900643: 'oats line - cancel please'"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900770",
-   "partner_id": "P-013",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "8 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900770",
-   "partner_id": "P-013",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": 10,
-   "note": "10 case(s); already 2 case(s) of this item on the order: more, or in total?"
-  },
-  {
-   "kind": "Swap (after approval)",
-   "order_no": "SO900714",
-   "partner_id": "P-024",
-   "item_code": "G7011",
-   "item": "PASTA ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900444",
-   "partner_id": "P-043",
-   "item_code": "B3001",
-   "item": "BREAD ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; already 2 case(s) of this item on the order: more, or in total?"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900432",
-   "partner_id": "P-039",
-   "item_code": "B3001",
-   "item": "BREAD ASST",
-   "cases": "staff to set",
-   "note": "no quantity given"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900443",
-   "partner_id": "P-063",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "6 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Swap (after approval)",
-   "order_no": "SO900456",
-   "partner_id": "P-049",
-   "item_code": "G7011",
-   "item": "PASTA ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900478",
-   "partner_id": "P-044",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "8 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900478",
-   "partner_id": "P-044",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": 10,
-   "note": "10 case(s)"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900515",
-   "partner_id": "P-022",
-   "item_code": "F5001",
-   "item": "PROTEIN ASST FRZ",
-   "cases": "staff to set",
-   "note": "no quantity given"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900465",
-   "partner_id": "P-070",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": "staff to set",
-   "note": "no quantity given; already 2 case(s) of this item on the order: more, or in total?"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900706",
-   "partner_id": "P-026",
-   "item_code": "D2020",
-   "item": "EGGS 15 DZ",
-   "cases": "staff to set",
-   "note": "no quantity given; $7.25 per case"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900758",
-   "partner_id": "P-026",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "6 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Swap (after approval)",
-   "order_no": "SO900751",
-   "partner_id": "P-066",
-   "item_code": "G7011",
-   "item": "PASTA ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; swap out RICE LONG GRAIN 2#; already 8 case(s) of this item on the order: more, or in total?"
-  },
-  {
-   "kind": "Swap (after approval)",
-   "order_no": "SO900746",
-   "partner_id": "P-069",
-   "item_code": "G7011",
-   "item": "PASTA ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900565",
-   "partner_id": "P-012",
-   "item_code": "F5001",
-   "item": "PROTEIN ASST FRZ",
-   "cases": "staff to set",
-   "note": "no quantity given; already 2 case(s) of this item on the order: more, or in total?"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900776",
-   "partner_id": "P-035",
-   "item_code": "B3001",
-   "item": "BREAD ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; already 1 case(s) of this item on the order: more, or in total?"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900477",
-   "partner_id": "P-001",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": "staff to set",
-   "note": "no quantity given"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900533",
-   "partner_id": "P-043",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "6 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900618",
-   "partner_id": "P-053",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": "staff to set",
-   "note": "no quantity given"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900675",
-   "partner_id": "P-063",
-   "item_code": "B3001",
-   "item": "BREAD ASST",
-   "cases": "staff to set",
-   "note": "no quantity given"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900630",
-   "partner_id": "P-021",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "8 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900630",
-   "partner_id": "P-021",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": 10,
-   "note": "10 case(s)"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900761",
-   "partner_id": "P-022",
-   "item_code": "F5001",
-   "item": "PROTEIN ASST FRZ",
-   "cases": "staff to set",
-   "note": "no quantity given"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900749",
-   "partner_id": "P-002",
-   "item_code": "D2001",
-   "item": "MILK 1 GAL ASST",
-   "cases": 2,
-   "note": "8 gal / 4 gal per case = 2 case(s), rounded up"
-  },
-  {
-   "kind": "Key in (after approval)",
-   "order_no": "SO900749",
-   "partner_id": "P-002",
-   "item_code": "M3000",
-   "item": "MIXED PRODUCE BOX",
-   "cases": 10,
-   "note": "10 case(s)"
-  },
-  {
-   "kind": "Swap (after approval)",
-   "order_no": "SO900635",
-   "partner_id": "P-024",
-   "item_code": "G7011",
-   "item": "PASTA ASST",
-   "cases": "staff to set",
-   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
-  },
-  {
-   "kind": "Pull (ask pantry first)",
-   "order_no": "SO900618",
-   "partner_id": "P-053",
-   "item_code": "G7035",
-   "item": "OATS QUICK 42 OZ",
-   "cases": 8,
-   "note": "Pantry wrote on SO900727: 'Cancel the oats line please'"
   }
  ],
  "b3_confirmed_cuts_replay": [
@@ -9251,9 +6634,9 @@
   }
  ],
  "counts": {
-  "A1": 13,
-  "B1": 89,
-  "A3": 41,
-  "A2": 65
+  "A1": 7,
+  "B1": 35,
+  "A2": 38,
+  "A3": 24
  }
 }

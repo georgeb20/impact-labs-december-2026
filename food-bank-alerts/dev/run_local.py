@@ -124,7 +124,7 @@ def draft(client, work, pantries):
         return {"partner_id": p["partner_id"], "lang": p["lang"], **e}
 
     with ThreadPoolExecutor(8) as ex:
-        return {"model": EMAIL_MODEL, "emails": list(ex.map(one, pantries))}
+        return {"model": EMAIL_MODEL, "emails": list(ex.map(one, [p for p in pantries if p.get("needs_email", True)]))}
 
 
 def main():
