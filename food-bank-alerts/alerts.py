@@ -680,28 +680,27 @@ def cmd_excel(args):
     for w in pulls:
         decisions.append([f"{w['partner_id']} {plain(w['item']).lower()}", w["note"].replace("Pantry wrote on", "Wrote on"),
                           f"If they confirm: remove {w['cases']} cases from {w['order_no']}", status(w["partner_id"])])
-    t2.append([f"{len(decisions)} warehouse decisions before packing"]); t2["A1"].font = Font(bold=True, size=16, color=green)
-    t2.append([f"Orders due {start} – {end}  ·  proposals only: the warehouse lead decides  ·  pantry status comes from tab 1"])
-    t2["A2"].font = Font(color="555555")
-    head(t2, ["What", "Why", "Proposal", "Pantry status"])
-    for r in decisions:
-        t2.append(r)
+    t2.title = "2. Comments to key in"
     adds = defaultdict(list)
     for w in P["warehouse_lines"]:
         if w["kind"].startswith("Key in") and isinstance(w["cases"], (int, float)) and w["cases"]:
             adds[(w["order_no"], w["partner_id"])].append(f"{plain(w['item'])}: {w['cases']} cases")
-    t2.append([])
-    t2.append([f"Comment requests ready to key in ({len(adds)} orders, clear amounts only)"])
-    t2[t2.max_row][0].font = Font(bold=True, size=12)
-    head(t2, ["Order", "Pantry", "Add", ""])
+    vague = defaultdict(list)
+    for w in P["warehouse_lines"]:
+        if w["kind"].startswith(("Key in", "Swap")) and not isinstance(w["cases"], (int, float)):
+            vague[(w["order_no"], w["partner_id"])].append(plain(w["item"]))
+    t2.append([f"{len(adds)} orders have comment requests ready to key in"]); t2["A1"].font = Font(bold=True, size=16, color=green)
+    t2.append([f"Read from the comment boxes on orders due {start} – {end} and converted to cases, so nobody retypes them. "
+               f"Print for the warehouse; staff approve each line."]); t2["A2"].font = Font(color="555555")
+    head(t2, ["Order", "Pantry", "Add (cases)"])
     for (no, pid), items in sorted(adds.items()):
-        t2.append([no, pid, "; ".join(items), ""])
-    vague = sum(1 for w in P["warehouse_lines"] if w["kind"].startswith(("Key in", "Swap")) and not isinstance(w["cases"], (int, float)))
-    mixed = [plain(x["item"]) for x, _ in shortages if "MIXED" in x["item"]]
+        t2.append([no, pid, "; ".join(items)])
     t2.append([])
-    t2.append([f"Not shown: {', '.join(mixed).lower()} shortages (donated, always vary); {vague} requests with no amount."])
+    t2.append([f"{len(vague)} more orders asked for something with no amount (e.g. 'Need eggs'). Left for staff: "
+               + ", ".join(f"{no} {', '.join(sorted(set(v))).lower()}" for (no, _), v in sorted(vague.items())[:6])
+               + (" ..." if len(vague) > 6 else "")])
     t2[t2.max_row][0].font = Font(italic=True, color="555555")
-    for col, w in zip("ABCD", [20, 42, 60, 15]):
+    for col, w in zip("ABC", [14, 10, 70]):
         t2.column_dimensions[col].width = w
     for row in t2.iter_rows(min_row=4):
         for c in row:
@@ -709,11 +708,11 @@ def cmd_excel(args):
     t2.page_setup.orientation = "landscape"
     t2.sheet_properties.pageSetUpPr.fitToPage = True
     t2.page_setup.fitToWidth, t2.page_setup.fitToHeight = 1, 0
-    rows = decisions
+    rows = list(adds)
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
     wb.save(out)
-    print(f"Saved {out}: {len(todo)} pantries to contact, {len(rows)} warehouse decisions.")
+    print(f"Saved {out}: {len(todo)} pantries to contact, {len(rows)} orders with comment lines to key in.")
 
 
 def main():
