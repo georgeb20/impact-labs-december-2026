@@ -29,7 +29,7 @@ Partners and the distribution calendar are optional.
 | Tab | What's on it | Who uses it |
 |---|---|---|
 | **1. Contact today** | Only the pantries the truck would surprise: 6 of the 47 checked in the sample. Each row says what's wrong in one line and has a one-way "what to expect" email (English or Spanish) to approve. Red rows are freezer clashes, amber rows are real shortages. | Programs Facilitator |
-| **2. Warehouse changes** | The short items with a suggested split, then one row per proposed change (hold frozen cases, add a requested line, swap, remove). Each row shows the pantry's status from tab 1. | Warehouse lead, printed |
+| **2. Warehouse** | "6 warehouse decisions before packing": the real shortages with a suggested split (flour: SO900569 gets 5 of 10), and the holds or removals tied to the pantries on tab 1, each showing that pantry's status. Below it are the comment requests with clear amounts, ready to key in (13 orders). | Warehouse lead, printed |
 
 **What counts as urgent:** the truck brings something the pantry said it can't take (freezer full, but frozen cases are coming), an item they tried to cancel is still coming because they wrote it on the wrong order, or a real shortage of something they ordered. Donated mixed pallets that always vary, milk conversions and routine requests go to the warehouse tab, not to the Facilitator.
 

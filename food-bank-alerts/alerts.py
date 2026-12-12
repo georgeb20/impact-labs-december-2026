@@ -652,52 +652,68 @@ def cmd_excel(args):
     dv.add(f"E4:E{3 + len(todo)}")
     last1 = 3 + len(todo)
 
-    # Tab 2
-    t2 = wb.create_sheet("2. Warehouse changes")
-    t2.append([f"Warehouse changes: orders due {start} – {end}"]); t2["A1"].font = Font(bold=True, size=14, color=green)
-    t2.append(["Proposals for the warehouse lead, who decides each one. Pantry status comes from tab 1."]); t2["A2"].font = Font(italic=True, color="555555")
-    t2.append([]); t2.append(["Short items (orders due by " + end + ")"]); t2[t2.max_row][0].font = Font(bold=True, size=12)
-    head(t2, ["Item", "Asked / on hand", "Orders likely short", "Suggested split (by due date, then order time)"])
-    for x, cut in shortages:
-        split = ", ".join(f"{c['order_no']} {c['cases_likely']}/{c['cases_ordered']}" for c in cut[:5]) + \
-                (f" (+{len(cut) - 5} more)" if len(cut) > 5 else "")
-        t2.append([plain(x["item"]), f"{x['cases_asked']} / {x['cases_on_hand']}", len(cut), split])
-    t2.append([]); t2.append(["Order changes"]); t2[t2.max_row][0].font = Font(bold=True, size=12)
-    head(t2, ["Due", "Order", "Pantry", "Proposed change", "Why", "Pantry status"])
-    date_of = {o["order_no"]: o["requested_date"] for p in P["pantries"] for o in p["orders"]}
-    rows = []
+    # Tab 2: only real warehouse decisions
+    t2 = wb.create_sheet("2. Warehouse")
+    real_short = [(x, cut) for x, cut in shortages if "MIXED" not in x["item"]]
+    urgent_ids = {p["partner_id"] for p in todo}
+    holds = defaultdict(list)
+    pulls = []
     for w in P["warehouse_lines"]:
-        k = w["kind"]
-        if k.startswith("Hold"):
-            change = f"Hold {w['cases']} frozen cases if the pantry asks"
-        elif k.startswith("Key in"):
-            change = f"Add {plain(w['item'])}" + (f" ({w['cases']} cases)" if isinstance(w["cases"], (int, float)) else " (amount from pantry)")
-        elif k.startswith("Swap"):
-            change = f"Swap in {plain(w['item'])}" + (f" ({w['cases']} cases)" if isinstance(w["cases"], (int, float)) else " (amount from pantry)")
-        elif k.startswith("Pull"):
-            change = f"Remove {plain(w['item'])} ({w['cases']} cases)" + (" if the pantry confirms" if "ask" in k else "")
-        else:
-            continue
-        rows.append((date_of.get(w["order_no"], "9999"), w["order_no"], w["partner_id"], change, w["note"]))
-    for r in sorted(rows):
-        t2.append([fmt_date(r[0]) if r[0] != "9999" else "", r[1], r[2], r[3], r[4], None])
-        n = t2.max_row
-        t2.cell(n, 6).value = (f"=IFERROR(INDEX('1. Contact today'!$E$4:$E${last1},"
-                               f"MATCH(C{n},'1. Contact today'!$A$4:$A${last1},0)),\"\")")
-    for col, w in zip("ABCDEF", [22, 16, 18, 52, 52, 14]):
+        if w["partner_id"] in urgent_ids and w["kind"].startswith("Hold"):
+            holds[w["partner_id"]].append(w)
+        elif w["partner_id"] in urgent_ids and w["kind"].startswith("Pull"):
+            pulls.append(w)
+    status = lambda pid: (f"=IFERROR(INDEX('1. Contact today'!$E$4:$E${last1},"
+                          f"MATCH(\"{pid}\",'1. Contact today'!$A$4:$A${last1},0)),\"\")")
+    decisions = []
+    for x, cut in real_short:
+        decisions.append([plain(x["item"]), f"{x['cases_asked']} cases asked, {x['cases_on_hand']} on hand",
+                          "; ".join(f"{c['order_no']} ({c['partner_id']}) gets {c['cases_likely']} of {c['cases_ordered']}" for c in cut),
+                          ""])
+    for pid, ws_ in holds.items():
+        n = sum(w["cases"] for w in ws_)
+        total = next((a["facts"]["total_cases"] for p in todo if p["partner_id"] == pid for a in p["alerts"]
+                      if "total_cases" in a["facts"]), n)
+        later = f" ({total - n} more on later orders this week)" if total > n else ""
+        decisions.append([f"{pid} frozen", ws_[0]["note"].replace("Pantry wrote on", "Wrote on"),
+                          f"If they ask: hold {n} frozen cases on " + ", ".join(w["order_no"] for w in ws_) + later, status(pid)])
+    for w in pulls:
+        decisions.append([f"{w['partner_id']} {plain(w['item']).lower()}", w["note"].replace("Pantry wrote on", "Wrote on"),
+                          f"If they confirm: remove {w['cases']} cases from {w['order_no']}", status(w["partner_id"])])
+    t2.append([f"{len(decisions)} warehouse decisions before packing"]); t2["A1"].font = Font(bold=True, size=16, color=green)
+    t2.append([f"Orders due {start} – {end}  ·  proposals only: the warehouse lead decides  ·  pantry status comes from tab 1"])
+    t2["A2"].font = Font(color="555555")
+    head(t2, ["What", "Why", "Proposal", "Pantry status"])
+    for r in decisions:
+        t2.append(r)
+    adds = defaultdict(list)
+    for w in P["warehouse_lines"]:
+        if w["kind"].startswith("Key in") and isinstance(w["cases"], (int, float)) and w["cases"]:
+            adds[(w["order_no"], w["partner_id"])].append(f"{plain(w['item'])}: {w['cases']} cases")
+    t2.append([])
+    t2.append([f"Comment requests ready to key in ({len(adds)} orders, clear amounts only)"])
+    t2[t2.max_row][0].font = Font(bold=True, size=12)
+    head(t2, ["Order", "Pantry", "Add", ""])
+    for (no, pid), items in sorted(adds.items()):
+        t2.append([no, pid, "; ".join(items), ""])
+    vague = sum(1 for w in P["warehouse_lines"] if w["kind"].startswith(("Key in", "Swap")) and not isinstance(w["cases"], (int, float)))
+    mixed = [plain(x["item"]) for x, _ in shortages if "MIXED" in x["item"]]
+    t2.append([])
+    t2.append([f"Not shown: {', '.join(mixed).lower()} shortages (donated, always vary); {vague} requests with no amount."])
+    t2[t2.max_row][0].font = Font(italic=True, color="555555")
+    for col, w in zip("ABCD", [20, 42, 60, 15]):
         t2.column_dimensions[col].width = w
     for row in t2.iter_rows(min_row=4):
         for c in row:
             c.alignment = wrap
     t2.page_setup.orientation = "landscape"
-    t2.page_setup.fitToWidth = 1
     t2.sheet_properties.pageSetUpPr.fitToPage = True
-    t2.page_setup.fitToHeight = 0
+    t2.page_setup.fitToWidth, t2.page_setup.fitToHeight = 1, 0
+    rows = decisions
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
     wb.save(out)
-    print(f"Saved {out}: {len(pantries)} pantries, {len(shortages)} items short, "
-          f"{len(rows)} order changes.")
+    print(f"Saved {out}: {len(todo)} pantries to contact, {len(rows)} warehouse decisions.")
 
 
 def main():
