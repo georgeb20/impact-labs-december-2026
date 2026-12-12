@@ -22,7 +22,7 @@ Each morning, before the warehouse processes orders, a Claude Skill reads the Pr
 - the portal's Available Food List
 - the warehouse pallet list
 
-Partners and the distribution calendar are optional.
+
 
 **Out:** one Excel file covering only the orders the warehouse processes next. The sample snapshot is Friday morning, so that's orders due Mon Dec 14–Tue Dec 15. Partners can still change these orders, and the warehouse processes each order 48 hours ahead. The checks still read the whole week, so a "freezer is full" note is compared with every frozen case that pantry has coming.
 

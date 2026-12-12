@@ -20,8 +20,6 @@ FILES = {  # role -> filename patterns (first match wins)
     "lines": ["*order_lines*.csv", "*lines*.csv"],
     "foodlist": ["*available_food*.csv", "*food_list*.csv"],
     "inventory": ["*inventory*.csv", "*pallet*.csv"],
-    "partners": ["*partners*.csv"],
-    "calendar": ["*distribution_calendar*.csv", "*calendar*.csv"],
 }
 REQUIRED = ["orders", "lines", "foodlist", "inventory"]
 

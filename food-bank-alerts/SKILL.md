@@ -16,7 +16,7 @@ description: Montgomery County Food Bank morning alert check for the Programs Fa
 
 ## Steps
 
-1. **Find the files.** Put the attached CSVs in one folder (e.g. `/tmp/exports`). Required: orders, order lines, available food list, warehouse pallet list (inventory). Optional: partners, distribution calendar. File names are matched by pattern (`*orders.csv`, `*order_lines*`, `*available_food*`, `*inventory*`, `*partners*`, `*calendar*`). If a required file is missing, ask for it.
+1. **Find the files.** Put the attached CSVs in one folder (e.g. `/tmp/exports`). Needed: orders, order lines, available food list, warehouse pallet list (inventory). File names are matched by pattern (`*orders.csv`, `*order_lines*`, `*available_food*`, `*inventory*`). If a required file is missing, ask for it.
 2. **Stock check.** Run:
    `python alerts.py prepare --data /tmp/exports --work /tmp/alerts`
    Show the Facilitator the printed summary (open orders, items likely short).

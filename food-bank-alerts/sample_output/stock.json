@@ -1,12 +1,10 @@
 {
  "snapshot": "Dec 11, 6:30 AM",
  "files": {
-  "orders": "../data/p3_orders.csv",
-  "lines": "../data/p3_order_lines.csv",
-  "foodlist": "../data/p3_available_food_list.csv",
-  "inventory": "../data/p1_inventory_on_hand.csv",
-  "partners": "../data/shared_partners.csv",
-  "calendar": "../data/shared_distribution_calendar.csv"
+  "orders": "../../data/p3_orders.csv",
+  "lines": "../../data/p3_order_lines.csv",
+  "foodlist": "../../data/p3_available_food_list.csv",
+  "inventory": "../../data/p1_inventory_on_hand.csv"
  },
  "open_orders": 153,
  "open_pantries": 65,
