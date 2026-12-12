@@ -23,4 +23,4 @@ Claude reads the comments in English and Spanish and writes the emails. Python d
 
 **Real:** It runs end to end as an uploaded Skill in the Claude app, on the sample exports. Python does the stock math, and code checks every number in every email. On past orders it matched what staff keyed by hand: 62 of 62 items and 35 of 35 case counts.
 
-**Faked:** All data is invented. Shortages assume orders are filled by due date, then order time, since the warehouse's real rule is unknown. Nothing sends automatically or edits Primarius.
+**Faked:** The data. Everything runs on the event's invented sample exports.
