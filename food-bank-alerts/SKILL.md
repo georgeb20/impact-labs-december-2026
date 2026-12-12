@@ -1,6 +1,6 @@
 ---
 name: food-bank-alerts
-description: Montgomery County Food Bank morning alert check for the Programs Facilitator. Use when the user attaches Primarius exports (orders, order lines, available food list, warehouse pallet list) and asks to "run the morning alert check" or to find pantries about to be surprised by cuts or missed comment-box notes. Produces one Excel file with Partner Alerts (one drafted email per pantry), a Warehouse Sheet and a Call Lookup.
+description: Montgomery County Food Bank morning alert check for the Programs Facilitator. Use when the user attaches Primarius exports (orders, order lines, available food list, warehouse pallet list) and asks to "run the morning alert check" or to find pantries about to be surprised by cuts or missed comment-box notes. Produces one Excel file: "Key into Primarius" (comment requests turned into order lines, including removals) and "Contact today" (the few pantries the truck would surprise, each with a drafted email).
 ---
 
 # Morning alert check (MCFB Programs)
@@ -22,9 +22,9 @@ description: Montgomery County Food Bank morning alert check for the Programs Fa
    Show the Facilitator the printed summary (open orders, items likely short).
 3. **Read the comments.** Open `/tmp/alerts/comments_to_read.json`. For every string in `distinct_comments`, write one extraction following the rules below, and save them all as `/tmp/alerts/extractions.json` in the format `{"extractions": [{"comment": "<exact text>", "items": [...]}]}`.
 4. **Check them.** Run `python alerts.py check --data /tmp/exports --work /tmp/alerts`. This checks every limit against all of the pantry's orders that week, converts requests into cases using packing, checks price, limits and stock, and merges everything per pantry into `/tmp/alerts/pantries.json`.
-5. **Draft emails.** For each pantry in `pantries.json`, write one email following the email rules and `email_template.md`. Save as `/tmp/alerts/emails.json`: `{"emails": [{"partner_id": "P-009", "lang": "en", "subject": "...", "body": "..."}]}`.
-6. **Build the Excel file.** Run `python alerts.py excel --data /tmp/exports --work /tmp/alerts --out /tmp/alerts/morning_alerts.xlsx` and give the Facilitator the file. The "Number check" column flags any number in a draft that isn't in the data; fix those drafts before handing over.
-7. **Summarize in 5 lines:** pantries with alerts, the top 3 by priority and why, items likely short, stock not on the portal, and a reminder that nothing has been sent.
+5. **Draft emails.** For each pantry in `pantries.json` with `needs_email: true` (the truck would surprise them: a storage clash or a real shortage), write one email following the email rules and `email_template.md`. Save as `/tmp/alerts/emails.json`: `{"emails": [{"partner_id": "P-009", "lang": "en", "subject": "...", "body": "..."}]}`.
+6. **Build the Excel file.** Run `python alerts.py excel --data /tmp/exports --work /tmp/alerts --out /tmp/alerts/morning_alerts.xlsx` and give the Facilitator the file. Tab 1 "Key into Primarius": every comment request as order lines to add or remove (a cancel written on the wrong order becomes a removal on the order that has the item). Tab 2 "Contact today": the pantries to warn. A draft that starts with "CHECK NUMBERS" contains a number that isn't in the data; fix it before handing over.
+7. **Summarize in 3 lines:** how many orders have lines to key in, which pantries to contact and why, and a reminder that nothing has been sent.
 
 <!-- extraction-rules -->
 ## Extraction rules (reading comments)
@@ -60,7 +60,6 @@ You write one short, one-way email from MCFB Programs to one pantry: **what to e
 - **Use only the facts given.** Every number, date, item and order number must come from the facts. No arithmetic of your own (don't turn 2 cases into "8 gallons"). Don't mention storage equipment from our records.
 - **One bullet per topic, most surprising first:**
   - Storage clash: "You said your freezer is full, but your orders this week still include {N} frozen cases. Reply if we should hold them."
-  - Cancel that isn't on that order: "You asked to cancel {item} on {order}, but it's on {other order}, so it will still come unless you reply."
   - Likely shortage (one bullet for all): "{items} may come in lower than ordered or not at all; we'll know after packing."
   - Request with a clear amount: "Your note '{quote}' = {N} case(s) of {item}; we've asked the warehouse to add it if available."
   - Request with no amount, a swap, or "same as last week": "Your note '{quote}' had no amount, so nothing was added yet."
@@ -72,4 +71,4 @@ You write one short, one-way email from MCFB Programs to one pantry: **what to e
 ## Limits to state if asked
 - One snapshot: the shortage forecast assumes orders are filled by delivery date, then order time. The real rule is the warehouse's.
 - We check, we don't reserve: requests are added up per item, but nothing is held.
-- Confirmed cuts (the "B3" tab) only exist after the warehouse processes orders; in the sample they are a replay of past orders.
+- Confirmed cuts only exist after the warehouse processes orders; this check warns before that.

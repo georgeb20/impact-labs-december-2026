@@ -60,24 +60,6 @@
       "on_other_orders": true
      },
      "proof": "'no freezer space this wk' on SO900431; frozen cases this week: SO900344 (2026-12-14) 14, SO900431 (2026-12-14) 4"
-    },
-    {
-     "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on this order; it's on SO900431 (same week): confirm",
-     "quote": "oats line - cancel please",
-     "order_no": "SO900643",
-     "lang": "en",
-     "facts": {
-      "item_code": "G7035",
-      "item": "OATS QUICK 42 OZ",
-      "on_this_order": false,
-      "found_on_orders_same_week": [
-       "SO900431"
-      ],
-      "week": "2026-12-14 to 2026-12-20",
-      "needs_confirming": true
-     },
-     "proof": "'oats line - cancel please' on SO900643; OATS QUICK 42 OZ that week on: SO900431"
     }
    ],
    "due_soon": true,
@@ -4976,7 +4958,8 @@
    "item_code": "G7035",
    "item": "OATS QUICK 42 OZ",
    "cases": 1,
-   "note": "Pantry wrote on SO900659: 'Cancel oats line'"
+   "note": "Pantry wrote on SO900659: 'Cancel oats line'",
+   "quote": "Cancel oats line"
   },
   {
    "kind": "Key in (after approval)",
@@ -5186,13 +5169,14 @@
    "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
   },
   {
-   "kind": "Pull (ask pantry first)",
+   "kind": "Pull",
    "order_no": "SO900431",
    "partner_id": "P-040",
    "item_code": "G7035",
    "item": "OATS QUICK 42 OZ",
    "cases": 3,
-   "note": "Pantry wrote on SO900643: 'oats line - cancel please'"
+   "note": "Pantry wrote on SO900643: 'oats line - cancel please' (wrong order: the item is on SO900431)",
+   "quote": "oats line - cancel please"
   }
  ],
  "b3_confirmed_cuts_replay": [
@@ -6901,7 +6885,7 @@
   }
  ],
  "counts": {
-  "A1": 4,
+  "A1": 3,
   "B1": 3
  }
 }

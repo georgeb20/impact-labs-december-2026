@@ -370,10 +370,12 @@ def cmd_check(args):
                      "proof": f"'{quote}' on {o['order_no']}; {nm} that week on: {', '.join(where) or 'none'}"}
                 alerts[pid].append(a)
                 if target:
-                    warehouse_lines.append({"kind": "Pull" + ("" if here else " (ask pantry first)"),
+                    warehouse_lines.append({"kind": "Pull",
                                             "order_no": target, "partner_id": pid, "item_code": code, "item": nm,
                                             "cases": sum(x["cases"] for x in cart(m, target) if x["item_code"] == code),
-                                            "note": f"Pantry wrote on {o['order_no']}: '{quote}'"})
+                                            "note": f"Pantry wrote on {o['order_no']}: '{quote}'"
+                                                    + ("" if here else f" (wrong order: the item is on {target})"),
+                                            "quote": quote})
             elif t in ("request", "swap") and it.get("item_code") in m["food"]:
                 code = it["item_code"]
                 requested_codes.add(code)
@@ -487,8 +489,6 @@ def cmd_check(args):
         f = a["facts"]
         if a["type"] == "A1" and "total_cases" in f:
             return True                                   # storage clash
-        if a["type"] == "A1" and f.get("found_on_orders_same_week") and not f.get("on_this_order"):
-            return True                                   # cancel written on the wrong order: item still coming
         if a["type"] == "B1" and "MIXED" not in f["item"] and f["cases_likely"] < f["cases_ordered"]:
             return True                                   # real shortage (donated mixed pallets always vary)
         return False
@@ -574,17 +574,6 @@ def ask_line(p):
     return "\n".join(seen)
 
 
-def action_for(p):
-    acts = []
-    if any(a["type"] == "A1" and "total_cases" in a["facts"] for a in p["alerts"]):
-        acts.append("Ask: take or hold?")
-    if any(a["type"] == "A1" and "total_cases" not in a["facts"] for a in p["alerts"]):
-        acts.append("Confirm cancel")
-    if any(a["type"] == "B1" for a in p["alerts"]):
-        acts.append("Warn of shortage")
-    return " + ".join(acts)
-
-
 def scoped_shortages(P):
     end = P["due_window_end"]
     res = []
@@ -667,16 +656,26 @@ def cmd_excel(args):
             continue
         key = (w["order_no"], w["partner_id"])
         n = short_note(w["item"], w["note"])
+        if w["kind"].startswith("Pull"):
+            continue
         if isinstance(w["cases"], (int, float)) and w["cases"]:
-            ready[key].append(f"{plain(w['item'])}: {w['cases']} cases" + (f" ({n})" if n else ""))
+            ready[key].append(f"Add {plain(w['item'])}: {w['cases']} cases" + (f" ({n})" if n else ""))
         else:
-            vague[key].append(f"{plain(w['item'])}: amount not given" + (f" ({n})" if n else ""))
+            vague[key].append(f"Add {plain(w['item'])}: amount not given" + (f" ({n})" if n else ""))
+    src = {}
+    for w in P["warehouse_lines"]:
+        if w["kind"].startswith("Pull"):
+            key = (w["order_no"], w["partner_id"])
+            asked_on = re.search(r"wrote on (SO\d+)", w["note"]).group(1)
+            why = "" if asked_on == w["order_no"] else f" (asked on {asked_on}, the wrong order)"
+            ready[key].append(f"Remove {plain(w['item'])}: {w['cases']} case{'s' if w['cases'] != 1 else ''}{why}")
+            src[key] = (f"\"{w.get('quote', '')}\" (written on {asked_on})" if why else w.get("quote", ""))
     n_req = sum(len(v) for v in ready.values()) + sum(len(v) for v in vague.values())
-    title_row(t1, f"{n_req} comment requests (orders due {start} – {end}) · {len(ready)} orders ready, {len(vague)} need an amount (yellow)")
+    title_row(t1, f"{n_req} comment requests to key in (orders due {start} – {end}) · {len(ready)} orders ready, {len(vague)} need an amount (yellow)")
     comment = {r["order_no"]: r.get("comment_box", "") for r in load(args.data)["orders"]}
-    head(t1, ["Order", "Pantry", "Pantry's comment", "Order lines to add"])
+    head(t1, ["Order", "Pantry", "Pantry's comment", "Order lines"])
     for key, lines in sorted(ready.items()):
-        t1.append([key[0], key[1], comment.get(key[0], ""), "\n".join(lines)])
+        t1.append([key[0], key[1], src.get(key) or comment.get(key[0], ""), "\n".join(lines)])
     for key, lines in sorted(vague.items()):
         t1.append([key[0], key[1], comment.get(key[0], ""), "\n".join(lines)])
         for c in t1[t1.max_row]:
@@ -687,18 +686,18 @@ def cmd_excel(args):
     t2 = wb.create_sheet("2. Contact today")
     todo = [p for p in pantries if p.get("needs_email")]
     title_row(t2, f"{len(todo)} pantries to contact before the truck · {len(pantries) - len(todo)} others clear · stock as of {P['snapshot']}")
-    head(t2, ["Pantry", "Due", "Action", "Issue", "Draft email"])
+    head(t2, ["Pantry", "Due", "Issue", "Draft email"])
     for p in sorted(todo, key=lambda p: (not any(a["type"] == "A1" for a in p["alerts"]), p["first_order_date"], p["partner_id"])):
         e = emails.get(p["partner_id"])
         bad = check_draft(p, e) if e else ["no draft"]
         body = f"Subject: {e['subject']}\n\n{e['body']}" if e else "(no draft)"
         if bad:
             body = f"CHECK NUMBERS ({', '.join(bad)})\n\n" + body
-        t2.append([p["partner_id"], fmt_date(p["first_order_date"]), action_for(p), ask_line(p), body])
+        t2.append([p["partner_id"], fmt_date(p["first_order_date"]), ask_line(p), body])
         if any(a["type"] == "A1" for a in p["alerts"]):
-            for c in t2[t2.max_row][:4]:
+            for c in t2[t2.max_row][:3]:
                 c.fill = red
-    finish(t2, [9, 11, 18, 48, 65])
+    finish(t2, [9, 11, 48, 70])
     rows = list(ready) + list(vague)
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
