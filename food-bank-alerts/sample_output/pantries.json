@@ -61,7 +61,7 @@
     },
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - it's on another order",
+     "title": "Cancel OATS QUICK 42 OZ - not on this order; it's on SO900431 (same week): confirm",
      "quote": "oats line - cancel please",
      "order_no": "SO900643",
      "lang": "en",
@@ -69,11 +69,13 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": [
+      "found_on_orders_same_week": [
        "SO900431"
-      ]
+      ],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'oats line - cancel please' on SO900643; item on: SO900431"
+     "proof": "'oats line - cancel please' on SO900643; OATS QUICK 42 OZ that week on: SO900431"
     },
     {
      "type": "B1",
@@ -133,7 +135,7 @@
     },
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any open order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "Cancel the oats line please",
      "order_no": "SO900740",
      "lang": "en",
@@ -141,9 +143,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": []
+      "found_on_orders_same_week": [],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'Cancel the oats line please' on SO900740; item on: none of their open orders"
+     "proof": "'Cancel the oats line please' on SO900740; OATS QUICK 42 OZ that week on: none"
     },
     {
      "type": "B1",
@@ -198,6 +202,11 @@
     {
      "order_no": "SO900711",
      "requested_date": "2026-12-14",
+     "mode": "Pickup"
+    },
+    {
+     "order_no": "SO900719",
+     "requested_date": "2026-12-18",
      "mode": "Pickup"
     }
    ],
@@ -375,11 +384,13 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": true,
-      "found_on_orders": [
+      "found_on_orders_same_week": [
        "SO900659"
-      ]
+      ],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": false
      },
-     "proof": "'Cancel oats line' on SO900659; item on: SO900659"
+     "proof": "'Cancel oats line' on SO900659; OATS QUICK 42 OZ that week on: SO900659"
     }
    ],
    "due_soon": true,
@@ -423,7 +434,7 @@
    "alerts": [
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any open order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "cancel oats please",
      "order_no": "SO900473",
      "lang": "en",
@@ -431,9 +442,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": []
+      "found_on_orders_same_week": [],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'cancel oats please' on SO900473; item on: none of their open orders"
+     "proof": "'cancel oats please' on SO900473; OATS QUICK 42 OZ that week on: none"
     },
     {
      "type": "A2",
@@ -458,7 +471,7 @@
     },
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any open order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "Cancel the oats line",
      "order_no": "SO900589",
      "lang": "en",
@@ -466,9 +479,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": []
+      "found_on_orders_same_week": [],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'Cancel the oats line' on SO900589; item on: none of their open orders"
+     "proof": "'Cancel the oats line' on SO900589; OATS QUICK 42 OZ that week on: none"
     },
     {
      "type": "A2",
@@ -486,7 +501,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 1,
-      "checks": [],
+      "checks": [
+       "already 1 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'Please add bread if you have it' -> B3001 1 TOTE ~25 LB; no quantity given"
@@ -637,7 +654,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'swap rice for pasta?' -> G7011 20/1 LB; no quantity given"
@@ -798,7 +817,7 @@
    "alerts": [
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any open order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "Cancel the oats line please",
      "order_no": "SO900737",
      "lang": "en",
@@ -806,9 +825,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": []
+      "found_on_orders_same_week": [],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'Cancel the oats line please' on SO900737; item on: none of their open orders"
+     "proof": "'Cancel the oats line please' on SO900737; OATS QUICK 42 OZ that week on: none"
     }
    ],
    "due_soon": true,
@@ -872,7 +893,7 @@
     },
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - it's on another order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "Cancel the oats line please",
      "order_no": "SO900716",
      "lang": "en",
@@ -880,11 +901,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": [
-       "SO900301"
-      ]
+      "found_on_orders_same_week": [],
+      "week": "2026-12-21 to 2026-12-27",
+      "needs_confirming": true
      },
-     "proof": "'Cancel the oats line please' on SO900716; item on: SO900301"
+     "proof": "'Cancel the oats line please' on SO900716; OATS QUICK 42 OZ that week on: none"
     },
     {
      "type": "A3",
@@ -999,7 +1020,7 @@
     },
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any open order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "cancel oats line pls",
      "order_no": "SO900419",
      "lang": "en",
@@ -1007,9 +1028,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": []
+      "found_on_orders_same_week": [],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'cancel oats line pls' on SO900419; item on: none of their open orders"
+     "proof": "'cancel oats line pls' on SO900419; OATS QUICK 42 OZ that week on: none"
     },
     {
      "type": "B1",
@@ -1082,7 +1105,7 @@
    "alerts": [
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - not on any open order",
+     "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
      "quote": "cancel the oats",
      "order_no": "SO900577",
      "lang": "en",
@@ -1090,9 +1113,11 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": []
+      "found_on_orders_same_week": [],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
      },
-     "proof": "'cancel the oats' on SO900577; item on: none of their open orders"
+     "proof": "'cancel the oats' on SO900577; OATS QUICK 42 OZ that week on: none"
     },
     {
      "type": "B1",
@@ -1417,7 +1442,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 2,
-      "checks": [],
+      "checks": [
+       "already 2 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'Need 6 gal milk' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
@@ -1459,7 +1486,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'Can we get pasta in place of rice?' -> G7011 20/1 LB; no quantity given"
@@ -1721,7 +1750,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 8,
-      "checks": [],
+      "checks": [
+       "already 8 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'6 galones leche' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
@@ -1841,7 +1872,10 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 8,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#",
+       "already 8 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
@@ -2136,7 +2170,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
@@ -2226,7 +2262,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'can you do pasta instead of the rice' -> G7011 20/1 LB; no quantity given"
@@ -2262,7 +2300,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 2,
-      "checks": [],
+      "checks": [
+       "already 2 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'Need produce - 120 families' -> M3000 1 BOX ~30 LB; no quantity given"
@@ -2515,7 +2555,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
@@ -2536,7 +2578,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'can we swap rice for pasta' -> G7011 20/1 LB; no quantity given"
@@ -2853,7 +2897,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 2,
-      "checks": [],
+      "checks": [
+       "already 2 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'6 gal milk' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
@@ -2874,7 +2920,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 1,
-      "checks": [],
+      "checks": [
+       "already 1 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'4 produce boxes' -> M3000 1 BOX ~30 LB; 4 case(s)"
@@ -3265,7 +3313,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 8,
-      "checks": [],
+      "checks": [
+       "already 8 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'Produce for 120 families please' -> M3000 1 BOX ~30 LB; no quantity given"
@@ -3307,7 +3357,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 2,
-      "checks": [],
+      "checks": [
+       "already 2 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'10 boxes produce' -> M3000 1 BOX ~30 LB; 10 case(s)"
@@ -3405,7 +3457,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 2,
-      "checks": [],
+      "checks": [
+       "already 2 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'We ran out of protein early last week. More if possible please' -> F5001 1 CS ~40 LB; no quantity given"
@@ -3966,7 +4020,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 0,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
@@ -4107,7 +4163,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 1,
-      "checks": [],
+      "checks": [
+       "already 1 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'4 boxes produce' -> M3000 1 BOX ~30 LB; 4 case(s)"
@@ -4281,7 +4339,8 @@
       "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
-       "$6.00 per case"
+       "$6.00 per case",
+       "swap out RICE LONG GRAIN 2#"
       ],
       "swap_out": "G7001"
      },
@@ -4765,7 +4824,7 @@
     },
     {
      "type": "A1",
-     "title": "Cancel OATS QUICK 42 OZ - it's on another order",
+     "title": "Cancel OATS QUICK 42 OZ - not on this order; it's on SO900618 (same week): confirm",
      "quote": "Cancel the oats line please",
      "order_no": "SO900727",
      "lang": "en",
@@ -4773,11 +4832,13 @@
       "item_code": "G7035",
       "item": "OATS QUICK 42 OZ",
       "on_this_order": false,
-      "found_on_orders": [
+      "found_on_orders_same_week": [
        "SO900618"
-      ]
+      ],
+      "week": "2026-12-21 to 2026-12-27",
+      "needs_confirming": true
      },
-     "proof": "'Cancel the oats line please' on SO900727; item on: SO900618"
+     "proof": "'Cancel the oats line please' on SO900727; OATS QUICK 42 OZ that week on: SO900618"
     },
     {
      "type": "B1",
@@ -5151,7 +5212,9 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 2,
-      "checks": [],
+      "checks": [
+       "already 2 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": null
      },
      "proof": "'please add bread if available' -> B3001 1 TOTE ~25 LB; no quantity given"
@@ -5410,7 +5473,10 @@
       "stock_tight": false,
       "needs_confirming": true,
       "already_on_order": 8,
-      "checks": [],
+      "checks": [
+       "swap out RICE LONG GRAIN 2#",
+       "already 8 case(s) of this item on the order: more, or in total?"
+      ],
       "swap_out": "G7001"
      },
      "proof": "'Can we swap the rice for pasta?' -> G7011 20/1 LB; no quantity given"
@@ -6792,7 +6858,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Key in (after approval)",
@@ -6801,7 +6867,7 @@
    "item_code": "D2001",
    "item": "MILK 1 GAL ASST",
    "cases": 2,
-   "note": "6 gal / 4 gal per case = 2 case(s), rounded up"
+   "note": "6 gal / 4 gal per case = 2 case(s), rounded up; already 8 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -6810,7 +6876,25 @@
    "item_code": "M3000",
    "item": "MIXED PRODUCE BOX",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; already 8 case(s) of this item on the order: more, or in total?"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900344",
+   "partner_id": "P-040",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 14,
+   "note": "Pantry wrote on SO900431: 'no freezer space this wk'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900431",
+   "partner_id": "P-040",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 4,
+   "note": "Pantry wrote on SO900431: 'no freezer space this wk'"
   },
   {
    "kind": "Key in (after approval)",
@@ -6846,7 +6930,7 @@
    "item_code": "D2001",
    "item": "MILK 1 GAL ASST",
    "cases": 2,
-   "note": "6 gal / 4 gal per case = 2 case(s), rounded up"
+   "note": "6 gal / 4 gal per case = 2 case(s), rounded up; already 2 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -6882,7 +6966,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Swap (after approval)",
@@ -6891,7 +6975,7 @@
    "item_code": "G7010",
    "item": "PASTA SPAGHETTI 1#",
    "cases": "staff to set",
-   "note": "no quantity given; $6.00 per case"
+   "note": "no quantity given; $6.00 per case; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Key in (after approval)",
@@ -6936,7 +7020,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#; already 8 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -6945,7 +7029,7 @@
    "item_code": "D2001",
    "item": "MILK 1 GAL ASST",
    "cases": 2,
-   "note": "6 gal / 4 gal per case = 2 case(s), rounded up"
+   "note": "6 gal / 4 gal per case = 2 case(s), rounded up; already 2 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -6954,16 +7038,16 @@
    "item_code": "M3000",
    "item": "MIXED PRODUCE BOX",
    "cases": 4,
-   "note": "4 case(s)"
+   "note": "4 case(s); already 1 case(s) of this item on the order: more, or in total?"
   },
   {
-   "kind": "Pull (after pantry confirms)",
+   "kind": "Pull",
    "order_no": "SO900659",
    "partner_id": "P-088",
    "item_code": "G7035",
    "item": "OATS QUICK 42 OZ",
-   "cases": "",
-   "note": "Pantry wrote: 'Cancel oats line'"
+   "cases": 1,
+   "note": "Pantry wrote on SO900659: 'Cancel oats line'"
   },
   {
    "kind": "Key in (after approval)",
@@ -7053,7 +7137,7 @@
    "item_code": "M3000",
    "item": "MIXED PRODUCE BOX",
    "cases": 4,
-   "note": "4 case(s)"
+   "note": "4 case(s); already 1 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -7072,6 +7156,42 @@
    "item": "BREAD ASST",
    "cases": "staff to set",
    "note": "no quantity given"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900268",
+   "partner_id": "P-009",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 10,
+   "note": "Pantry wrote on SO900588: 'Freezer is full this week'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900654",
+   "partner_id": "P-009",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 16,
+   "note": "Pantry wrote on SO900588: 'Freezer is full this week'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900711",
+   "partner_id": "P-009",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 5,
+   "note": "Pantry wrote on SO900588: 'Freezer is full this week'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900719",
+   "partner_id": "P-009",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 7,
+   "note": "Pantry wrote on SO900588: 'Freezer is full this week'"
   },
   {
    "kind": "Key in (after approval)",
@@ -7098,7 +7218,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Key in (after approval)",
@@ -7128,13 +7248,49 @@
    "note": "10 case(s)"
   },
   {
-   "kind": "Pull (after pantry confirms)",
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900567",
+   "partner_id": "P-026",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 1,
+   "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900689",
+   "partner_id": "P-026",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 10,
+   "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900706",
+   "partner_id": "P-026",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 5,
+   "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
+  },
+  {
+   "kind": "Hold? (ask pantry first)",
+   "order_no": "SO900758",
+   "partner_id": "P-026",
+   "item_code": "",
+   "item": "Frozen items",
+   "cases": 7,
+   "note": "Pantry wrote on SO900366: 'no room in our freezer this week'"
+  },
+  {
+   "kind": "Pull (ask pantry first)",
    "order_no": "SO900431",
    "partner_id": "P-040",
    "item_code": "G7035",
    "item": "OATS QUICK 42 OZ",
-   "cases": "",
-   "note": "Pantry wrote: 'oats line - cancel please'"
+   "cases": 3,
+   "note": "Pantry wrote on SO900643: 'oats line - cancel please'"
   },
   {
    "kind": "Key in (after approval)",
@@ -7152,7 +7308,7 @@
    "item_code": "M3000",
    "item": "MIXED PRODUCE BOX",
    "cases": 10,
-   "note": "10 case(s)"
+   "note": "10 case(s); already 2 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Swap (after approval)",
@@ -7161,7 +7317,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Key in (after approval)",
@@ -7170,7 +7326,7 @@
    "item_code": "B3001",
    "item": "BREAD ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; already 2 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -7197,7 +7353,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Key in (after approval)",
@@ -7233,7 +7389,7 @@
    "item_code": "M3000",
    "item": "MIXED PRODUCE BOX",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; already 2 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -7260,7 +7416,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#; already 8 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Swap (after approval)",
@@ -7269,7 +7425,7 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
    "kind": "Key in (after approval)",
@@ -7278,7 +7434,7 @@
    "item_code": "F5001",
    "item": "PROTEIN ASST FRZ",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; already 2 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -7287,7 +7443,7 @@
    "item_code": "B3001",
    "item": "BREAD ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; already 1 case(s) of this item on the order: more, or in total?"
   },
   {
    "kind": "Key in (after approval)",
@@ -7353,15 +7509,6 @@
    "note": "no quantity given"
   },
   {
-   "kind": "Pull (after pantry confirms)",
-   "order_no": "SO900301",
-   "partner_id": "P-005",
-   "item_code": "G7035",
-   "item": "OATS QUICK 42 OZ",
-   "cases": "",
-   "note": "Pantry wrote: 'Cancel the oats line please'"
-  },
-  {
    "kind": "Key in (after approval)",
    "order_no": "SO900749",
    "partner_id": "P-002",
@@ -7386,16 +7533,16 @@
    "item_code": "G7011",
    "item": "PASTA ASST",
    "cases": "staff to set",
-   "note": "no quantity given"
+   "note": "no quantity given; swap out RICE LONG GRAIN 2#"
   },
   {
-   "kind": "Pull (after pantry confirms)",
+   "kind": "Pull (ask pantry first)",
    "order_no": "SO900618",
    "partner_id": "P-053",
    "item_code": "G7035",
    "item": "OATS QUICK 42 OZ",
-   "cases": "",
-   "note": "Pantry wrote: 'Cancel the oats line please'"
+   "cases": 8,
+   "note": "Pantry wrote on SO900727: 'Cancel the oats line please'"
   }
  ],
  "b3_confirmed_cuts_replay": [

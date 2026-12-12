@@ -306,6 +306,9 @@ def cmd_check(args):
     by_comment = {e["comment"]: e.get("items", []) for e in ex["extractions"]}
     ctr = json.load(open(os.path.join(args.work, "comments_to_read.json")))
 
+    missing = sorted({c["comment"] for c in json.load(open(os.path.join(args.work, "comments_to_read.json")))["comments_by_order"]} - set(by_comment))
+    if missing:
+        print(f"WARNING: {len(missing)} comment(s) have no extraction and were skipped: {missing[:5]}")
     alerts = defaultdict(list)  # partner_id -> alerts
     warehouse_lines, a1_rows, requested_codes = [], [], set()
     running = Counter()  # cases promised from comments so far, per item
@@ -343,22 +346,34 @@ def cmd_check(args):
                                   ", ".join(f"{h['order_no']} ({h['requested_date']}) {h['cases']}" for h in hits)}
                     alerts[pid].append(a)
                     a1_rows.append({"partner_id": pid, **a})
+                    for h in hits:
+                        warehouse_lines.append({"kind": "Hold? (ask pantry first)", "order_no": h["order_no"],
+                                                "partner_id": pid, "item_code": "", "item": f"{storage} items",
+                                                "cases": h["cases"], "note": f"Pantry wrote on {o['order_no']}: '{quote}'"})
             elif t == "cancel":
                 code = it.get("item_code")
-                where = [oo["order_no"] for oo in open_by_partner[pid]
+                wk0, wk1 = week_of(o["requested_date"])
+                same_week = [oo for oo in open_by_partner[pid]
+                             if wk0 <= dt.date.fromisoformat(oo["requested_date"]) <= wk1]
+                where = [oo["order_no"] for oo in same_week
                          if code and any(x["item_code"] == code for x in cart(m, oo["order_no"]))]
                 here = o["order_no"] in where
-                a = {"type": "A1", "title": f"Cancel {m['names'].get(code, it.get('item_text', 'item'))}" +
-                     ("" if here else (" - it's on another order" if where else " - not on any open order")),
-                     "quote": quote, "order_no": o["order_no"], "lang": lang,
-                     "facts": {"item_code": code, "item": m["names"].get(code, it.get("item_text")),
-                               "on_this_order": here, "found_on_orders": where},
-                     "proof": f"'{quote}' on {o['order_no']}; item on: {', '.join(where) or 'none of their open orders'}"}
+                target = o["order_no"] if here else (where[0] if len(where) == 1 else None)
+                nm = m["names"].get(code, it.get("item_text", "item"))
+                title = (f"Cancel {nm}" if here else
+                         f"Cancel {nm} - not on this order; it's on {', '.join(where)} (same week): confirm" if where else
+                         f"Cancel {nm} - not on any of their orders that week")
+                a = {"type": "A1", "title": title, "quote": quote, "order_no": o["order_no"], "lang": lang,
+                     "facts": {"item_code": code, "item": nm, "on_this_order": here,
+                               "found_on_orders_same_week": where, "week": f"{wk0} to {wk1}",
+                               "needs_confirming": not here},
+                     "proof": f"'{quote}' on {o['order_no']}; {nm} that week on: {', '.join(where) or 'none'}"}
                 alerts[pid].append(a)
-                if where:
-                    warehouse_lines.append({"kind": "Pull (after pantry confirms)", "order_no": where[0], "partner_id": pid,
-                                            "item_code": code, "item": m["names"].get(code, ""), "cases": "",
-                                            "note": f"Pantry wrote: '{quote}'"})
+                if target:
+                    warehouse_lines.append({"kind": "Pull" + ("" if here else " (ask pantry first)"),
+                                            "order_no": target, "partner_id": pid, "item_code": code, "item": nm,
+                                            "cases": sum(x["cases"] for x in cart(m, target) if x["item_code"] == code),
+                                            "note": f"Pantry wrote on {o['order_no']}: '{quote}'"})
             elif t in ("request", "swap") and it.get("item_code") in m["food"]:
                 code = it["item_code"]
                 requested_codes.add(code)
@@ -388,6 +403,10 @@ def cmd_check(args):
                                "swap_out": it.get("swap_out_item_code")},
                      "proof": f"'{quote}' -> {code} {f['packing']}; {how}"}
                 alerts[pid].append(a)
+                if t == "swap" and it.get("swap_out_item_code"):
+                    checks.append(f"swap out {m['names'].get(it['swap_out_item_code'], it['swap_out_item_code'])}")
+                if already:
+                    checks.append(f"already {already} case(s) of this item on the order: more, or in total?")
                 warehouse_lines.append({"kind": "Key in (after approval)" if t == "request" else "Swap (after approval)",
                                         "order_no": o["order_no"], "partner_id": pid, "item_code": code,
                                         "item": f["description"], "cases": cases if cases else "staff to set",
@@ -432,7 +451,11 @@ def cmd_check(args):
     # merge per pantry
     pantries = []
     for pid, al in alerts.items():
-        ords = sorted({a["order_no"] for a in al})
+        ords = {a["order_no"] for a in al}
+        for a in al:
+            ords |= {h["order_no"] for h in a["facts"].get("orders", []) if isinstance(h, dict)}
+            ords |= set(a["facts"].get("found_on_orders_same_week", []))
+        ords = sorted(ords)
         dates = sorted(m["orders"][o]["requested_date"] for o in ords)
         nd = next_distribution(m, pid)
         p = m["partners"].get(pid, {})
@@ -471,12 +494,17 @@ def numbers_in(text):
 
 
 def allowed_numbers(p):
-    blob = json.dumps(p)
-    ok = numbers_in(blob)
+    """Numbers an email may contain: those in the alert facts, quotes and proofs, order numbers and their dates.
+    Priority, severity and partner context are excluded."""
+    keep = {"alerts": p["alerts"], "orders": p["orders"]}
+    ok = numbers_in(json.dumps(keep, ensure_ascii=False))
     for o in p["orders"]:  # dates written as "Dec 16" / "16 de diciembre"
         ok.add(str(int(o["requested_date"][-2:])))
-    if p.get("next_distribution"):
-        ok.add(str(int(p["next_distribution"][-2:])))
+    for a in p["alerts"]:
+        for v in json.dumps(a["facts"]).split('"'):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+                ok.add(str(int(v[-2:])))
+    ok -= {str(p.get("priority"))} - numbers_in(json.dumps(p["alerts"]))
     return ok
 
 
