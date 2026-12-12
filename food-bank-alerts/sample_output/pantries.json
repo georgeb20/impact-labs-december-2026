@@ -78,6 +78,53 @@
       "needs_confirming": true
      },
      "proof": "'oats line - cancel please' on SO900643; OATS QUICK 42 OZ that week on: SO900431"
+    }
+   ],
+   "due_soon": true,
+   "all_alerts": [
+    {
+     "type": "A1",
+     "title": "Note says no frozen, orders say 18 frozen cases",
+     "quote": "no freezer space this wk",
+     "order_no": "SO900431",
+     "lang": "en",
+     "facts": {
+      "storage": "Frozen",
+      "week": "2026-12-14 to 2026-12-20",
+      "total_cases": 18,
+      "orders": [
+       {
+        "order_no": "SO900344",
+        "requested_date": "2026-12-14",
+        "cases": 14
+       },
+       {
+        "order_no": "SO900431",
+        "requested_date": "2026-12-14",
+        "cases": 4
+       }
+      ],
+      "on_other_orders": true
+     },
+     "proof": "'no freezer space this wk' on SO900431; frozen cases this week: SO900344 (2026-12-14) 14, SO900431 (2026-12-14) 4"
+    },
+    {
+     "type": "A1",
+     "title": "Cancel OATS QUICK 42 OZ - not on this order; it's on SO900431 (same week): confirm",
+     "quote": "oats line - cancel please",
+     "order_no": "SO900643",
+     "lang": "en",
+     "facts": {
+      "item_code": "G7035",
+      "item": "OATS QUICK 42 OZ",
+      "on_this_order": false,
+      "found_on_orders_same_week": [
+       "SO900431"
+      ],
+      "week": "2026-12-14 to 2026-12-20",
+      "needs_confirming": true
+     },
+     "proof": "'oats line - cancel please' on SO900643; OATS QUICK 42 OZ that week on: SO900431"
     },
     {
      "type": "B1",
@@ -97,7 +144,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900344 gets 0 of 5"
     }
    ],
-   "due_soon": true,
    "priority": 1
   },
   {
@@ -143,6 +189,45 @@
     }
    ],
    "alerts": [
+    {
+     "type": "A1",
+     "title": "Note says no frozen, orders say 38 frozen cases",
+     "quote": "Freezer is full this week",
+     "order_no": "SO900588",
+     "lang": "en",
+     "facts": {
+      "storage": "Frozen",
+      "week": "2026-12-14 to 2026-12-20",
+      "total_cases": 38,
+      "orders": [
+       {
+        "order_no": "SO900268",
+        "requested_date": "2026-12-15",
+        "cases": 10
+       },
+       {
+        "order_no": "SO900654",
+        "requested_date": "2026-12-15",
+        "cases": 16
+       },
+       {
+        "order_no": "SO900711",
+        "requested_date": "2026-12-14",
+        "cases": 5
+       },
+       {
+        "order_no": "SO900719",
+        "requested_date": "2026-12-18",
+        "cases": 7
+       }
+      ],
+      "on_other_orders": true
+     },
+     "proof": "'Freezer is full this week' on SO900588; frozen cases this week: SO900268 (2026-12-15) 10, SO900654 (2026-12-15) 16, SO900711 (2026-12-14) 5, SO900719 (2026-12-18) 7"
+    }
+   ],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -282,7 +367,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900654 gets 0 of 2"
     }
    ],
-   "due_soon": true,
    "priority": 2
   },
   {
@@ -291,7 +375,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -307,7 +391,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A1",
      "title": "Cancel OATS QUICK 42 OZ",
@@ -327,7 +413,6 @@
      "proof": "'Cancel oats line' on SO900659; OATS QUICK 42 OZ that week on: SO900659"
     }
    ],
-   "due_soon": true,
    "priority": 3
   },
   {
@@ -336,7 +421,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -357,7 +442,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A1",
      "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
@@ -430,7 +517,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900637 gets 0 of 4"
     }
    ],
-   "due_soon": true,
    "priority": 4
   },
   {
@@ -476,6 +562,45 @@
     }
    ],
    "alerts": [
+    {
+     "type": "A1",
+     "title": "Note says no frozen, orders say 23 frozen cases",
+     "quote": "no room in our freezer this week",
+     "order_no": "SO900366",
+     "lang": "en",
+     "facts": {
+      "storage": "Frozen",
+      "week": "2026-12-14 to 2026-12-20",
+      "total_cases": 23,
+      "orders": [
+       {
+        "order_no": "SO900567",
+        "requested_date": "2026-12-14",
+        "cases": 1
+       },
+       {
+        "order_no": "SO900689",
+        "requested_date": "2026-12-15",
+        "cases": 10
+       },
+       {
+        "order_no": "SO900706",
+        "requested_date": "2026-12-17",
+        "cases": 5
+       },
+       {
+        "order_no": "SO900758",
+        "requested_date": "2026-12-17",
+        "cases": 7
+       }
+      ],
+      "on_other_orders": true
+     },
+     "proof": "'no room in our freezer this week' on SO900366; frozen cases this week: SO900567 (2026-12-14) 1, SO900689 (2026-12-15) 10, SO900706 (2026-12-17) 5, SO900758 (2026-12-17) 7"
+    }
+   ],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: PASTA ASST",
@@ -568,7 +693,6 @@
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900689 gets 0 of 2"
     }
    ],
-   "due_soon": true,
    "priority": 5
   },
   {
@@ -577,7 +701,7 @@
    "severity": 1,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-15",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -593,7 +717,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A1",
      "title": "Cancel OATS QUICK 42 OZ - not on any of their orders that week",
@@ -611,7 +737,6 @@
      "proof": "'Cancel the oats line please' on SO900737; OATS QUICK 42 OZ that week on: none"
     }
    ],
-   "due_soon": true,
    "priority": 6
   },
   {
@@ -620,7 +745,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -641,7 +766,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MIXED PRODUCE BOX",
@@ -719,7 +846,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900592 gets 0 of 4"
     }
    ],
-   "due_soon": true,
    "priority": 7
   },
   {
@@ -728,7 +854,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -744,7 +870,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -807,7 +935,6 @@
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900552 gets 0 of 10"
     }
    ],
-   "due_soon": true,
    "priority": 8
   },
   {
@@ -816,7 +943,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -832,7 +959,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -874,7 +1003,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900299 gets 0 of 8"
     }
    ],
-   "due_soon": true,
    "priority": 9
   },
   {
@@ -883,7 +1011,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -904,7 +1032,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -989,7 +1119,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900663 gets 0 of 1"
     }
    ],
-   "due_soon": true,
    "priority": 10
   },
   {
@@ -998,7 +1127,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -1014,7 +1143,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "B1",
      "title": "MIXED GOODS may come short",
@@ -1033,7 +1164,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900651 gets 0 of 2"
     }
    ],
-   "due_soon": true,
    "priority": 11
   },
   {
@@ -1042,7 +1172,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -1063,7 +1193,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: MIXED GOODS",
@@ -1127,7 +1259,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900264 gets 4 of 10"
     }
    ],
-   "due_soon": true,
    "priority": 12
   },
   {
@@ -1136,7 +1267,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -1157,7 +1288,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Timing note",
@@ -1208,7 +1341,6 @@
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900743 gets 0 of 3"
     }
    ],
-   "due_soon": true,
    "priority": 13
   },
   {
@@ -1217,7 +1349,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -1243,7 +1375,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: PROTEIN ASST FRZ",
@@ -1336,7 +1470,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900687 gets 0 of 1"
     }
    ],
-   "due_soon": true,
    "priority": 14
   },
   {
@@ -1345,7 +1478,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -1361,7 +1494,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Timing note",
@@ -1389,7 +1524,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900505 gets 0 of 3"
     }
    ],
-   "due_soon": true,
    "priority": 15
   },
   {
@@ -1398,7 +1532,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-15",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -1414,7 +1548,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -1496,7 +1632,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900660 gets 0 of 3"
     }
    ],
-   "due_soon": true,
    "priority": 16
   },
   {
@@ -1537,6 +1672,26 @@
     }
    ],
    "alerts": [
+    {
+     "type": "B1",
+     "title": "FLOUR AP 5# may come short",
+     "quote": "",
+     "order_no": "SO900569",
+     "lang": null,
+     "facts": {
+      "item": "FLOUR AP 5#",
+      "item_code": "G7080",
+      "cases_ordered": 10,
+      "cases_likely": 5,
+      "all_orders_ask": 108,
+      "on_hand": 74,
+      "requested_date": "2026-12-15"
+     },
+     "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900569 gets 5 of 10"
+    }
+   ],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: BREAD ASST",
@@ -1637,7 +1792,6 @@
      "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900569 gets 5 of 10"
     }
    ],
-   "due_soon": true,
    "priority": 17
   },
   {
@@ -1646,7 +1800,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-16",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -1672,7 +1826,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: DIAPERS ASST",
@@ -1723,7 +1879,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900301 gets 0 of 2"
     }
    ],
-   "due_soon": true,
    "priority": 18
   },
   {
@@ -1732,7 +1887,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -1758,7 +1913,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: DIAPERS ASST",
@@ -1809,7 +1966,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900613 gets 0 of 1"
     }
    ],
-   "due_soon": true,
    "priority": 19
   },
   {
@@ -1818,7 +1974,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -1839,7 +1995,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -1879,7 +2037,6 @@
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900682 gets 0 of 10"
     }
    ],
-   "due_soon": true,
    "priority": 20
   },
   {
@@ -1888,7 +2045,7 @@
    "severity": 2,
    "first_order_date": "2026-12-14",
    "next_distribution": "",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -1904,7 +2061,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MIXED PRODUCE BOX",
@@ -1944,7 +2103,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900610 gets 0 of 3"
     }
    ],
-   "due_soon": true,
    "priority": 21
   },
   {
@@ -1953,7 +2111,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -1969,7 +2127,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: TURKEY WHOLE FRZ",
@@ -2020,7 +2180,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900732 gets 0 of 1"
     }
    ],
-   "due_soon": true,
    "priority": 22
   },
   {
@@ -2029,7 +2188,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-12",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -2045,7 +2204,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
@@ -2064,7 +2225,6 @@
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900508 gets 0 of 1"
     }
    ],
-   "due_soon": true,
    "priority": 23
   },
   {
@@ -2109,6 +2269,25 @@
     }
    ],
    "due_soon": true,
+   "all_alerts": [
+    {
+     "type": "B1",
+     "title": "CABBAGE may come short",
+     "quote": "",
+     "order_no": "SO900777",
+     "lang": null,
+     "facts": {
+      "item": "CABBAGE",
+      "item_code": "P1160",
+      "cases_ordered": 10,
+      "cases_likely": 4,
+      "all_orders_ask": 175,
+      "on_hand": 113,
+      "requested_date": "2026-12-15"
+     },
+     "proof": "CABBAGE: 175 cases asked on open orders vs 113 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900777 gets 4 of 10"
+    }
+   ],
    "priority": 24
   },
   {
@@ -2153,6 +2332,25 @@
     }
    ],
    "due_soon": true,
+   "all_alerts": [
+    {
+     "type": "B1",
+     "title": "FLOUR AP 5# may come short",
+     "quote": "",
+     "order_no": "SO900764",
+     "lang": null,
+     "facts": {
+      "item": "FLOUR AP 5#",
+      "item_code": "G7080",
+      "cases_ordered": 2,
+      "cases_likely": 0,
+      "all_orders_ask": 108,
+      "on_hand": 74,
+      "requested_date": "2026-12-15"
+     },
+     "proof": "FLOUR AP 5#: 108 cases asked on open orders vs 74 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900764 gets 0 of 2"
+    }
+   ],
    "priority": 25
   },
   {
@@ -2161,7 +2359,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -2182,7 +2380,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: BREAD ASST",
@@ -2245,7 +2445,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900270 gets 0 of 5"
     }
    ],
-   "due_soon": true,
    "priority": 26
   },
   {
@@ -2254,7 +2453,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -2270,7 +2469,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: TURKEY WHOLE FRZ",
@@ -2304,7 +2505,6 @@
      "proof": "MIXED GOODS: 100 cases asked on open orders vs 4 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900519 gets 0 of 2"
     }
    ],
-   "due_soon": true,
    "priority": 27
   },
   {
@@ -2313,7 +2513,7 @@
    "severity": 2,
    "first_order_date": "2026-12-15",
    "next_distribution": "",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -2329,7 +2529,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "B1",
      "title": "PRODUCE MIXED PALLET may come short",
@@ -2348,7 +2550,6 @@
      "proof": "PRODUCE MIXED PALLET: 127 cases asked on open orders vs 6 on hand (as of Dec 11, 6:30 AM); filled by date then order time, SO900540 gets 0 of 2"
     }
    ],
-   "due_soon": true,
    "priority": 28
   },
   {
@@ -2357,7 +2558,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -2373,7 +2574,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Timing note",
@@ -2384,7 +2587,6 @@
      "proof": "'volunteers leave at noon, pls before 11' on SO900620"
     }
    ],
-   "due_soon": true,
    "priority": 29
   },
   {
@@ -2393,7 +2595,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -2409,7 +2611,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Timing note",
@@ -2420,7 +2624,6 @@
      "proof": "'volunteers out at noon, before 11 please' on SO900516"
     }
    ],
-   "due_soon": true,
    "priority": 30
   },
   {
@@ -2429,7 +2632,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -2445,7 +2648,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -2491,7 +2696,6 @@
      "proof": "'4 boxes produce' -> M3000 1 BOX ~30 LB; 4 case(s)"
     }
    ],
-   "due_soon": true,
    "priority": 31
   },
   {
@@ -2500,7 +2704,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -2516,7 +2720,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: DIAPERS ASST",
@@ -2533,7 +2739,6 @@
      "proof": "'diapers - any?' on SO900586"
     }
    ],
-   "due_soon": true,
    "priority": 32
   },
   {
@@ -2542,7 +2747,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -2558,7 +2763,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -2581,7 +2788,6 @@
      "proof": "'Leche (6 galones) si tienen' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
     }
    ],
-   "due_soon": true,
    "priority": 33
   },
   {
@@ -2590,7 +2796,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -2606,7 +2812,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: TURKEY WHOLE FRZ",
@@ -2623,7 +2831,6 @@
      "proof": "'turkeys for holiday dist?' on SO900526"
     }
    ],
-   "due_soon": true,
    "priority": 34
   },
   {
@@ -2632,7 +2839,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-11",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "School counselor (placed the order)",
    "context": {
@@ -2653,7 +2860,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: PASTA ASST",
@@ -2693,7 +2902,6 @@
      "proof": "'Diapers??' on SO900531"
     }
    ],
-   "due_soon": true,
    "priority": 35
   },
   {
@@ -2702,7 +2910,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -2718,7 +2926,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -2762,7 +2972,6 @@
      "proof": "'10 boxes produce' -> M3000 1 BOX ~30 LB; 10 case(s)"
     }
    ],
-   "due_soon": true,
    "priority": 36
   },
   {
@@ -2771,7 +2980,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-12",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -2787,7 +2996,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: PASTA SPAGHETTI 1#",
@@ -2813,7 +3024,6 @@
      "proof": "'Rice out and pasta in please' -> G7010 20/1 LB; no quantity given"
     }
    ],
-   "due_soon": true,
    "priority": 37
   },
   {
@@ -2822,7 +3032,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -2838,7 +3048,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: MIXED GOODS",
@@ -2864,7 +3076,6 @@
      "proof": "'We only have a van' on SO900423"
     }
    ],
-   "due_soon": true,
    "priority": 38
   },
   {
@@ -2873,7 +3084,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -2889,7 +3100,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -2912,7 +3125,6 @@
      "proof": "'Seis galones de leche' -> D2001 4/1 GAL; 6 gal / 4 gal per case = 2 case(s), rounded up"
     }
    ],
-   "due_soon": true,
    "priority": 39
   },
   {
@@ -2921,7 +3133,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-14",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -2942,7 +3154,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: MIXED GOODS",
@@ -2982,7 +3196,6 @@
      "proof": "'eggs needed' -> D2020 15 DZ; no quantity given"
     }
    ],
-   "due_soon": true,
    "priority": 40
   },
   {
@@ -2991,7 +3204,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-16",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -3007,7 +3220,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MIXED PRODUCE BOX",
@@ -3032,7 +3247,6 @@
      "proof": "'Produce for 120 families please' -> M3000 1 BOX ~30 LB; no quantity given"
     }
    ],
-   "due_soon": true,
    "priority": 41
   },
   {
@@ -3041,7 +3255,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -3057,7 +3271,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MIXED PRODUCE BOX",
@@ -3080,7 +3296,6 @@
      "proof": "'Need produce for 120 families' -> M3000 1 BOX ~30 LB; no quantity given"
     }
    ],
-   "due_soon": true,
    "priority": 42
   },
   {
@@ -3089,7 +3304,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -3105,7 +3320,9 @@
      "mode": "Delivery"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: TURKEY WHOLE FRZ",
@@ -3122,7 +3339,6 @@
      "proof": "'Any turkeys left for holiday distribution?' on SO900778"
     }
    ],
-   "due_soon": true,
    "priority": 43
   },
   {
@@ -3131,7 +3347,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "2026-12-17",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -3147,7 +3363,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: MIXED GOODS",
@@ -3164,7 +3382,6 @@
      "proof": "'How big is the MIXED GOODS pallet?' on SO900783"
     }
    ],
-   "due_soon": true,
    "priority": 44
   },
   {
@@ -3173,7 +3390,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": true,
    "contact_route": "Pantry",
    "context": {
@@ -3189,7 +3406,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Question: DIAPERS ASST",
@@ -3206,7 +3425,6 @@
      "proof": "'any diapers' on SO900601"
     }
    ],
-   "due_soon": true,
    "priority": 45
   },
   {
@@ -3215,7 +3433,7 @@
    "severity": 3,
    "first_order_date": "2026-12-14",
    "next_distribution": "",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -3231,7 +3449,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A3",
      "title": "Note",
@@ -3242,7 +3462,6 @@
      "proof": "'same as last week pls' on SO900555"
     }
    ],
-   "due_soon": true,
    "priority": 46
   },
   {
@@ -3251,7 +3470,7 @@
    "severity": 3,
    "first_order_date": "2026-12-15",
    "next_distribution": "2026-12-31",
-   "needs_email": true,
+   "needs_email": false,
    "reply_needed": false,
    "contact_route": "Pantry",
    "context": {
@@ -3267,7 +3486,9 @@
      "mode": "Pickup"
     }
    ],
-   "alerts": [
+   "alerts": [],
+   "due_soon": true,
+   "all_alerts": [
     {
      "type": "A2",
      "title": "Request: MILK 1 GAL ASST -> 2 case(s)",
@@ -3311,7 +3532,6 @@
      "proof": "'10 boxes produce' -> M3000 1 BOX ~30 LB; 10 case(s)"
     }
    ],
-   "due_soon": true,
    "priority": 47
   }
  ],
@@ -6681,9 +6901,7 @@
   }
  ],
  "counts": {
-  "A1": 7,
-  "B1": 35,
-  "A2": 38,
-  "A3": 24
+  "A1": 4,
+  "B1": 3
  }
 }

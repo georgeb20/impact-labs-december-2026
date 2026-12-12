@@ -115,7 +115,7 @@ def draft(client, work, pantries):
                 model=EMAIL_MODEL, max_tokens=4000, output_config={"effort": "low"},
                 system=[{"type": "text", "text": guide, "cache_control": {"type": "ephemeral"}}],
                 messages=[{"role": "user", "content": "Write the email for this pantry. Facts (the only facts you may use):\n"
-                           + json.dumps({k: v for k, v in p.items() if k != "context"}, ensure_ascii=False)}],
+                           + json.dumps({k: v for k, v in p.items() if k not in ("context", "all_alerts", "reply_needed")}, ensure_ascii=False)}],
                 output_format=Email)
             if r.stop_reason == "refusal":
                 return {"subject": "", "body": "(draft declined - write by hand)"}

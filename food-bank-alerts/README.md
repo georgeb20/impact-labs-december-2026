@@ -26,10 +26,12 @@ Partners and the distribution calendar are optional.
 
 **Out:** one Excel file covering only the orders the warehouse processes next. The sample snapshot is Friday morning, so that's orders due Mon Dec 14–Tue Dec 15. Partners can still change these orders, and the warehouse processes each order 48 hours ahead. The checks still read the whole week, so a "freezer is full" note is compared with every frozen case that pantry has coming.
 
-| Tab | One row is | Who uses it |
+| Tab | What's on it | Who uses it |
 |---|---|---|
-| **1. Pantries to contact** | A pantry with an order due in the next 2 business days. Shows what changes and a one-way "what to expect" email (about 50 words, English or Spanish): likely cuts, freezer clashes, which comment requests were added. No back-and-forth, so the pantry just isn't surprised at the truck. Status: Review, Check numbers, Approved, Sent, Pantry replied. | Programs Facilitator |
-| **2. Warehouse changes** | At the top, the 4 short items and a suggested split. Below, one proposed order change each: hold frozen cases, add a requested line, swap, or remove. Each row pulls the pantry's Status from tab 1, so the warehouse acts once the pantry replies. | Warehouse lead, one printed page |
+| **1. Contact today** | Only the pantries the truck would surprise: 6 of the 47 checked in the sample. Each row says what's wrong in one line and has a one-way "what to expect" email (English or Spanish) to approve. Red rows are freezer clashes, amber rows are real shortages. | Programs Facilitator |
+| **2. Warehouse changes** | The short items with a suggested split, then one row per proposed change (hold frozen cases, add a requested line, swap, remove). Each row shows the pantry's status from tab 1. | Warehouse lead, printed |
+
+**What counts as urgent:** the truck brings something the pantry said it can't take (freezer full, but frozen cases are coming), an item they tried to cancel is still coming because they wrote it on the wrong order, or a real shortage of something they ordered. Donated mixed pallets that always vary, milk conversions and routine requests go to the warehouse tab, not to the Facilitator.
 
 **Alerts it raises**
 
@@ -43,7 +45,7 @@ Partners and the distribution calendar are optional.
 | B2 | **In the warehouse, not on the portal** | Eggs: the portal shows 83, the warehouse has 141, and open orders ask for 97. |
 | B3 | Confirmed cuts after processing | Replay only in the sample. |
 
-On the sample snapshot (Fri Dec 11), there are 153 open orders across 65 pantries. 47 pantries have an order due by Tue Dec 15 that may not arrive as they expect, and each gets a short "what to expect" email. The window is a setting: `--window 2` business days.
+On the sample snapshot (Fri Dec 11), there are 153 open orders across 65 pantries. 47 pantries with orders due by Tue Dec 15 are checked, and **6 need a heads-up today**. The window is a setting: `--window 2` business days.
 
 ## How to try it
 
@@ -72,7 +74,7 @@ python alerts.py prepare --data ../data --work out
 **Works today:** the full run on the sample exports.
 - **Accuracy test:** on past orders, warehouse staff hand-keyed 62 order lines from comments. Claude plus `alerts.py` proposed the same item on **62 of 62** lines and the same case count on **35 of 35** fully keyed lines. On 20 of 27 lines where staff keyed a placeholder quantity of 1, it also proposed the real count. Most of the other 7 gave a number of families instead of a quantity, so they're left for staff. Run it with `dev/accuracy.py`; results are in `sample_output/accuracy.json`.
 - Stock checks, cross-order comment checks, unit conversion, per-pantry emails and the Excel file.
-- Every draft is checked by code: any number in an email that isn't in the data gets flagged. In the first draft run, 2 of 61 drafts were flagged because Claude wrote "8 gallons", a number it worked out itself rather than one in the data. In the current run, 0 of 47 drafts are marked "Check numbers".
+- Every draft is checked by code: any number in an email that isn't in the data gets flagged. In the first draft run, 2 of 61 drafts were flagged because Claude wrote "8 gallons", a number it worked out itself rather than one in the data. In the current run, 0 of 6 drafts are marked "Check numbers".
 
 **Faked or assumed:**
 - The fill rule for shortages (delivery date, then order time) is our assumption; the warehouse's real rule is unknown.
