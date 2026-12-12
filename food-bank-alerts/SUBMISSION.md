@@ -1,30 +1,26 @@
 # Submission answers
 
-## What does it do?
+Final version: Astra wrote it, Neon reviewed and tightened it. Reviews are in `design/submission_*.md`.
 
-Montgomery County Food Bank pantries type requests into a comment box that staff read one order at a time, and pantries often find out what changed only when the truck arrives. Each morning, our Claude Skill reads the 4 exports staff already pull and does two jobs:
+## What Does It Do?
 
-- **Comments become order lines.** "Leche 6 galones" becomes "Add milk: 2 cases", and a cancel written on the wrong order goes to the order that has the item.
-- **Problems surface early.** Pantries the truck would surprise get flagged two days ahead. For example, one pantry wrote "freezer is full" but has 38 frozen cases coming. Claude drafts the heads-up email.
+Staff read pantry comments one order at a time, and pantries often learn what changed only at delivery. Each morning, our Claude Skill reads 4 exports staff already pull, two days before the truck:
+
+- **Clear requests become order lines.** A pantry asked to cancel oats on the wrong order, so Claude routes the removal to the order that actually has the 3 cases.
+- **Conflicts become draft emails.** A pantry wrote "freezer is full," but its other 4 orders carry 38 frozen cases.
 
 Claude reads the comments in English and Spanish and writes the emails. Python does every number.
 
-## Who is it for?
+## Who Is It For?
 
-**The Programs Facilitator,** who takes most partner calls and already has Claude. They open one Excel file: 6 pantries to contact today (out of 47 checked), each with an email ready to approve.
+**The Programs Facilitator**, who already has Claude, opens one Excel file: 6 of 47 pantries need contact today, each with an email ready to approve.
 
-**Warehouse staff,** who stop retyping comments. They get a printed sheet of order lines ready to key in, and anything missing an amount is highlighted.
+**Warehouse staff** get printed order lines. 15 of the 33 orders with requests are ready to key in, and the 18 missing an amount are highlighted.
 
-**The 95+ partner pantries,** many run by volunteers, who hear about changes before the truck instead of at pickup.
+**95+ partner pantries**, many run by volunteers, hear about changes before delivery.
 
-## What's real and what's faked?
+## What's real and what's faked
 
-**Real:**
-- The full pipeline runs end to end on the hackathon's sample exports. Claude reads every comment and drafts the emails, Python does the stock math, and code checks every number in every draft.
-- Comment-to-order-line matched the lines staff keyed by hand on past orders: 62 of 62 items and 35 of 35 case counts.
+**Real:** It runs end to end on the sample exports. Python does the stock math, and code checks every number in every email. On past orders it matched what staff keyed by hand: 62 of 62 items and 35 of 35 case counts.
 
-**Mocked or assumed:**
-- All data is the invented sample CSVs. The warehouse inventory comes from the Problem 1 dataset.
-- Shortages assume orders are filled by due date, then order time; the warehouse's real rule is unknown.
-- No email is sent, and nothing is written to Primarius. Staff copy and send by hand.
-- Our demo run used the same Skill rules through the Claude API on a laptop. The packaged Skill (`dist/food-bank-alerts.zip`) is built for the Claude app, which needs no API key.
+**Faked:** All data is invented. Shortages assume orders are filled by due date, then order time, since the warehouse's real rule is unknown. Our demo ran through the Claude API; the packaged Skill is built for the Claude app. Nothing sends automatically or edits Primarius.
