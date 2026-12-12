@@ -660,7 +660,7 @@ def cmd_excel(args):
         key = (w["order_no"], w["partner_id"])
         n = short_note(w["item"], w["note"])
         if isinstance(w["cases"], (int, float)) and w["cases"]:
-            ready[key].append(f"{plain(w['item'])}: {w['cases']} cs" + (f" ({n})" if n else ""))
+            ready[key].append(f"{plain(w['item'])}: {w['cases']} cases" + (f" ({n})" if n else ""))
         else:
             vague[key].append(f"{plain(w['item'])}: amount not given" + (f" ({n})" if n else ""))
     n_req = sum(len(v) for v in ready.values()) + sum(len(v) for v in vague.values())
