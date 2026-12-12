@@ -619,100 +619,82 @@ def cmd_excel(args):
         for c in ws[ws.max_row]:
             c.font, c.fill, c.alignment = hdr_font, hdr_fill, wrap
 
-    # Tab 1
+    def short_note(item, note):
+        bits = []
+        m_ = re.search(r"([\d.]+) gal / ", note)
+        if m_ and "rounded up" in note:
+            bits.append(f"{float(m_.group(1)):g} gal asked")
+        m_ = re.search(r"already (\d+) case", note)
+        if m_:
+            bits.append(f"{m_.group(1)} already on order: more or total?")
+        m_ = re.search(r"(\$[\d.]+) per case", note)
+        if m_:
+            bits.append(f"{m_.group(1)}/case")
+        m_ = re.search(r"swap out ([^;]+)", note)
+        if m_:
+            bits.append(f"replaces {plain(m_.group(1).strip()).lower()}")
+        return ", ".join(bits)
+
     wb = Workbook()
+    yellow, red = PatternFill("solid", fgColor="FFF4D6"), PatternFill("solid", fgColor="F8D7DA")
+
+    def title_row(ws, text):
+        ws.append([text])
+        ws["A1"].font = Font(bold=True, size=15, color=green)
+
+    def finish(ws, widths):
+        for col, w in zip("ABCD", widths):
+            ws.column_dimensions[col].width = w
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                c.alignment = wrap
+        ws.freeze_panes = "A3"
+
+    # Tab 1: comment requests -> order lines
     t1 = wb.active
-    t1.title = "1. Contact today"
+    t1.title = "1. Key into Primarius"
+    ready, vague = defaultdict(list), defaultdict(list)
+    for w in P["warehouse_lines"]:
+        if not w["kind"].startswith(("Key in", "Swap")):
+            continue
+        key = (w["order_no"], w["partner_id"])
+        n = short_note(w["item"], w["note"])
+        if isinstance(w["cases"], (int, float)) and w["cases"]:
+            ready[key].append(f"{plain(w['item'])}: {w['cases']} cs" + (f" ({n})" if n else ""))
+        else:
+            vague[key].append(f"{plain(w['item'])}: ? cs" + (f" ({n})" if n else ""))
+    n_req = sum(len(v) for v in ready.values()) + sum(len(v) for v in vague.values())
+    title_row(t1, f"{n_req} comment requests (orders due {start} – {end}) · {len(ready)} orders ready, {len(vague)} need a quantity (yellow)")
+    head(t1, ["Order", "Pantry", "Order lines to add", "Status"])
+    for key, lines in sorted(ready.items()):
+        t1.append([key[0], key[1], "\n".join(lines), "Ready"])
+    for key, lines in sorted(vague.items()):
+        t1.append([key[0], key[1], "\n".join(lines), "Set quantity"])
+        for c in t1[t1.max_row]:
+            c.fill = yellow
+    finish(t1, [12, 9, 70, 14])
+
+    # Tab 2: pantries to warn before the truck
+    t2 = wb.create_sheet("2. Contact today")
     todo = [p for p in pantries if p.get("needs_email")]
-    rest = len(pantries) - len(todo)
-    t1.append([f"{len(todo)} pantries need a heads-up today"]); t1["A1"].font = Font(bold=True, size=16, color=green)
-    t1.append([f"{len(pantries)} pantries with orders due {start} – {end} checked  ·  stock as of {P['snapshot']}  ·  "
-               f"nothing is sent until you approve it"]); t1["A2"].font = Font(color="555555")
-    head(t1, ["Pantry", "Due", "What's wrong", "Draft email (review, then send from your email)", "Status"])
-    red, amber = PatternFill("solid", fgColor="F8D7DA"), PatternFill("solid", fgColor="FFF4D6")
-    for p in todo:
+    title_row(t2, f"{len(todo)} pantries to contact before the truck · {len(pantries) - len(todo)} others clear")
+    head(t2, ["Pantry", "Due", "Issue", "Draft email"])
+    for p in sorted(todo, key=lambda p: (not any(a["type"] == "A1" for a in p["alerts"]), p["first_order_date"], p["partner_id"])):
         e = emails.get(p["partner_id"])
         bad = check_draft(p, e) if e else ["no draft"]
         body = f"Subject: {e['subject']}\n\n{e['body']}" if e else "(no draft)"
-        t1.append([p["partner_id"], fmt_date(p["first_order_date"]), ask_line(p), body, "Check numbers" if bad else "Review"])
-        fill = red if any(a["type"] == "A1" for a in p["alerts"]) else amber
-        for c in t1[t1.max_row][:3]:
-            c.fill = fill
-    t1.append([])
-    t1.append([f"{rest} other pantries checked: nothing urgent. Their routine requests and mixed-pallet shortages are on the Warehouse tab."])
-    t1[t1.max_row][0].font = Font(italic=True, color="555555")
-    for col, w in zip("ABCDE", [9, 11, 46, 75, 15]):
-        t1.column_dimensions[col].width = w
-    for row in t1.iter_rows(min_row=4, max_row=3 + len(todo)):
-        for c in row:
-            c.alignment = wrap
-    t1.freeze_panes = "A4"
-    dv = DataValidation(type="list", formula1='"Review,Check numbers,Approved,Sent,Pantry replied,Skip"', allow_blank=True)
-    t1.add_data_validation(dv)
-    dv.add(f"E4:E{3 + len(todo)}")
-    last1 = 3 + len(todo)
-
-    # Tab 2: only real warehouse decisions
-    t2 = wb.create_sheet("2. Warehouse")
-    real_short = [(x, cut) for x, cut in shortages if "MIXED" not in x["item"]]
-    urgent_ids = {p["partner_id"] for p in todo}
-    holds = defaultdict(list)
-    pulls = []
-    for w in P["warehouse_lines"]:
-        if w["partner_id"] in urgent_ids and w["kind"].startswith("Hold"):
-            holds[w["partner_id"]].append(w)
-        elif w["partner_id"] in urgent_ids and w["kind"].startswith("Pull"):
-            pulls.append(w)
-    status = lambda pid: (f"=IFERROR(INDEX('1. Contact today'!$E$4:$E${last1},"
-                          f"MATCH(\"{pid}\",'1. Contact today'!$A$4:$A${last1},0)),\"\")")
-    decisions = []
-    for x, cut in real_short:
-        decisions.append([plain(x["item"]), f"{x['cases_asked']} cases asked, {x['cases_on_hand']} on hand",
-                          "; ".join(f"{c['order_no']} ({c['partner_id']}) gets {c['cases_likely']} of {c['cases_ordered']}" for c in cut),
-                          ""])
-    for pid, ws_ in holds.items():
-        n = sum(w["cases"] for w in ws_)
-        total = next((a["facts"]["total_cases"] for p in todo if p["partner_id"] == pid for a in p["alerts"]
-                      if "total_cases" in a["facts"]), n)
-        later = f" ({total - n} more on later orders this week)" if total > n else ""
-        decisions.append([f"{pid} frozen", ws_[0]["note"].replace("Pantry wrote on", "Wrote on"),
-                          f"If they ask: hold {n} frozen cases on " + ", ".join(w["order_no"] for w in ws_) + later, status(pid)])
-    for w in pulls:
-        decisions.append([f"{w['partner_id']} {plain(w['item']).lower()}", w["note"].replace("Pantry wrote on", "Wrote on"),
-                          f"If they confirm: remove {w['cases']} cases from {w['order_no']}", status(w["partner_id"])])
-    t2.title = "2. Comments to key in"
-    adds = defaultdict(list)
-    for w in P["warehouse_lines"]:
-        if w["kind"].startswith("Key in") and isinstance(w["cases"], (int, float)) and w["cases"]:
-            adds[(w["order_no"], w["partner_id"])].append(f"{plain(w['item'])}: {w['cases']} cases")
-    vague = defaultdict(list)
-    for w in P["warehouse_lines"]:
-        if w["kind"].startswith(("Key in", "Swap")) and not isinstance(w["cases"], (int, float)):
-            vague[(w["order_no"], w["partner_id"])].append(plain(w["item"]))
-    t2.append([f"{len(adds)} orders have comment requests ready to key in"]); t2["A1"].font = Font(bold=True, size=16, color=green)
-    t2.append([f"Read from the comment boxes on orders due {start} – {end} and converted to cases, so nobody retypes them. "
-               f"Print for the warehouse; staff approve each line."]); t2["A2"].font = Font(color="555555")
-    head(t2, ["Order", "Pantry", "Add (cases)"])
-    for (no, pid), items in sorted(adds.items()):
-        t2.append([no, pid, "; ".join(items)])
-    t2.append([])
-    t2.append([f"{len(vague)} more orders asked for something with no amount (e.g. 'Need eggs'). Left for staff: "
-               + ", ".join(f"{no} {', '.join(sorted(set(v))).lower()}" for (no, _), v in sorted(vague.items())[:6])
-               + (" ..." if len(vague) > 6 else "")])
-    t2[t2.max_row][0].font = Font(italic=True, color="555555")
-    for col, w in zip("ABC", [14, 10, 70]):
-        t2.column_dimensions[col].width = w
-    for row in t2.iter_rows(min_row=4):
-        for c in row:
-            c.alignment = wrap
-    t2.page_setup.orientation = "landscape"
-    t2.sheet_properties.pageSetUpPr.fitToPage = True
-    t2.page_setup.fitToWidth, t2.page_setup.fitToHeight = 1, 0
-    rows = list(adds)
+        if bad:
+            body = f"CHECK NUMBERS ({', '.join(bad)})\n\n" + body
+        t2.append([p["partner_id"], fmt_date(p["first_order_date"]), ask_line(p), body])
+        if any(a["type"] == "A1" for a in p["alerts"]):
+            for c in t2[t2.max_row][:3]:
+                c.fill = red
+    finish(t2, [9, 11, 44, 75])
+    rows = list(ready) + list(vague)
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
     wb.save(out)
-    print(f"Saved {out}: {len(todo)} pantries to contact, {len(rows)} orders with comment lines to key in.")
+    print(f"Saved {out}: {len(todo)} pantries to contact, {len(rows)} orders with comment requests.")
 
 
 def main():
