@@ -215,7 +215,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -235,7 +236,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -446,7 +448,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 177,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -480,7 +483,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 1,
       "checks": [],
       "swap_out": null
@@ -630,7 +634,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -648,8 +653,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'How big is the MIXED GOODS pallet?' on SO900689"
     },
@@ -702,7 +706,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 83,
+      "stock_tight": true,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
        "$7.25 per case"
@@ -724,7 +729,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -860,8 +866,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'Do you have any diapers?' on SO900721"
     },
@@ -984,7 +989,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1199,7 +1205,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1219,7 +1226,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1317,7 +1325,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1337,7 +1346,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1404,7 +1414,8 @@
       "asked": "6.0 gal",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 2,
       "checks": [],
       "swap_out": null
@@ -1424,7 +1435,8 @@
       "asked": "4.0 boxes",
       "proposed_cases": 4,
       "conversion": "4 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1444,7 +1456,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -1514,8 +1527,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'diapers - any?' on SO900586"
     },
@@ -1530,8 +1542,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'How big is the MIXED GOODS pallet?' on SO900765"
     },
@@ -1546,8 +1557,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'Have any diapers?' on SO900545"
     },
@@ -1628,7 +1638,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1707,7 +1718,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 8,
       "checks": [],
       "swap_out": null
@@ -1784,7 +1796,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1804,7 +1817,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1824,7 +1838,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 8,
       "checks": [],
       "swap_out": "G7001"
@@ -1844,7 +1859,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1864,7 +1880,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -1968,8 +1985,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'Any turkeys left?' on SO900578"
     },
@@ -2070,8 +2086,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'How big is a mixed goods pallet? lbs?' on SO900264"
     },
@@ -2086,8 +2101,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'How big is the MIXED GOODS pallet' on SO900528"
     },
@@ -2102,8 +2116,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'can we split it' on SO900528"
     },
@@ -2120,7 +2133,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -2209,7 +2223,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -2227,8 +2242,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'Diapers??' on SO900531"
     },
@@ -2245,7 +2259,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 2,
       "checks": [],
       "swap_out": null
@@ -2338,7 +2353,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 83,
+      "stock_tight": true,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
        "$7.25 per case"
@@ -2422,7 +2438,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 177,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -2451,7 +2468,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 83,
+      "stock_tight": true,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
        "$7.25 per case"
@@ -2473,7 +2491,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -2493,7 +2512,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -2513,7 +2533,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -2704,7 +2725,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -2724,7 +2746,8 @@
       "asked": "8.0 gal",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -2744,7 +2767,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -2826,7 +2850,8 @@
       "asked": "6.0 gal",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 2,
       "checks": [],
       "swap_out": null
@@ -2846,7 +2871,8 @@
       "asked": "4.0 box",
       "proposed_cases": 4,
       "conversion": "4 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 1,
       "checks": [],
       "swap_out": null
@@ -2866,7 +2892,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 177,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -2886,7 +2913,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 177,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3079,7 +3107,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3099,7 +3128,8 @@
       "asked": "6.0 gal",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3119,7 +3149,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 83,
+      "stock_tight": true,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
        "$7.25 per case"
@@ -3231,7 +3262,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 8,
       "checks": [],
       "swap_out": null
@@ -3251,7 +3283,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3271,7 +3304,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 2,
       "checks": [],
       "swap_out": null
@@ -3351,8 +3385,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'any diapers?' on SO900501"
     },
@@ -3369,7 +3402,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 177,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 2,
       "checks": [],
       "swap_out": null
@@ -3492,7 +3526,8 @@
       "asked": "6.0 gal",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3574,8 +3609,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'any diapers' on SO900601"
     },
@@ -3641,8 +3675,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'Any turkeys left for holiday distribution?' on SO900732"
     },
@@ -3765,7 +3798,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3908,7 +3942,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -3928,7 +3963,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": "G7001"
@@ -3988,8 +4024,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'Any turkeys left for the holiday distribution' on SO900519"
     },
@@ -4048,7 +4083,8 @@
       "asked": "6.0 gal",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4068,7 +4104,8 @@
       "asked": "4.0 boxes",
       "proposed_cases": 4,
       "conversion": "4 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 1,
       "checks": [],
       "swap_out": null
@@ -4116,8 +4153,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'turkeys for holiday dist?' on SO900526"
     },
@@ -4132,8 +4168,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'what are the dimensions of the mixed goods pallet' on SO900374"
     }
@@ -4175,7 +4210,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4195,7 +4231,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4240,7 +4277,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 97,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
        "$6.00 per case"
@@ -4290,8 +4328,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'Mixed goods pallet size?' on SO900423"
     },
@@ -4317,7 +4354,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4337,7 +4375,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4390,8 +4429,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'how tall is the mixed goods pallet' on SO900547"
     },
@@ -4408,7 +4446,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 83,
+      "stock_tight": true,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [
        "$7.25 per case"
@@ -4428,8 +4467,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'Any turkeys left for holiday distribution?' on SO900773"
     }
@@ -4471,7 +4509,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4514,8 +4553,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'Any turkeys left for holiday distribution?' on SO900778"
     }
@@ -4555,8 +4593,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'How big is the MIXED GOODS pallet?' on SO900783"
     }
@@ -4632,7 +4669,8 @@
       "asked": "8.0 gallons",
       "proposed_cases": 2,
       "conversion": "8 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4652,7 +4690,8 @@
       "asked": "10.0 boxes",
       "proposed_cases": 10,
       "conversion": "10 case(s)",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": false,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4716,7 +4755,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 295,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -4809,8 +4849,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'do you have diapers this month' on SO900337"
     },
@@ -4979,7 +5018,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -5039,8 +5079,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'Do you have diapers' on SO900492"
     },
@@ -5109,7 +5148,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 266,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 2,
       "checks": [],
       "swap_out": null
@@ -5129,7 +5169,8 @@
       "asked": "6.0 galones",
       "proposed_cases": 2,
       "conversion": "6 gal / 4 gal per case = 2 case(s), rounded up",
-      "portal_cases_available": 204,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 0,
       "checks": [],
       "swap_out": null
@@ -5248,8 +5289,7 @@
       "item": "DIAPERS ASST",
       "packing": "1 CS",
       "weight_per_case_lb": "22",
-      "portal_cases_available": 79,
-      "warehouse_on_hand": 115
+      "stock_tight": true
      },
      "proof": "'Do you have any diapers?' on SO900771"
     },
@@ -5367,7 +5407,8 @@
       "asked": "",
       "proposed_cases": null,
       "conversion": "no quantity given",
-      "portal_cases_available": 222,
+      "stock_tight": false,
+      "needs_confirming": true,
       "already_on_order": 8,
       "checks": [],
       "swap_out": "G7001"
@@ -5410,8 +5451,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'How big is the MIXED GOODS pallet?' on SO900734"
     }
@@ -5451,8 +5491,7 @@
       "item": "TURKEY WHOLE FRZ",
       "packing": "4 EA ~48 LB",
       "weight_per_case_lb": "48",
-      "portal_cases_available": 122,
-      "warehouse_on_hand": 161
+      "portal_cases_available_as_of_dec_11": 122
      },
      "proof": "'Turkeys left?' on SO900640"
     }
@@ -5492,8 +5531,7 @@
       "item": "MIXED GOODS",
       "packing": "1 PALLET",
       "weight_per_case_lb": "400",
-      "portal_cases_available": 2,
-      "warehouse_on_hand": 4
+      "stock_tight": true
      },
      "proof": "'size of MIXED GOODS pallet?' on SO900667"
     }

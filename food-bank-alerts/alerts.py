@@ -380,7 +380,10 @@ def cmd_check(args):
                      "quote": quote, "order_no": o["order_no"], "lang": lang,
                      "facts": {"item_code": code, "item": f["description"], "packing": f["packing"],
                                "asked": f"{it.get('quantity') if it.get('quantity') is not None else ''} {it.get('unit') or ''}".strip(),
-                               "proposed_cases": cases, "conversion": how, "portal_cases_available": portal,
+                               "proposed_cases": cases, "conversion": how,
+                               "stock_tight": m["demand"].get(code, 0) + running[code] > portal,
+                               "needs_confirming": bool(cases is None or already or (it.get("quantity") and cases and
+                                                         cases * per_case(f["packing"])[0] != it.get("quantity")) or t == "swap"),
                                "already_on_order": already, "checks": checks,
                                "swap_out": it.get("swap_out_item_code")},
                      "proof": f"'{quote}' -> {code} {f['packing']}; {how}"}
@@ -396,8 +399,11 @@ def cmd_check(args):
                     f = m["food"][code]
                     s = m["stock"].get(code, {})
                     facts = {"item_code": code, "item": f["description"], "packing": f["packing"],
-                             "weight_per_case_lb": f["weight_per_case_lb"], "portal_cases_available": num(f["cases_available"]),
-                             "warehouse_on_hand": s.get("on_hand", 0)}
+                             "weight_per_case_lb": f["weight_per_case_lb"]}
+                    if m["demand"].get(code, 0) > num(f["cases_available"]):
+                        facts["stock_tight"] = True
+                    else:
+                        facts["portal_cases_available_as_of_dec_11"] = num(f["cases_available"])
                     requested_codes.add(code)
                 elif t == "request":
                     facts = {"not_on_food_list": it.get("item_text")}

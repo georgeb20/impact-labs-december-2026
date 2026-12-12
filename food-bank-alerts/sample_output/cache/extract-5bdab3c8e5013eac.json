@@ -1,0 +1,321 @@
+{
+ "extractions": [
+  {
+   "comment": "120 families - need produce",
+   "items": [
+    {
+     "type": "request",
+     "quote": "need produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "6 gal milk & 4 boxes produce please",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 gal milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "4 boxes produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "6 gal of milk + 4 bxs produce. thx",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 gal of milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "4 bxs produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "6 gallons milk / 6 galones leche",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 gallons milk / 6 galones leche",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "6 gallons milk, 4 boxes produce",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 gallons milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "4 boxes produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "6 galones de leche gracias",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 galones de leche",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "6 galones de leche por favor",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 galones de leche",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "6 galones de leche. Gracias",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 galones de leche",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "6 milk (gal) 4 produce (boxes)",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 milk (gal)",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "4 produce (boxes)",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "8 gal milk, 10 produce boxes pls",
+   "items": [
+    {
+     "type": "request",
+     "quote": "8 gal milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "10 produce boxes",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "8 gallons milk and 10 boxes produce please",
+   "items": [
+    {
+     "type": "request",
+     "quote": "8 gallons milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "10 boxes produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "8 milk gallons and 10 produce boxes needed",
+   "items": [
+    {
+     "type": "request",
+     "quote": "8 milk gallons",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "10 produce boxes",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "box",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Leche - 6 galones - gracias",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Leche - 6 galones",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "Leche 6 galones",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Leche 6 galones",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "Leche 6 galones por favor",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Leche 6 galones",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  }
+ ]
+}

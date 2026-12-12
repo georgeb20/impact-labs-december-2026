@@ -72,8 +72,9 @@ python alerts.py prepare --data ../data --work out
 ## What's real and what's faked
 
 **Works today:** the full run on the sample exports.
+- **Accuracy test:** on past orders, warehouse staff hand-keyed 62 order lines from comments. Claude plus `alerts.py` proposed the same item on **62 of 62** lines and the same case count on **35 of 35** fully keyed lines. On 20 of 27 lines where staff keyed a placeholder quantity of 1, it also proposed the real count. Most of the other 7 gave a number of families instead of a quantity, so they're left for staff. Run it with `dev/accuracy.py`; results are in `sample_output/accuracy.json`.
 - Stock checks, cross-order comment checks, unit conversion, per-pantry emails and the Excel file.
-- Every draft is checked by code: any number in an email that isn't in the data gets flagged. 2 of 61 drafts were flagged, both because Claude wrote "8 gallons", a number it worked out itself rather than one in the data.
+- Every draft is checked by code: any number in an email that isn't in the data gets flagged. In the first draft run, 2 of 61 drafts were flagged because Claude wrote "8 gallons", a number it worked out itself rather than one in the data. After a rules update, 0 were flagged.
 
 **Faked or assumed:**
 - The fill rule for shortages (delivery date, then order time) is our assumption; the warehouse's real rule is unknown.

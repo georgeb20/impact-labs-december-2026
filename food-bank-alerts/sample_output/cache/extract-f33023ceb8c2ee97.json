@@ -1,0 +1,230 @@
+{
+ "extractions": [
+  {
+   "comment": "milk 6 gal, produce 4 boxes",
+   "items": [
+    {
+     "type": "request",
+     "quote": "milk 6 gal",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "produce 4 boxes",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "milk x6 gal + produce x4 boxes",
+   "items": [
+    {
+     "type": "request",
+     "quote": "milk x6 gal",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "produce x4 boxes",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "need 6 gallons of milk and 4 boxes of produce",
+   "items": [
+    {
+     "type": "request",
+     "quote": "6 gallons of milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gallons",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "4 boxes of produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 4.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "need 8 gal milk and 10 bxs produce",
+   "items": [
+    {
+     "type": "request",
+     "quote": "8 gal milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "10 bxs produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "bxs",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "need enough produce for 120 families",
+   "items": [
+    {
+     "type": "request",
+     "quote": "need enough produce for 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "need milk (8 gal) and produce (10 boxes)",
+   "items": [
+    {
+     "type": "request",
+     "quote": "milk (8 gal)",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "produce (10 boxes)",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "pls add 8 gal milk + 10 boxes of produce",
+   "items": [
+    {
+     "type": "request",
+     "quote": "8 gal milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "10 boxes of produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "produce 4 120 families",
+   "items": [
+    {
+     "type": "request",
+     "quote": "produce 4 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "produce for 120 fam. whatever you have",
+   "items": [
+    {
+     "type": "request",
+     "quote": "produce for 120 fam. whatever you have",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "we need produce for about 120 families",
+   "items": [
+    {
+     "type": "request",
+     "quote": "we need produce for about 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  }
+ ]
+}
