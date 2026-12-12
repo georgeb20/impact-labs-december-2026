@@ -552,29 +552,45 @@ def fmt_date(s):
 
 
 def ask_line(p):
-    """What changes for this pantry, one short line per point (most surprising first)."""
+    """Self-explaining issue text: what they wrote, what the orders say, what happens if nobody acts."""
     out = []
     for a in p["alerts"]:
         f = a["facts"]
         if a["type"] == "A1" and "total_cases" in f:
-            out.append((0, f"Said '{a['quote']}', but {f['total_cases']} {f['storage'].lower()} cases are coming this week"))
-        elif a["type"] == "A1" and f.get("needs_confirming"):
-            where = ", ".join(f.get("found_on_orders_same_week") or []) or "none of their orders"
-            out.append((1, f"Asked to cancel {plain(f.get('item'))} on the wrong order; it's still coming on {where}"))
-        elif a["type"] == "A2":
-            out.append((3, f"'{a['quote']}'" + (f" = {f['proposed_cases']} case(s) {plain(f['item'])}" if f.get("proposed_cases")
-                                                 else ": no amount, not added")))
-        elif a["type"] == "A3" and a["title"].startswith("Question"):
-            out.append((4, f"Asked '{a['quote']}'"))
-    for a in p["alerts"]:
-        if a["type"] == "B1":
-            f = a["facts"]
-            out.append((2, f"{plain(f['item'])} likely short: {f['cases_likely']} of {f['cases_ordered']} cases"))
+            st = f["storage"].lower()
+            hits = [h for h in f["orders"] if isinstance(h, dict)]
+            here = sum(h["cases"] for h in hits if h["order_no"] == a["order_no"])
+            others = [h for h in hits if h["order_no"] != a["order_no"]]
+            where = ", ".join(f"{h['order_no']} {h['cases']}" for h in (others if here == 0 else hits))
+            if here == 0:
+                out.append((0, f"Wrote '{a['quote']}' on {a['order_no']}, which has no {st} food. Their other orders that "
+                               f"week carry {f['total_cases']} {st} cases ({where}), which will still ship."))
+            else:
+                out.append((0, f"Wrote '{a['quote']}' on {a['order_no']}. Their orders that week carry {f['total_cases']} "
+                               f"{st} cases ({where}), which will still ship."))
+        elif a["type"] == "A1" and f.get("found_on_orders_same_week") and not f.get("on_this_order"):
+            item = re.sub(r"\s+\d+\s*(oz|lb|#)$", "", plain(f.get("item")).lower()).replace("oats quick", "quick oats")
+            out.append((1, f"Asked to cancel {item} on {a['order_no']}, but that order has no {item}. It's on "
+                           f"{', '.join(f['found_on_orders_same_week'])}, so the cancel fails and it still ships."))
+        elif a["type"] == "B1":
+            out.append((2, f"{plain(f['item'])} on {a['order_no']}: likely {f['cases_likely']} of {f['cases_ordered']} cases "
+                           f"({f['on_hand']} on hand vs {f['all_orders_ask']} ordered by all pantries)."))
     seen = []
     for _, x in sorted(out):
         if x not in seen:
             seen.append(x)
     return "\n".join(seen)
+
+
+def action_for(p):
+    acts = []
+    if any(a["type"] == "A1" and "total_cases" in a["facts"] for a in p["alerts"]):
+        acts.append("Ask: take or hold?")
+    if any(a["type"] == "A1" and "total_cases" not in a["facts"] for a in p["alerts"]):
+        acts.append("Confirm cancel")
+    if any(a["type"] == "B1" for a in p["alerts"]):
+        acts.append("Warn of shortage")
+    return " + ".join(acts)
 
 
 def scoped_shortages(P):
@@ -643,7 +659,7 @@ def cmd_excel(args):
         ws["A1"].font = Font(bold=True, size=15, color=green)
 
     def finish(ws, widths):
-        for col, w in zip("ABCD", widths):
+        for col, w in zip("ABCDE", widths):
             ws.column_dimensions[col].width = w
         for row in ws.iter_rows(min_row=2):
             for c in row:
@@ -678,19 +694,19 @@ def cmd_excel(args):
     # Tab 2: pantries to warn before the truck
     t2 = wb.create_sheet("2. Contact today")
     todo = [p for p in pantries if p.get("needs_email")]
-    title_row(t2, f"{len(todo)} pantries to contact before the truck · {len(pantries) - len(todo)} others clear")
-    head(t2, ["Pantry", "Due", "Issue", "Draft email"])
+    title_row(t2, f"{len(todo)} pantries to contact before the truck · {len(pantries) - len(todo)} others clear · stock as of {P['snapshot']}")
+    head(t2, ["Pantry", "Due", "Action", "Issue", "Draft email"])
     for p in sorted(todo, key=lambda p: (not any(a["type"] == "A1" for a in p["alerts"]), p["first_order_date"], p["partner_id"])):
         e = emails.get(p["partner_id"])
         bad = check_draft(p, e) if e else ["no draft"]
         body = f"Subject: {e['subject']}\n\n{e['body']}" if e else "(no draft)"
         if bad:
             body = f"CHECK NUMBERS ({', '.join(bad)})\n\n" + body
-        t2.append([p["partner_id"], fmt_date(p["first_order_date"]), ask_line(p), body])
+        t2.append([p["partner_id"], fmt_date(p["first_order_date"]), action_for(p), ask_line(p), body])
         if any(a["type"] == "A1" for a in p["alerts"]):
-            for c in t2[t2.max_row][:3]:
+            for c in t2[t2.max_row][:4]:
                 c.fill = red
-    finish(t2, [9, 11, 44, 75])
+    finish(t2, [9, 11, 16, 55, 65])
     rows = list(ready) + list(vague)
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
