@@ -552,29 +552,21 @@ def fmt_date(s):
 
 
 def ask_line(p):
-    """Self-explaining issue text: what they wrote, what the orders say, what happens if nobody acts."""
+    """One short, human sentence per issue."""
     out = []
     for a in p["alerts"]:
         f = a["facts"]
         if a["type"] == "A1" and "total_cases" in f:
             st = f["storage"].lower()
-            hits = [h for h in f["orders"] if isinstance(h, dict)]
-            here = sum(h["cases"] for h in hits if h["order_no"] == a["order_no"])
-            others = [h for h in hits if h["order_no"] != a["order_no"]]
-            where = ", ".join(f"{h['order_no']} {h['cases']}" for h in (others if here == 0 else hits))
-            if here == 0:
-                out.append((0, f"Wrote '{a['quote']}' on {a['order_no']}, which has no {st} food. Their other orders that "
-                               f"week carry {f['total_cases']} {st} cases ({where}), which will still ship."))
-            else:
-                out.append((0, f"Wrote '{a['quote']}' on {a['order_no']}. Their orders that week carry {f['total_cases']} "
-                               f"{st} cases ({where}), which will still ship."))
+            room = "freezer" if st == "frozen" else "cooler"
+            out.append((0, f"Said their {room} is full, but {f['total_cases']} {st} cases still ship this week."))
         elif a["type"] == "A1" and f.get("found_on_orders_same_week") and not f.get("on_this_order"):
             item = re.sub(r"\s+\d+\s*(oz|lb|#)$", "", plain(f.get("item")).lower()).replace("oats quick", "quick oats")
-            out.append((1, f"Asked to cancel {item} on {a['order_no']}, but that order has no {item}. It's on "
-                           f"{', '.join(f['found_on_orders_same_week'])}, so the cancel fails and it still ships."))
+            out.append((1, f"Asked to cancel {item} on the wrong order, so {item} still ship "
+                           f"({', '.join(f['found_on_orders_same_week'])})."))
         elif a["type"] == "B1":
-            out.append((2, f"{plain(f['item'])} on {a['order_no']}: likely {f['cases_likely']} of {f['cases_ordered']} cases "
-                           f"({f['on_hand']} on hand vs {f['all_orders_ask']} ordered by all pantries)."))
+            item = re.sub(r"\s+(AP\s+)?\d+\s*(oz|lb|#)$", "", plain(f["item"]), flags=re.I)
+            out.append((2, f"{item}: likely {f['cases_likely']} of {f['cases_ordered']} cases (we're short)."))
     seen = []
     for _, x in sorted(out):
         if x not in seen:
@@ -706,7 +698,7 @@ def cmd_excel(args):
         if any(a["type"] == "A1" for a in p["alerts"]):
             for c in t2[t2.max_row][:4]:
                 c.fill = red
-    finish(t2, [9, 11, 16, 55, 65])
+    finish(t2, [9, 11, 18, 48, 65])
     rows = list(ready) + list(vague)
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
