@@ -1,29 +1,43 @@
-# Slide script: Before the Truck (written by Astra)
+# Slide script: Before the Truck
 
-Talk track for `demo/slides.html` (4 slides, about 2 minutes).
+Talk track for `demo/slides.html` (4 slides, about 2 minutes). Drafted by Astra, refined end to end.
 
 ### Slide 1: Before the Truck
 
-This is Before the Truck. It's a morning alert check for the Programs Facilitator at the Montgomery County Food Bank. Its job is simple: warn pantries about changes to their orders two days before the truck arrives, not after.
+This is Before the Truck, a morning check for the Programs Facilitator at the Montgomery County Food Bank. It has one job: tell pantries what's changing with their orders two days before the truck arrives, not after.
 
 ### Slide 2: The problem
 
-Sometimes a pantry finds out it’s short on flour as the truck unloads. The Facilitator hears about it afterward by phone. That shortage can start in the ordering portal, where stock figures don’t update right away. In the food bank’s sample data, pantries ordered 108 cases of flour when only 74 were available. Warehouse staff retype requests from the comments one order at a time. That makes a misplaced request easy to miss. P-040 asked to cancel oats on an order with no oats.
+Today, pantries often find out at the truck. Two things cause it.
+
+First, the ordering portal doesn't update in real time. In the sample data, pantries ordered 108 cases of flour, but the warehouse has 74. Someone is going to get cut.
+
+Second, pantries write requests in a comment box, and warehouse staff read and retype them one order at a time. A note that spans orders is easy to miss. One pantry asked to cancel its oats, but wrote it on an order that has no oats.
+
+Either way, the Facilitator hears about it afterward, on the phone.
 
 ### Slide 3: How it works
 
-We use four files staff already pull to check each pantry’s orders together for the whole week. Claude reads comments in English and Spanish. Python totals the cases, checks stock, and verifies every number Claude writes. On the warehouse sheet, the three cases of oats are marked for removal from the order that actually has them. The Facilitator’s sheet flags P-009, which wrote “freezer is full” while 38 frozen cases are still coming. Claude doesn’t remove the food. It drafts an email asking the pantry what to do. In testing, we matched all 62 items and all 35 case counts staff entered by hand.
+So each morning, the Facilitator gives Claude four files staff already pull. Claude reads every comment, in English and Spanish. Python does every number and checks every number Claude writes.
 
-### Slide 4: What’s next
+Out come two sheets. The warehouse sheet turns that oats note into a line to remove, on the order that actually has the oats. A clear instruction becomes an edit.
 
-Next, we’ll schedule Primarius to send those four files at six every morning. The check will run automatically, and Claude Duet will bring both sheets to the Facilitator. A clear instruction like “cancel” will show up as a proposed edit. When a note conflicts with an order, the draft email will ask the pantry what to do. A person will still approve every edit and every email.
+The Facilitator's sheet lists only the pantries the truck would surprise. One wrote "freezer is full," but 38 frozen cases are still coming. That isn't an instruction, so Claude doesn't remove the food. It drafts an email asking the pantry. A conflict becomes a question for a person.
 
-The warning should arrive before the truck.
+Tested against lines staff keyed by hand, it matched 62 of 62 items and 35 of 35 case counts.
 
+### Slide 4: What's next
 
+Next, we'd make it automatic. The exports land at 6 AM. A scheduled job runs the same Skill. Claude brings the sheets and drafted emails to the Facilitator. And a person still approves every email and every line.
+
+Because the best time to hear about a change is before the truck.
+
+---
+
+**About 300 words, a little over 2 minutes.**
 
 ### Delivery notes
 
-- Read at a conversational pace, around 150 words per minute. Allow just over two minutes overall.
-- Let the numbers land, especially the 38 frozen cases and the gap between 108 and 74.
-- Pause for a full beat before the final line. Deliver it quietly, with a little emphasis on *before*.
+- Calm, conversational pace. Pause after "Someone is going to get cut" and after "38 frozen cases are still coming."
+- Slide 3 has the two key lines: "A clear instruction becomes an edit" and "A conflict becomes a question for a person." Slow down on both.
+- Say the last line quietly, with a little weight on "before."
