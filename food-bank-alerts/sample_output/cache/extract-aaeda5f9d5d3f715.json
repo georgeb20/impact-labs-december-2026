@@ -1,0 +1,111 @@
+{
+ "extractions": [
+  {
+   "comment": "turkeys for holiday dist?",
+   "items": [
+    {
+     "type": "question",
+     "quote": "turkeys for holiday dist?",
+     "item_code": "F5020",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "volunteers leave at noon, come before 11",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "volunteers leave at noon, come before 11",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "volunteers leave at noon, pls before 11",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "volunteers leave at noon, pls before 11",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "volunteers out at noon, before 11 please",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "volunteers out at noon, before 11 please",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "we need 8 gallons of milk plus 10 boxes of produce",
+   "items": [
+    {
+     "type": "request",
+     "quote": "8 gallons of milk",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gallons",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "10 boxes of produce",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "what are the dimensions of the mixed goods pallet",
+   "items": [
+    {
+     "type": "question",
+     "quote": "what are the dimensions of the mixed goods pallet",
+     "item_code": "N9001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  }
+ ]
+}

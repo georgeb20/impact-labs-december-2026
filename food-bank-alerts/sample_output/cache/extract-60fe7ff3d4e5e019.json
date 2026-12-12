@@ -1,0 +1,255 @@
+{
+ "extractions": [
+  {
+   "comment": "leche (6 gal) gracias",
+   "items": [
+    {
+     "type": "request",
+     "quote": "leche (6 gal)",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "milk 8 gal, produce 10 boxes",
+   "items": [
+    {
+     "type": "request",
+     "quote": "milk 8 gal",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gal",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "produce 10 boxes",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "more protein pls - ran out early last week",
+   "items": [
+    {
+     "type": "request",
+     "quote": "more protein pls - ran out early last week",
+     "item_code": "F5001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "need produce 120 fam",
+   "items": [
+    {
+     "type": "request",
+     "quote": "need produce 120 fam",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "no freezer space this wk",
+   "items": [
+    {
+     "type": "limit",
+     "quote": "no freezer space this wk",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": "frozen",
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "no room in our freezer this week",
+   "items": [
+    {
+     "type": "limit",
+     "quote": "no room in our freezer this week",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": "frozen",
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "oats line - cancel please",
+   "items": [
+    {
+     "type": "cancel",
+     "quote": "oats line - cancel please",
+     "item_code": "G7035",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "our volunteers leave at noon, before 11 please",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "our volunteers leave at noon, before 11 please",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "please add bread if available",
+   "items": [
+    {
+     "type": "request",
+     "quote": "please add bread if available",
+     "item_code": "B3001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "plz add bread",
+   "items": [
+    {
+     "type": "request",
+     "quote": "plz add bread",
+     "item_code": "B3001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "produce for 120 families (holiday week)",
+   "items": [
+    {
+     "type": "request",
+     "quote": "produce for 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "protein - more if possible, ran out early last week",
+   "items": [
+    {
+     "type": "request",
+     "quote": "protein - more if possible, ran out early last week",
+     "item_code": "F5001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "same as last week pls",
+   "items": [
+    {
+     "type": "other",
+     "quote": "same as last week pls",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "size of MIXED GOODS pallet?",
+   "items": [
+    {
+     "type": "question",
+     "quote": "size of MIXED GOODS pallet?",
+     "item_code": "N9001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "swap rice for pasta?",
+   "items": [
+    {
+     "type": "swap",
+     "quote": "swap rice for pasta?",
+     "item_code": "G7011",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": "G7001",
+     "language": "en"
+    }
+   ]
+  }
+ ]
+}

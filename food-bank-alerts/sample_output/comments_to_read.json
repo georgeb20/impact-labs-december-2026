@@ -1,0 +1,1050 @@
+{
+ "instructions": "Read each distinct comment. Return extractions.json per SKILL.md schema.",
+ "food_list": [
+  {
+   "item_code": "M5500",
+   "description": "PRODUCE MIXED PALLET",
+   "storage": "Refrigerated",
+   "packing": "1 PALLET"
+  },
+  {
+   "item_code": "M3000",
+   "description": "MIXED PRODUCE BOX",
+   "storage": "Refrigerated",
+   "packing": "1 BOX ~30 LB"
+  },
+  {
+   "item_code": "P1104",
+   "description": "POTATOES RUSSET 50#",
+   "storage": "Dry",
+   "packing": "1/50 LB"
+  },
+  {
+   "item_code": "P1108",
+   "description": "ONIONS YELLOW 50#",
+   "storage": "Dry",
+   "packing": "1/50 LB"
+  },
+  {
+   "item_code": "P1120",
+   "description": "APPLES ASST",
+   "storage": "Refrigerated",
+   "packing": "1 CS ~40 LB"
+  },
+  {
+   "item_code": "P1131",
+   "description": "ORANGES 88CT",
+   "storage": "Refrigerated",
+   "packing": "1 CS ~40 LB"
+  },
+  {
+   "item_code": "P1140",
+   "description": "BANANAS",
+   "storage": "Dry",
+   "packing": "1 CS ~40 LB"
+  },
+  {
+   "item_code": "P1152",
+   "description": "SALAD MIX BAGGED",
+   "storage": "Refrigerated",
+   "packing": "12/12 OZ"
+  },
+  {
+   "item_code": "P1160",
+   "description": "CABBAGE",
+   "storage": "Refrigerated",
+   "packing": "1 CS ~50 LB"
+  },
+  {
+   "item_code": "P1171",
+   "description": "BERRIES ASST CLAMSHELL",
+   "storage": "Refrigerated",
+   "packing": "12/1 PT"
+  },
+  {
+   "item_code": "P1185",
+   "description": "SWEET POTATOES",
+   "storage": "Dry",
+   "packing": "1/40 LB"
+  },
+  {
+   "item_code": "D2001",
+   "description": "MILK 1 GAL ASST",
+   "storage": "Refrigerated",
+   "packing": "4/1 GAL"
+  },
+  {
+   "item_code": "D2002",
+   "description": "MILK 1/2 GAL",
+   "storage": "Refrigerated",
+   "packing": "9/0.5 GAL"
+  },
+  {
+   "item_code": "D2010",
+   "description": "YOGURT ASST",
+   "storage": "Refrigerated",
+   "packing": "12/32 OZ"
+  },
+  {
+   "item_code": "D2014",
+   "description": "CHEESE SHRED ASST",
+   "storage": "Refrigerated",
+   "packing": "12/8 OZ"
+  },
+  {
+   "item_code": "D2020",
+   "description": "EGGS 15 DZ",
+   "storage": "Refrigerated",
+   "packing": "15 DZ"
+  },
+  {
+   "item_code": "D2031",
+   "description": "TEFAP CHEESE LOAF 2#",
+   "storage": "Refrigerated",
+   "packing": "6/2 LB"
+  },
+  {
+   "item_code": "B3001",
+   "description": "BREAD ASST",
+   "storage": "Dry",
+   "packing": "1 TOTE ~25 LB"
+  },
+  {
+   "item_code": "B3005",
+   "description": "PASTRY/SWEETS ASST",
+   "storage": "Dry",
+   "packing": "1 TOTE ~20 LB"
+  },
+  {
+   "item_code": "B3010",
+   "description": "TORTILLAS ASST",
+   "storage": "Refrigerated",
+   "packing": "12/20 CT"
+  },
+  {
+   "item_code": "L4001",
+   "description": "DELI MEALS ASST",
+   "storage": "Refrigerated",
+   "packing": "1 TOTE ~20 LB"
+  },
+  {
+   "item_code": "L4005",
+   "description": "SANDWICHES/SALADS RTE",
+   "storage": "Refrigerated",
+   "packing": "1 TOTE ~15 LB"
+  },
+  {
+   "item_code": "F5001",
+   "description": "PROTEIN ASST FRZ",
+   "storage": "Frozen",
+   "packing": "1 CS ~40 LB"
+  },
+  {
+   "item_code": "F5010",
+   "description": "TEFAP CHIX LEG QTR 40#",
+   "storage": "Frozen",
+   "packing": "1/40 LB"
+  },
+  {
+   "item_code": "F5012",
+   "description": "TEFAP GRND BEEF 1# CHUB",
+   "storage": "Frozen",
+   "packing": "40/1 LB"
+  },
+  {
+   "item_code": "F5020",
+   "description": "TURKEY WHOLE FRZ",
+   "storage": "Frozen",
+   "packing": "4 EA ~48 LB"
+  },
+  {
+   "item_code": "F5030",
+   "description": "PORK LOIN FRZ",
+   "storage": "Frozen",
+   "packing": "1 CS ~38 LB"
+  },
+  {
+   "item_code": "F5040",
+   "description": "FISH FILLET FRZ",
+   "storage": "Frozen",
+   "packing": "1 CS ~10 LB"
+  },
+  {
+   "item_code": "Z6001",
+   "description": "FROZEN MEALS ASST",
+   "storage": "Frozen",
+   "packing": "1 CS ~25 LB"
+  },
+  {
+   "item_code": "Z6005",
+   "description": "FRZ VEG ASST",
+   "storage": "Frozen",
+   "packing": "12/16 OZ"
+  },
+  {
+   "item_code": "G7001",
+   "description": "RICE LONG GRAIN 2#",
+   "storage": "Dry",
+   "packing": "12/2 LB"
+  },
+  {
+   "item_code": "G7002",
+   "description": "TEFAP RICE 2#",
+   "storage": "Dry",
+   "packing": "12/2 LB"
+  },
+  {
+   "item_code": "G7005",
+   "description": "BEANS PINTO DRY 2#",
+   "storage": "Dry",
+   "packing": "12/2 LB"
+  },
+  {
+   "item_code": "G7006",
+   "description": "TEFAP BEANS BLK CAN",
+   "storage": "Dry",
+   "packing": "24/15.5 OZ"
+  },
+  {
+   "item_code": "G7010",
+   "description": "PASTA SPAGHETTI 1#",
+   "storage": "Dry",
+   "packing": "20/1 LB"
+  },
+  {
+   "item_code": "G7011",
+   "description": "PASTA ASST",
+   "storage": "Dry",
+   "packing": "20/1 LB"
+  },
+  {
+   "item_code": "G7020",
+   "description": "PEANUT BUTTER 16 OZ",
+   "storage": "Dry",
+   "packing": "12/16 OZ"
+  },
+  {
+   "item_code": "G7030",
+   "description": "CEREAL ASST",
+   "storage": "Dry",
+   "packing": "12/ASST"
+  },
+  {
+   "item_code": "G7035",
+   "description": "OATS QUICK 42 OZ",
+   "storage": "Dry",
+   "packing": "12/42 OZ"
+  },
+  {
+   "item_code": "G7040",
+   "description": "CANNED VEG ASST",
+   "storage": "Dry",
+   "packing": "24/15 OZ"
+  },
+  {
+   "item_code": "G7041",
+   "description": "TEFAP GREEN BEANS CAN",
+   "storage": "Dry",
+   "packing": "24/14.5 OZ"
+  },
+  {
+   "item_code": "G7045",
+   "description": "CANNED FRUIT ASST",
+   "storage": "Dry",
+   "packing": "24/15 OZ"
+  },
+  {
+   "item_code": "G7050",
+   "description": "SOUP ASST CAN",
+   "storage": "Dry",
+   "packing": "24/10.5 OZ"
+  },
+  {
+   "item_code": "G7055",
+   "description": "TUNA CAN 5 OZ",
+   "storage": "Dry",
+   "packing": "48/5 OZ"
+  },
+  {
+   "item_code": "G7060",
+   "description": "DRY ASST RETAIL",
+   "storage": "Dry",
+   "packing": "1 TOTE ~30 LB"
+  },
+  {
+   "item_code": "G7061",
+   "description": "FOOD DRIVE ASST",
+   "storage": "Dry",
+   "packing": "1 BOX ~30 LB"
+  },
+  {
+   "item_code": "G7070",
+   "description": "MAC & CHEESE BOX",
+   "storage": "Dry",
+   "packing": "24/7.25 OZ"
+  },
+  {
+   "item_code": "G7080",
+   "description": "FLOUR AP 5#",
+   "storage": "Dry",
+   "packing": "8/5 LB"
+  },
+  {
+   "item_code": "G7090",
+   "description": "COOKING OIL 48 OZ",
+   "storage": "Dry",
+   "packing": "9/48 OZ"
+  },
+  {
+   "item_code": "V8001",
+   "description": "WATER 24PK",
+   "storage": "Dry",
+   "packing": "1/24 PK"
+  },
+  {
+   "item_code": "V8005",
+   "description": "JUICE ASST",
+   "storage": "Dry",
+   "packing": "8/64 OZ"
+  },
+  {
+   "item_code": "N9001",
+   "description": "MIXED GOODS",
+   "storage": "Dry",
+   "packing": "1 PALLET"
+  },
+  {
+   "item_code": "N9005",
+   "description": "DIAPERS ASST",
+   "storage": "Dry",
+   "packing": "1 CS"
+  },
+  {
+   "item_code": "N9010",
+   "description": "HYGIENE ASST",
+   "storage": "Dry",
+   "packing": "1 BOX"
+  },
+  {
+   "item_code": "U9900",
+   "description": "UNSORTED RETAIL PALLET",
+   "storage": "Dry",
+   "packing": "1 PALLET"
+  }
+ ],
+ "distinct_comments": [
+  "6 gal milk and 4 produce boxes",
+  "6 galones leche",
+  "Any turkeys left for holiday distribution?",
+  "Any turkeys left for the holiday distribution",
+  "Any turkeys left? Holiday distribution on our end",
+  "Bread if you have any",
+  "Call me before delivery",
+  "Can we get pasta in place of rice?",
+  "Can we swap the rice for pasta?",
+  "Cancel oats line",
+  "Cancel the oats line",
+  "Cancel the oats line please",
+  "Diapers??",
+  "Do you have any diapers?",
+  "Do you have diapers",
+  "Freezer is full this week",
+  "Have any diapers?",
+  "How big is a mixed goods pallet? lbs?",
+  "How big is the MIXED GOODS pallet and can we split it",
+  "How big is the MIXED GOODS pallet?",
+  "Leche (6 galones) si tienen",
+  "Leche 6 gal. gracias",
+  "Leche 6 galones, gracias",
+  "Leche por favor - 6 galones",
+  "Leche: 6 galones",
+  "Mixed goods pallet size? We only have a van",
+  "Need 6 gal milk / 4 boxes produce",
+  "Need 6 gal milk and 4 boxes produce",
+  "Need 8 gallons of milk, 10 boxes produce",
+  "Need eggs",
+  "Need milk 8 gallons + produce 10 boxes",
+  "Need produce - 120 families",
+  "Need produce for 120 families",
+  "PRODUCE FOR 120 FAMILIES",
+  "Please add bread if you have it",
+  "Please more protein if possible, we ran out early last week",
+  "Please send more protein if possible, we ran out early last wk",
+  "Produce for 120 families please",
+  "Produce for our 120 families",
+  "Rice out and pasta in please",
+  "Same as last week please",
+  "Seis galones de leche. Gracias",
+  "Turkeys left?",
+  "Volunteers leave at noon, please come before 11",
+  "Volunteers leave at noon. Please deliver before 11",
+  "We have no freezer space this week",
+  "We ran out of protein early last week. More if possible please",
+  "add bread pls",
+  "any diapers",
+  "any diapers?",
+  "call me before",
+  "can we swap rice for pasta",
+  "can you do pasta instead of the rice",
+  "cancel oats line pls",
+  "cancel oats please",
+  "cancel the oats",
+  "diapers - any?",
+  "do you have diapers this month",
+  "eggs needed",
+  "how tall is the mixed goods pallet",
+  "leche (6 gal) gracias",
+  "milk 8 gal, produce 10 boxes",
+  "more protein pls - ran out early last week",
+  "need produce 120 fam",
+  "no freezer space this wk",
+  "no room in our freezer this week",
+  "oats line - cancel please",
+  "our volunteers leave at noon, before 11 please",
+  "please add bread if available",
+  "plz add bread",
+  "produce for 120 families (holiday week)",
+  "protein - more if possible, ran out early last week",
+  "same as last week pls",
+  "size of MIXED GOODS pallet?",
+  "swap rice for pasta?",
+  "turkeys for holiday dist?",
+  "volunteers leave at noon, come before 11",
+  "volunteers leave at noon, pls before 11",
+  "volunteers out at noon, before 11 please",
+  "we need 8 gallons of milk plus 10 boxes of produce",
+  "what are the dimensions of the mixed goods pallet"
+ ],
+ "comments_by_order": [
+  {
+   "order_no": "SO900244",
+   "partner_id": "P-060",
+   "requested_date": "2026-12-14",
+   "comment": "Leche (6 galones) si tienen"
+  },
+  {
+   "order_no": "SO900264",
+   "partner_id": "P-069",
+   "requested_date": "2026-12-14",
+   "comment": "How big is a mixed goods pallet? lbs?"
+  },
+  {
+   "order_no": "SO900231",
+   "partner_id": "P-070",
+   "requested_date": "2026-12-14",
+   "comment": "can you do pasta instead of the rice"
+  },
+  {
+   "order_no": "SO900299",
+   "partner_id": "P-061",
+   "requested_date": "2026-12-14",
+   "comment": "6 galones leche"
+  },
+  {
+   "order_no": "SO900350",
+   "partner_id": "P-013",
+   "requested_date": "2026-12-14",
+   "comment": "Produce for 120 families please"
+  },
+  {
+   "order_no": "SO900423",
+   "partner_id": "P-002",
+   "requested_date": "2026-12-14",
+   "comment": "Mixed goods pallet size? We only have a van"
+  },
+  {
+   "order_no": "SO900431",
+   "partner_id": "P-040",
+   "requested_date": "2026-12-14",
+   "comment": "no freezer space this wk"
+  },
+  {
+   "order_no": "SO900528",
+   "partner_id": "P-069",
+   "requested_date": "2026-12-14",
+   "comment": "How big is the MIXED GOODS pallet and can we split it"
+  },
+  {
+   "order_no": "SO900526",
+   "partner_id": "P-065",
+   "requested_date": "2026-12-14",
+   "comment": "turkeys for holiday dist?"
+  },
+  {
+   "order_no": "SO900505",
+   "partner_id": "P-086",
+   "requested_date": "2026-12-14",
+   "comment": "Volunteers leave at noon. Please deliver before 11"
+  },
+  {
+   "order_no": "SO900485",
+   "partner_id": "P-025",
+   "requested_date": "2026-12-14",
+   "comment": "add bread pls"
+  },
+  {
+   "order_no": "SO900501",
+   "partner_id": "P-012",
+   "requested_date": "2026-12-14",
+   "comment": "any diapers?"
+  },
+  {
+   "order_no": "SO900473",
+   "partner_id": "P-035",
+   "requested_date": "2026-12-14",
+   "comment": "cancel oats please"
+  },
+  {
+   "order_no": "SO900516",
+   "partner_id": "P-048",
+   "requested_date": "2026-12-14",
+   "comment": "volunteers out at noon, before 11 please"
+  },
+  {
+   "order_no": "SO900513",
+   "partner_id": "P-072",
+   "requested_date": "2026-12-14",
+   "comment": "call me before"
+  },
+  {
+   "order_no": "SO900555",
+   "partner_id": "P-083",
+   "requested_date": "2026-12-14",
+   "comment": "same as last week pls"
+  },
+  {
+   "order_no": "SO900615",
+   "partner_id": "P-024",
+   "requested_date": "2026-12-14",
+   "comment": "Please send more protein if possible, we ran out early last wk"
+  },
+  {
+   "order_no": "SO900593",
+   "partner_id": "P-021",
+   "requested_date": "2026-12-14",
+   "comment": "Seis galones de leche. Gracias"
+  },
+  {
+   "order_no": "SO900586",
+   "partner_id": "P-055",
+   "requested_date": "2026-12-14",
+   "comment": "diapers - any?"
+  },
+  {
+   "order_no": "SO900552",
+   "partner_id": "P-049",
+   "requested_date": "2026-12-14",
+   "comment": "Need 6 gal milk / 4 boxes produce"
+  },
+  {
+   "order_no": "SO900547",
+   "partner_id": "P-038",
+   "requested_date": "2026-12-14",
+   "comment": "how tall is the mixed goods pallet"
+  },
+  {
+   "order_no": "SO900601",
+   "partner_id": "P-079",
+   "requested_date": "2026-12-14",
+   "comment": "any diapers"
+  },
+  {
+   "order_no": "SO900592",
+   "partner_id": "P-041",
+   "requested_date": "2026-12-14",
+   "comment": "PRODUCE FOR 120 FAMILIES"
+  },
+  {
+   "order_no": "SO900556",
+   "partner_id": "P-038",
+   "requested_date": "2026-12-14",
+   "comment": "eggs needed"
+  },
+  {
+   "order_no": "SO900567",
+   "partner_id": "P-026",
+   "requested_date": "2026-12-14",
+   "comment": "swap rice for pasta?"
+  },
+  {
+   "order_no": "SO900571",
+   "partner_id": "P-023",
+   "requested_date": "2026-12-14",
+   "comment": "Rice out and pasta in please"
+  },
+  {
+   "order_no": "SO900610",
+   "partner_id": "P-018",
+   "requested_date": "2026-12-14",
+   "comment": "need produce 120 fam"
+  },
+  {
+   "order_no": "SO900607",
+   "partner_id": "P-025",
+   "requested_date": "2026-12-14",
+   "comment": "leche (6 gal) gracias"
+  },
+  {
+   "order_no": "SO900663",
+   "partner_id": "P-063",
+   "requested_date": "2026-12-14",
+   "comment": "we need 8 gallons of milk plus 10 boxes of produce"
+  },
+  {
+   "order_no": "SO900674",
+   "partner_id": "P-063",
+   "requested_date": "2026-12-14",
+   "comment": "Can we swap the rice for pasta?"
+  },
+  {
+   "order_no": "SO900620",
+   "partner_id": "P-044",
+   "requested_date": "2026-12-14",
+   "comment": "volunteers leave at noon, pls before 11"
+  },
+  {
+   "order_no": "SO900660",
+   "partner_id": "P-022",
+   "requested_date": "2026-12-14",
+   "comment": "6 gal milk and 4 produce boxes"
+  },
+  {
+   "order_no": "SO900659",
+   "partner_id": "P-088",
+   "requested_date": "2026-12-14",
+   "comment": "Cancel oats line"
+  },
+  {
+   "order_no": "SO900687",
+   "partner_id": "P-024",
+   "requested_date": "2026-12-14",
+   "comment": "Need eggs"
+  },
+  {
+   "order_no": "SO900709",
+   "partner_id": "P-041",
+   "requested_date": "2026-12-14",
+   "comment": "Leche 6 galones, gracias"
+  },
+  {
+   "order_no": "SO900783",
+   "partner_id": "P-037",
+   "requested_date": "2026-12-14",
+   "comment": "How big is the MIXED GOODS pallet?"
+  },
+  {
+   "order_no": "SO900786",
+   "partner_id": "P-004",
+   "requested_date": "2026-12-14",
+   "comment": "Need 8 gallons of milk, 10 boxes produce"
+  },
+  {
+   "order_no": "SO900737",
+   "partner_id": "P-029",
+   "requested_date": "2026-12-14",
+   "comment": "Cancel the oats line please"
+  },
+  {
+   "order_no": "SO900778",
+   "partner_id": "P-030",
+   "requested_date": "2026-12-14",
+   "comment": "Any turkeys left for holiday distribution?"
+  },
+  {
+   "order_no": "SO900711",
+   "partner_id": "P-009",
+   "requested_date": "2026-12-14",
+   "comment": "Need 8 gallons of milk, 10 boxes produce"
+  },
+  {
+   "order_no": "SO900718",
+   "partner_id": "P-025",
+   "requested_date": "2026-12-14",
+   "comment": "Need eggs"
+  },
+  {
+   "order_no": "SO900743",
+   "partner_id": "P-072",
+   "requested_date": "2026-12-14",
+   "comment": "Need eggs"
+  },
+  {
+   "order_no": "SO900768",
+   "partner_id": "P-054",
+   "requested_date": "2026-12-14",
+   "comment": "Need 6 gal milk and 4 boxes produce"
+  },
+  {
+   "order_no": "SO900702",
+   "partner_id": "P-014",
+   "requested_date": "2026-12-14",
+   "comment": "Need produce for 120 families"
+  },
+  {
+   "order_no": "SO900268",
+   "partner_id": "P-009",
+   "requested_date": "2026-12-15",
+   "comment": "Same as last week please"
+  },
+  {
+   "order_no": "SO900270",
+   "partner_id": "P-010",
+   "requested_date": "2026-12-15",
+   "comment": "plz add bread"
+  },
+  {
+   "order_no": "SO900531",
+   "partner_id": "P-070",
+   "requested_date": "2026-12-15",
+   "comment": "Diapers??"
+  },
+  {
+   "order_no": "SO900519",
+   "partner_id": "P-015",
+   "requested_date": "2026-12-15",
+   "comment": "Any turkeys left for the holiday distribution"
+  },
+  {
+   "order_no": "SO900588",
+   "partner_id": "P-009",
+   "requested_date": "2026-12-15",
+   "comment": "Freezer is full this week"
+  },
+  {
+   "order_no": "SO900645",
+   "partner_id": "P-027",
+   "requested_date": "2026-12-15",
+   "comment": "Leche 6 gal. gracias"
+  },
+  {
+   "order_no": "SO900689",
+   "partner_id": "P-026",
+   "requested_date": "2026-12-15",
+   "comment": "How big is the MIXED GOODS pallet?"
+  },
+  {
+   "order_no": "SO900637",
+   "partner_id": "P-035",
+   "requested_date": "2026-12-15",
+   "comment": "more protein pls - ran out early last week"
+  },
+  {
+   "order_no": "SO900690",
+   "partner_id": "P-010",
+   "requested_date": "2026-12-15",
+   "comment": "Can we swap the rice for pasta?"
+  },
+  {
+   "order_no": "SO900721",
+   "partner_id": "P-005",
+   "requested_date": "2026-12-15",
+   "comment": "Do you have any diapers?"
+  },
+  {
+   "order_no": "SO900729",
+   "partner_id": "P-024",
+   "requested_date": "2026-12-15",
+   "comment": "Please add bread if you have it"
+  },
+  {
+   "order_no": "SO900735",
+   "partner_id": "P-017",
+   "requested_date": "2026-12-15",
+   "comment": "Need 8 gallons of milk, 10 boxes produce"
+  },
+  {
+   "order_no": "SO900732",
+   "partner_id": "P-068",
+   "requested_date": "2026-12-15",
+   "comment": "Any turkeys left for holiday distribution?"
+  },
+  {
+   "order_no": "SO900337",
+   "partner_id": "P-087",
+   "requested_date": "2026-12-16",
+   "comment": "do you have diapers this month"
+  },
+  {
+   "order_no": "SO900374",
+   "partner_id": "P-065",
+   "requested_date": "2026-12-16",
+   "comment": "what are the dimensions of the mixed goods pallet"
+  },
+  {
+   "order_no": "SO900404",
+   "partner_id": "P-019",
+   "requested_date": "2026-12-16",
+   "comment": "volunteers leave at noon, come before 11"
+  },
+  {
+   "order_no": "SO900366",
+   "partner_id": "P-026",
+   "requested_date": "2026-12-16",
+   "comment": "no room in our freezer this week"
+  },
+  {
+   "order_no": "SO900577",
+   "partner_id": "P-082",
+   "requested_date": "2026-12-16",
+   "comment": "cancel the oats"
+  },
+  {
+   "order_no": "SO900643",
+   "partner_id": "P-040",
+   "requested_date": "2026-12-16",
+   "comment": "oats line - cancel please"
+  },
+  {
+   "order_no": "SO900770",
+   "partner_id": "P-013",
+   "requested_date": "2026-12-16",
+   "comment": "Need 8 gallons of milk, 10 boxes produce"
+  },
+  {
+   "order_no": "SO900765",
+   "partner_id": "P-055",
+   "requested_date": "2026-12-16",
+   "comment": "How big is the MIXED GOODS pallet?"
+  },
+  {
+   "order_no": "SO900714",
+   "partner_id": "P-024",
+   "requested_date": "2026-12-16",
+   "comment": "Can we swap the rice for pasta?"
+  },
+  {
+   "order_no": "SO900444",
+   "partner_id": "P-043",
+   "requested_date": "2026-12-17",
+   "comment": "please add bread if available"
+  },
+  {
+   "order_no": "SO900419",
+   "partner_id": "P-018",
+   "requested_date": "2026-12-17",
+   "comment": "cancel oats line pls"
+  },
+  {
+   "order_no": "SO900432",
+   "partner_id": "P-039",
+   "requested_date": "2026-12-17",
+   "comment": "Bread if you have any"
+  },
+  {
+   "order_no": "SO900443",
+   "partner_id": "P-063",
+   "requested_date": "2026-12-17",
+   "comment": "Leche: 6 galones"
+  },
+  {
+   "order_no": "SO900456",
+   "partner_id": "P-049",
+   "requested_date": "2026-12-17",
+   "comment": "Can we get pasta in place of rice?"
+  },
+  {
+   "order_no": "SO900478",
+   "partner_id": "P-044",
+   "requested_date": "2026-12-17",
+   "comment": "Need milk 8 gallons + produce 10 boxes"
+  },
+  {
+   "order_no": "SO900492",
+   "partner_id": "P-085",
+   "requested_date": "2026-12-17",
+   "comment": "Do you have diapers"
+  },
+  {
+   "order_no": "SO900515",
+   "partner_id": "P-022",
+   "requested_date": "2026-12-17",
+   "comment": "protein - more if possible, ran out early last week"
+  },
+  {
+   "order_no": "SO900465",
+   "partner_id": "P-070",
+   "requested_date": "2026-12-17",
+   "comment": "Need produce - 120 families"
+  },
+  {
+   "order_no": "SO900697",
+   "partner_id": "P-053",
+   "requested_date": "2026-12-17",
+   "comment": "Call me before delivery"
+  },
+  {
+   "order_no": "SO900734",
+   "partner_id": "P-033",
+   "requested_date": "2026-12-17",
+   "comment": "How big is the MIXED GOODS pallet?"
+  },
+  {
+   "order_no": "SO900706",
+   "partner_id": "P-026",
+   "requested_date": "2026-12-17",
+   "comment": "Need eggs"
+  },
+  {
+   "order_no": "SO900758",
+   "partner_id": "P-026",
+   "requested_date": "2026-12-17",
+   "comment": "Leche 6 galones, gracias"
+  },
+  {
+   "order_no": "SO900751",
+   "partner_id": "P-066",
+   "requested_date": "2026-12-17",
+   "comment": "Can we swap the rice for pasta?"
+  },
+  {
+   "order_no": "SO900746",
+   "partner_id": "P-069",
+   "requested_date": "2026-12-17",
+   "comment": "Can we swap the rice for pasta?"
+  },
+  {
+   "order_no": "SO900565",
+   "partner_id": "P-012",
+   "requested_date": "2026-12-18",
+   "comment": "We ran out of protein early last week. More if possible please"
+  },
+  {
+   "order_no": "SO900589",
+   "partner_id": "P-035",
+   "requested_date": "2026-12-18",
+   "comment": "Cancel the oats line"
+  },
+  {
+   "order_no": "SO900545",
+   "partner_id": "P-055",
+   "requested_date": "2026-12-18",
+   "comment": "Have any diapers?"
+  },
+  {
+   "order_no": "SO900740",
+   "partner_id": "P-048",
+   "requested_date": "2026-12-18",
+   "comment": "Cancel the oats line please"
+  },
+  {
+   "order_no": "SO900776",
+   "partner_id": "P-035",
+   "requested_date": "2026-12-18",
+   "comment": "Please add bread if you have it"
+  },
+  {
+   "order_no": "SO900477",
+   "partner_id": "P-001",
+   "requested_date": "2026-12-21",
+   "comment": "produce for 120 families (holiday week)"
+  },
+  {
+   "order_no": "SO900533",
+   "partner_id": "P-043",
+   "requested_date": "2026-12-21",
+   "comment": "Leche por favor - 6 galones"
+  },
+  {
+   "order_no": "SO900578",
+   "partner_id": "P-064",
+   "requested_date": "2026-12-21",
+   "comment": "Any turkeys left? Holiday distribution on our end"
+  },
+  {
+   "order_no": "SO900618",
+   "partner_id": "P-053",
+   "requested_date": "2026-12-21",
+   "comment": "Produce for our 120 families"
+  },
+  {
+   "order_no": "SO900675",
+   "partner_id": "P-063",
+   "requested_date": "2026-12-21",
+   "comment": "Please add bread if you have it"
+  },
+  {
+   "order_no": "SO900630",
+   "partner_id": "P-021",
+   "requested_date": "2026-12-21",
+   "comment": "milk 8 gal, produce 10 boxes"
+  },
+  {
+   "order_no": "SO900640",
+   "partner_id": "P-058",
+   "requested_date": "2026-12-21",
+   "comment": "Turkeys left?"
+  },
+  {
+   "order_no": "SO900695",
+   "partner_id": "P-025",
+   "requested_date": "2026-12-21",
+   "comment": "Volunteers leave at noon, please come before 11"
+  },
+  {
+   "order_no": "SO900724",
+   "partner_id": "P-044",
+   "requested_date": "2026-12-21",
+   "comment": "We have no freezer space this week"
+  },
+  {
+   "order_no": "SO900761",
+   "partner_id": "P-022",
+   "requested_date": "2026-12-21",
+   "comment": "Please more protein if possible, we ran out early last week"
+  },
+  {
+   "order_no": "SO900773",
+   "partner_id": "P-038",
+   "requested_date": "2026-12-21",
+   "comment": "Any turkeys left for holiday distribution?"
+  },
+  {
+   "order_no": "SO900716",
+   "partner_id": "P-005",
+   "requested_date": "2026-12-21",
+   "comment": "Cancel the oats line please"
+  },
+  {
+   "order_no": "SO900755",
+   "partner_id": "P-005",
+   "requested_date": "2026-12-21",
+   "comment": "Volunteers leave at noon, please come before 11"
+  },
+  {
+   "order_no": "SO900749",
+   "partner_id": "P-002",
+   "requested_date": "2026-12-21",
+   "comment": "Need 8 gallons of milk, 10 boxes produce"
+  },
+  {
+   "order_no": "SO900669",
+   "partner_id": "P-079",
+   "requested_date": "2026-12-22",
+   "comment": "our volunteers leave at noon, before 11 please"
+  },
+  {
+   "order_no": "SO900667",
+   "partner_id": "P-032",
+   "requested_date": "2026-12-22",
+   "comment": "size of MIXED GOODS pallet?"
+  },
+  {
+   "order_no": "SO900635",
+   "partner_id": "P-024",
+   "requested_date": "2026-12-22",
+   "comment": "can we swap rice for pasta"
+  },
+  {
+   "order_no": "SO900727",
+   "partner_id": "P-053",
+   "requested_date": "2026-12-23",
+   "comment": "Cancel the oats line please"
+  },
+  {
+   "order_no": "SO900771",
+   "partner_id": "P-084",
+   "requested_date": "2026-12-23",
+   "comment": "Do you have any diapers?"
+  }
+ ]
+}

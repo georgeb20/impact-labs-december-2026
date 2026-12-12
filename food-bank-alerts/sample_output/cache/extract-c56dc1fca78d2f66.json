@@ -1,0 +1,244 @@
+{
+ "extractions": [
+  {
+   "comment": "We have no freezer space this week",
+   "items": [
+    {
+     "type": "limit",
+     "quote": "We have no freezer space this week",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": "frozen",
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "We ran out of protein early last week. More if possible please",
+   "items": [
+    {
+     "type": "request",
+     "quote": "We ran out of protein early last week. More if possible please",
+     "item_code": "F5001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "add bread pls",
+   "items": [
+    {
+     "type": "request",
+     "quote": "add bread pls",
+     "item_code": "B3001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "any diapers",
+   "items": [
+    {
+     "type": "question",
+     "quote": "any diapers",
+     "item_code": "N9005",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "any diapers?",
+   "items": [
+    {
+     "type": "question",
+     "quote": "any diapers?",
+     "item_code": "N9005",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "call me before",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "call me before",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "can we swap rice for pasta",
+   "items": [
+    {
+     "type": "swap",
+     "quote": "can we swap rice for pasta",
+     "item_code": "G7011",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": "G7001",
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "can you do pasta instead of the rice",
+   "items": [
+    {
+     "type": "swap",
+     "quote": "can you do pasta instead of the rice",
+     "item_code": "G7011",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": "G7001",
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "cancel oats line pls",
+   "items": [
+    {
+     "type": "cancel",
+     "quote": "cancel oats line pls",
+     "item_code": "G7035",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "cancel oats please",
+   "items": [
+    {
+     "type": "cancel",
+     "quote": "cancel oats please",
+     "item_code": "G7035",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "cancel the oats",
+   "items": [
+    {
+     "type": "cancel",
+     "quote": "cancel the oats",
+     "item_code": "G7035",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "diapers - any?",
+   "items": [
+    {
+     "type": "question",
+     "quote": "diapers - any?",
+     "item_code": "N9005",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "do you have diapers this month",
+   "items": [
+    {
+     "type": "question",
+     "quote": "do you have diapers this month",
+     "item_code": "N9005",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "eggs needed",
+   "items": [
+    {
+     "type": "request",
+     "quote": "eggs needed",
+     "item_code": "D2020",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "how tall is the mixed goods pallet",
+   "items": [
+    {
+     "type": "question",
+     "quote": "how tall is the mixed goods pallet",
+     "item_code": "N9001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  }
+ ]
+}

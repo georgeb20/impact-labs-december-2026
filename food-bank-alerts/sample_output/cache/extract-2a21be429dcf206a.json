@@ -1,0 +1,277 @@
+{
+ "extractions": [
+  {
+   "comment": "Need milk 8 gallons + produce 10 boxes",
+   "items": [
+    {
+     "type": "request",
+     "quote": "milk 8 gallons",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 8.0,
+     "unit": "gallons",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "request",
+     "quote": "produce 10 boxes",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": 10.0,
+     "unit": "boxes",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Need produce - 120 families",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Need produce - 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Need produce for 120 families",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Need produce for 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "PRODUCE FOR 120 FAMILIES",
+   "items": [
+    {
+     "type": "request",
+     "quote": "PRODUCE FOR 120 FAMILIES",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Please add bread if you have it",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Please add bread if you have it",
+     "item_code": "B3001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Please more protein if possible, we ran out early last week",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Please more protein if possible",
+     "item_code": "F5001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "other",
+     "quote": "we ran out early last week",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Please send more protein if possible, we ran out early last wk",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Please send more protein if possible",
+     "item_code": "F5001",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    },
+    {
+     "type": "other",
+     "quote": "we ran out early last wk",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Produce for 120 families please",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Produce for 120 families please",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Produce for our 120 families",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Produce for our 120 families",
+     "item_code": "M3000",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Rice out and pasta in please",
+   "items": [
+    {
+     "type": "swap",
+     "quote": "Rice out and pasta in please",
+     "item_code": "G7010",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": "G7001",
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Same as last week please",
+   "items": [
+    {
+     "type": "other",
+     "quote": "Same as last week please",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Seis galones de leche. Gracias",
+   "items": [
+    {
+     "type": "request",
+     "quote": "Seis galones de leche",
+     "item_code": "D2001",
+     "item_text": null,
+     "quantity": 6.0,
+     "unit": "galones",
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "comment": "Turkeys left?",
+   "items": [
+    {
+     "type": "question",
+     "quote": "Turkeys left?",
+     "item_code": "F5020",
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Volunteers leave at noon, please come before 11",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "Volunteers leave at noon, please come before 11",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "comment": "Volunteers leave at noon. Please deliver before 11",
+   "items": [
+    {
+     "type": "timing",
+     "quote": "Volunteers leave at noon. Please deliver before 11",
+     "item_code": null,
+     "item_text": null,
+     "quantity": null,
+     "unit": null,
+     "storage_limit": null,
+     "swap_out_item_code": null,
+     "language": "en"
+    }
+   ]
+  }
+ ]
+}

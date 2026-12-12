@@ -1,0 +1,609 @@
+#!/usr/bin/env python3
+"""MCFB morning alert check: the exact math.
+
+Python does every number. Claude only reads comments and writes emails.
+
+    python alerts.py prepare --data DIR --work WORK   # stock alerts + comments for Claude to read
+    python alerts.py check   --work WORK              # needs WORK/extractions.json -> per-pantry alerts
+    python alerts.py excel   --work WORK              # needs WORK/emails.json -> morning_alerts.xlsx
+
+Inputs are Primarius-style CSV exports. Nothing is read from or written to Primarius.
+"""
+import argparse, csv, datetime as dt, glob, json, math, os, re, sys
+from collections import Counter, defaultdict
+
+OPEN_STATUSES = {"Entered", "Reviewed"}
+SNAPSHOT = "Dec 11, 6:30 AM"
+
+FILES = {  # role -> filename patterns (first match wins)
+    "orders": ["*orders.csv", "*order*header*.csv"],
+    "lines": ["*order_lines*.csv", "*lines*.csv"],
+    "foodlist": ["*available_food*.csv", "*food_list*.csv"],
+    "inventory": ["*inventory*.csv", "*pallet*.csv"],
+    "partners": ["*partners*.csv"],
+    "calendar": ["*distribution_calendar*.csv", "*calendar*.csv"],
+}
+REQUIRED = ["orders", "lines", "foodlist", "inventory"]
+
+
+# ---------------------------------------------------------------- loading
+def find_files(data_dir):
+    found = {}
+    for role, pats in FILES.items():
+        for pat in pats:
+            hits = sorted(glob.glob(os.path.join(data_dir, pat)))
+            hits = [h for h in hits if not (role == "orders" and "lines" in os.path.basename(h))]
+            if hits:
+                found[role] = hits[0]
+                break
+    missing = [r for r in REQUIRED if r not in found]
+    if missing:
+        sys.exit(f"Missing required export(s): {', '.join(missing)} in {data_dir}")
+    return found
+
+
+def read_csv(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def num(x, default=0):
+    try:
+        return int(float(x))
+    except (TypeError, ValueError):
+        return default
+
+
+def money(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def load(data_dir):
+    paths = find_files(data_dir)
+    d = {role: read_csv(p) for role, p in paths.items()}
+    d["paths"] = paths
+    return d
+
+
+# ---------------------------------------------------------------- packing / units
+UNIT_WORDS = {
+    "gal": ["gal", "gallon", "gallons", "galon", "galones", "galón"],
+    "dz": ["dz", "dozen", "doz", "docena", "docenas"],
+    "lb": ["lb", "lbs", "pound", "pounds", "libra", "libras"],
+    "box": ["box", "boxes", "caja", "cajas"],
+    "case": ["case", "cases", "cs", "caso", "casos"],
+    "tote": ["tote", "totes"],
+    "each": ["each", "ea", "unit", "units", "item", "items", "pack", "packs", "bag", "bags", "loaf", "loaves", "can", "cans"],
+}
+
+
+def norm_unit(u):
+    u = (u or "").strip().lower().rstrip(".")
+    for k, words in UNIT_WORDS.items():
+        if u in words:
+            return k
+    return u or "case"
+
+
+def per_case(packing):
+    """Return (amount, unit) held by one case, from a packing string like '4/1 GAL', '15 DZ', '1 BOX ~30 LB'."""
+    p = (packing or "").upper()
+    m = re.match(r"^\s*(\d+)\s*/\s*([\d.]+)\s*(GAL|LB|OZ|PT|CT)\b", p)
+    if m:
+        n, size, unit = int(m.group(1)), float(m.group(2)), m.group(3).lower()
+        if unit == "gal":
+            return n * size, "gal"
+        if unit == "lb":
+            return n * size, "lb"
+        return n, "each"
+    m = re.match(r"^\s*(\d+)\s*DZ", p)
+    if m:
+        return int(m.group(1)), "dz"
+    m = re.match(r"^\s*1\s*(BOX|TOTE|PALLET|CS)\b", p)
+    if m:
+        return 1, {"BOX": "box", "TOTE": "tote", "PALLET": "case", "CS": "case"}[m.group(1)]
+    m = re.match(r"^\s*(\d+)\s*EA", p)
+    if m:
+        return int(m.group(1)), "each"
+    return 1, "case"
+
+
+def to_cases(qty, unit, packing):
+    """Convert a requested quantity into whole cases. Returns (cases, how) or (None, reason)."""
+    if qty is None:
+        return None, "no quantity given"
+    u = norm_unit(unit)
+    amount, pu = per_case(packing)
+    if u in ("case",) or u == pu or (u in ("box", "tote") and pu in ("box", "tote", "case")):
+        cases = math.ceil(qty / amount) if u == pu and amount > 1 else math.ceil(qty)
+        if u == pu and amount > 1:
+            return cases, f"{qty:g} {pu} / {amount:g} {pu} per case = {cases} case(s), rounded up"
+        return cases, f"{cases} case(s)"
+    return None, f"can't convert '{unit}' to cases ({packing}); staff to set"
+
+
+# ---------------------------------------------------------------- core model
+def build(d):
+    orders = {r["order_no"]: r for r in d["orders"]}
+    lines = d["lines"]
+    food = {r["item_code"]: r for r in d["foodlist"]}
+    inv = d["inventory"]
+    partners = {r["partner_id"]: r for r in d.get("partners", [])}
+
+    open_orders = {k: r for k, r in orders.items() if r.get("status") in OPEN_STATUSES}
+    lines_by_order = defaultdict(list)
+    for l in lines:
+        lines_by_order[l["order_no"]].append(l)
+
+    names = {code: r["description"] for code, r in food.items()}
+    stock = defaultdict(lambda: {"on_hand": 0, "posted": 0, "unposted": 0, "unposted_pallets": [], "on_open_orders_per_warehouse": 0})
+    for p in inv:
+        s = stock[p["item_code"]]
+        c = num(p["cases_on_hand"])
+        s["on_hand"] += c
+        s["on_open_orders_per_warehouse"] += num(p.get("cases_on_open_orders"))
+        if (p.get("posted_to_portal") or "").lower() == "yes":
+            s["posted"] += c
+        else:
+            s["unposted"] += c
+            s["unposted_pallets"].append({"pallet_id": p["pallet_id"], "cases": c, "location": p.get("location", ""),
+                                          "est_days_left": p.get("est_days_left", "")})
+        names.setdefault(p["item_code"], p.get("item_description", p["item_code"]))
+
+    demand = Counter()
+    for no in open_orders:
+        for l in lines_by_order[no]:
+            demand[l["item_code"]] += num(l["cases_ordered"])
+
+    return dict(orders=orders, open_orders=open_orders, lines_by_order=lines_by_order, food=food,
+                stock=stock, demand=demand, names=names, partners=partners,
+                calendar=d.get("calendar", []))
+
+
+def fill_key(o):
+    return (o["requested_date"], o.get("placed_at", ""), o["order_no"])
+
+
+def b1_likely_cuts(m):
+    """Items where open-order demand exceeds cases on hand. Fill by delivery date, then order time (assumed rule)."""
+    out = []
+    for code, dem in sorted(m["demand"].items()):
+        have = m["stock"][code]["on_hand"] if code in m["stock"] else 0
+        if dem <= have:
+            continue
+        reqs = []
+        for no, o in m["open_orders"].items():
+            for l in m["lines_by_order"][no]:
+                if l["item_code"] == code and num(l["cases_ordered"]) > 0:
+                    reqs.append((fill_key(o), o, num(l["cases_ordered"])))
+        reqs.sort(key=lambda x: x[0])
+        left = have
+        cut_orders = []
+        for _, o, q in reqs:
+            got = min(q, max(left, 0))
+            left -= q
+            if got < q:
+                cut_orders.append({"order_no": o["order_no"], "partner_id": o["partner_id"],
+                                   "requested_date": o["requested_date"], "mode": o["delivery_or_pickup"],
+                                   "cases_ordered": q, "cases_likely": got, "cases_short": q - got})
+        out.append({"item_code": code, "item": m["names"].get(code, code), "cases_asked": dem,
+                    "cases_on_hand": have, "cases_short": dem - have,
+                    "portal_shows": num(m["food"].get(code, {}).get("cases_available")),
+                    "unposted_cases": m["stock"][code]["unposted"] if code in m["stock"] else 0,
+                    "orders_likely_cut": cut_orders})
+    out.sort(key=lambda x: -x["cases_short"])
+    return out
+
+
+def b2_unposted(m, extra_codes=()):
+    """Stock sitting in the warehouse but not on the portal, for items that are short or asked for."""
+    out = []
+    for code, s in sorted(m["stock"].items()):
+        if s["unposted"] <= 0:
+            continue
+        dem = m["demand"].get(code, 0)
+        portal = num(m["food"].get(code, {}).get("cases_available"))
+        if dem > portal or code in extra_codes:
+            out.append({"item_code": code, "item": m["names"].get(code, code), "portal_shows": portal,
+                        "warehouse_has": s["on_hand"], "unposted_cases": s["unposted"], "open_orders_ask": dem,
+                        "covers_gap": s["on_hand"] >= dem, "pallets": s["unposted_pallets"],
+                        "why": "short" if dem > portal else "requested in comments"})
+    out.sort(key=lambda x: -(x["open_orders_ask"] - x["portal_shows"]))
+    return out
+
+
+def b3_confirmed_cuts(m):
+    """Lines already processed with fewer cases than ordered (replay: in the sample all are past orders)."""
+    out = []
+    for no, o in m["orders"].items():
+        for l in m["lines_by_order"][no]:
+            r = (l.get("line_result") or "").lower()
+            if r not in ("reduced", "removed", "short at pick"):
+                continue
+            ordered = num(l["cases_ordered"])
+            kept = num(l["cases_picked"], None) if l.get("cases_picked") not in ("", None) else num(l["cases_released"])
+            if kept is None or kept >= ordered:
+                continue  # "reduced" with no real change
+            out.append({"order_no": no, "partner_id": o["partner_id"], "requested_date": o["requested_date"],
+                        "mode": o["delivery_or_pickup"], "status": o["status"], "item_code": l["item_code"],
+                        "item": l["description"], "cases_ordered": ordered, "cases_kept": kept,
+                        "reason": l.get("removal_reason", ""), "told": l.get("partner_told_before_truck", "")})
+    out.sort(key=lambda x: (x["requested_date"], x["order_no"]))
+    return out
+
+
+def next_distribution(m, pid, after="2026-12-11"):
+    dates = sorted(r["date"] for r in m["calendar"] if r["partner_id"] == pid
+                   and r["date"] >= after and (r.get("cancelled") or "no").lower() != "yes")
+    return dates[0] if dates else ""
+
+
+def business_days_after(datestr, n):
+    d = dt.date.fromisoformat(datestr)
+    while n > 0:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n -= 1
+    return d.isoformat()
+
+
+def week_of(datestr):
+    d = dt.date.fromisoformat(datestr)
+    start = d - dt.timedelta(days=d.weekday())
+    return start, start + dt.timedelta(days=6)
+
+
+def cart(m, no):
+    return [{"item_code": l["item_code"], "item": l["description"], "storage": l["storage"],
+             "cases": num(l["cases_ordered"])} for l in m["lines_by_order"][no]]
+
+
+# ---------------------------------------------------------------- step 1: prepare
+def cmd_prepare(args):
+    d = load(args.data)
+    m = build(d)
+    os.makedirs(args.work, exist_ok=True)
+    b1 = b1_likely_cuts(m)
+    b3 = b3_confirmed_cuts(m)
+    comments = []
+    for no, o in sorted(m["open_orders"].items(), key=lambda kv: fill_key(kv[1])):
+        c = (o.get("comment_box") or "").strip()
+        if c:
+            comments.append({"order_no": no, "partner_id": o["partner_id"], "requested_date": o["requested_date"],
+                             "comment": c})
+    distinct = sorted({c["comment"] for c in comments})
+    food_list = [{"item_code": k, "description": v["description"], "storage": v["storage"], "packing": v["packing"]}
+                 for k, v in m["food"].items()]
+    json.dump({"snapshot": SNAPSHOT, "files": d["paths"], "open_orders": len(m["open_orders"]),
+               "open_pantries": len({o["partner_id"] for o in m["open_orders"].values()}),
+               "b1_likely_cuts": b1, "b3_confirmed_cuts_replay": b3},
+              open(os.path.join(args.work, "stock.json"), "w"), indent=1)
+    json.dump({"instructions": "Read each distinct comment. Return extractions.json per SKILL.md schema.",
+               "food_list": food_list, "distinct_comments": distinct, "comments_by_order": comments},
+              open(os.path.join(args.work, "comments_to_read.json"), "w"), indent=1)
+    print(f"Open orders: {len(m['open_orders'])} for {len({o['partner_id'] for o in m['open_orders'].values()})} pantries; "
+          f"{len(comments)} with comments ({len(distinct)} distinct).")
+    print(f"B1 likely cuts: {len(b1)} items short -> {sum(len(x['orders_likely_cut']) for x in b1)} order lines at risk.")
+    for x in b1:
+        print(f"   {x['item']}: {x['cases_asked']} asked vs {x['cases_on_hand']} on hand "
+              f"-> {len(x['orders_likely_cut'])} orders likely cut")
+    print(f"B3 confirmed cuts (replay of processed orders): {len(b3)} lines.")
+    print(f"Next: read {os.path.join(args.work, 'comments_to_read.json')} and write extractions.json")
+
+
+# ---------------------------------------------------------------- step 2: check
+SEV = {"A1": 1, "B1": 2, "B3": 2, "A2": 3, "A3": 3}
+
+
+def cmd_check(args):
+    d = load(args.data)
+    m = build(d)
+    stock_info = json.load(open(os.path.join(args.work, "stock.json")))
+    ex = json.load(open(os.path.join(args.work, "extractions.json")))
+    by_comment = {e["comment"]: e.get("items", []) for e in ex["extractions"]}
+    ctr = json.load(open(os.path.join(args.work, "comments_to_read.json")))
+
+    alerts = defaultdict(list)  # partner_id -> alerts
+    warehouse_lines, a1_rows, requested_codes = [], [], set()
+    running = Counter()  # cases promised from comments so far, per item
+    open_by_partner = defaultdict(list)
+    for no, o in m["open_orders"].items():
+        open_by_partner[o["partner_id"]].append(o)
+
+    # A: comment alerts
+    for c in ctr["comments_by_order"]:
+        o = m["open_orders"][c["order_no"]]
+        pid = o["partner_id"]
+        items = by_comment.get(c["comment"], [])
+        lang = next((i.get("language") for i in items if i.get("language")), "en")
+        for it in items:
+            t = it.get("type")
+            quote = it.get("quote") or c["comment"]
+            if t == "limit" and it.get("storage_limit") in ("frozen", "refrigerated"):
+                storage = "Frozen" if it["storage_limit"] == "frozen" else "Refrigerated"
+                wk0, wk1 = week_of(o["requested_date"])
+                hits = []
+                for oo in open_by_partner[pid]:
+                    od = dt.date.fromisoformat(oo["requested_date"])
+                    if wk0 <= od <= wk1:
+                        n = sum(x["cases"] for x in cart(m, oo["order_no"]) if x["storage"] == storage)
+                        if n:
+                            hits.append({"order_no": oo["order_no"], "requested_date": oo["requested_date"], "cases": n})
+                total = sum(h["cases"] for h in hits)
+                if total:
+                    others = [h for h in hits if h["order_no"] != o["order_no"]]
+                    a = {"type": "A1", "title": f"Note says no {storage.lower()}, orders say {total} {storage.lower()} cases",
+                         "quote": quote, "order_no": o["order_no"], "lang": lang,
+                         "facts": {"storage": storage, "week": f"{wk0} to {wk1}", "total_cases": total, "orders": hits,
+                                   "on_other_orders": bool(others)},
+                         "proof": f"'{quote}' on {o['order_no']}; {storage.lower()} cases this week: " +
+                                  ", ".join(f"{h['order_no']} ({h['requested_date']}) {h['cases']}" for h in hits)}
+                    alerts[pid].append(a)
+                    a1_rows.append({"partner_id": pid, **a})
+            elif t == "cancel":
+                code = it.get("item_code")
+                where = [oo["order_no"] for oo in open_by_partner[pid]
+                         if code and any(x["item_code"] == code for x in cart(m, oo["order_no"]))]
+                here = o["order_no"] in where
+                a = {"type": "A1", "title": f"Cancel {m['names'].get(code, it.get('item_text', 'item'))}" +
+                     ("" if here else (" - it's on another order" if where else " - not on any open order")),
+                     "quote": quote, "order_no": o["order_no"], "lang": lang,
+                     "facts": {"item_code": code, "item": m["names"].get(code, it.get("item_text")),
+                               "on_this_order": here, "found_on_orders": where},
+                     "proof": f"'{quote}' on {o['order_no']}; item on: {', '.join(where) or 'none of their open orders'}"}
+                alerts[pid].append(a)
+                if where:
+                    warehouse_lines.append({"kind": "Pull (after pantry confirms)", "order_no": where[0], "partner_id": pid,
+                                            "item_code": code, "item": m["names"].get(code, ""), "cases": "",
+                                            "note": f"Pantry wrote: '{quote}'"})
+            elif t in ("request", "swap") and it.get("item_code") in m["food"]:
+                code = it["item_code"]
+                requested_codes.add(code)
+                f = m["food"][code]
+                cases, how = to_cases(it.get("quantity"), it.get("unit"), f["packing"])
+                portal = num(f["cases_available"])
+                running[code] += cases or 0
+                limit = num(f.get("limit_per_agency_cases"), None) if f.get("limit_per_agency_cases") else None
+                price = money(f.get("price_per_case"))
+                checks = []
+                if limit and cases and cases > limit:
+                    checks.append(f"over the {limit}-case limit per pantry")
+                if price > 0:
+                    checks.append(f"${price:.2f} per case" + (f" (${price * cases:.2f} total)" if cases else ""))
+                if running[code] > portal:
+                    checks.append(f"comment requests so far total {running[code]} vs {portal} on the portal")
+                already = sum(x["cases"] for x in cart(m, o["order_no"]) if x["item_code"] == code)
+                a = {"type": "A2", "title": f"Request: {f['description']}" + (f" -> {cases} case(s)" if cases else ""),
+                     "quote": quote, "order_no": o["order_no"], "lang": lang,
+                     "facts": {"item_code": code, "item": f["description"], "packing": f["packing"],
+                               "asked": f"{it.get('quantity') if it.get('quantity') is not None else ''} {it.get('unit') or ''}".strip(),
+                               "proposed_cases": cases, "conversion": how, "portal_cases_available": portal,
+                               "already_on_order": already, "checks": checks,
+                               "swap_out": it.get("swap_out_item_code")},
+                     "proof": f"'{quote}' -> {code} {f['packing']}; {how}"}
+                alerts[pid].append(a)
+                warehouse_lines.append({"kind": "Key in (after approval)" if t == "request" else "Swap (after approval)",
+                                        "order_no": o["order_no"], "partner_id": pid, "item_code": code,
+                                        "item": f["description"], "cases": cases if cases else "staff to set",
+                                        "note": "; ".join([how] + checks)})
+            elif t in ("question", "swap", "request", "timing", "other"):
+                code = it.get("item_code")
+                facts = {}
+                if code in m["food"]:
+                    f = m["food"][code]
+                    s = m["stock"].get(code, {})
+                    facts = {"item_code": code, "item": f["description"], "packing": f["packing"],
+                             "weight_per_case_lb": f["weight_per_case_lb"], "portal_cases_available": num(f["cases_available"]),
+                             "warehouse_on_hand": s.get("on_hand", 0)}
+                    requested_codes.add(code)
+                elif t == "request":
+                    facts = {"not_on_food_list": it.get("item_text")}
+                a = {"type": "A3", "title": {"question": "Question", "timing": "Timing note", "swap": "Swap",
+                                             "request": "Request (not on the food list)", "other": "Note"}[t] +
+                     (f": {facts.get('item', it.get('item_text') or '')}" if (facts or it.get("item_text")) else ""),
+                     "quote": quote, "order_no": o["order_no"], "lang": lang, "facts": facts,
+                     "proof": f"'{quote}' on {o['order_no']}"}
+                alerts[pid].append(a)
+
+    # B1 per pantry
+    b1 = stock_info["b1_likely_cuts"]
+    for x in b1:
+        for c in x["orders_likely_cut"]:
+            alerts[c["partner_id"]].append({
+                "type": "B1", "title": f"{x['item']} may come short",
+                "quote": "", "order_no": c["order_no"], "lang": None,
+                "facts": {"item": x["item"], "item_code": x["item_code"], "cases_ordered": c["cases_ordered"],
+                          "cases_likely": c["cases_likely"], "all_orders_ask": x["cases_asked"],
+                          "on_hand": x["cases_on_hand"], "requested_date": c["requested_date"]},
+                "proof": f"{x['item']}: {x['cases_asked']} cases asked on open orders vs {x['cases_on_hand']} on hand "
+                         f"(as of {SNAPSHOT}); filled by date then order time, {c['order_no']} gets {c['cases_likely']} of {c['cases_ordered']}"})
+
+    b2 = b2_unposted(m, requested_codes)
+
+    # merge per pantry
+    pantries = []
+    for pid, al in alerts.items():
+        ords = sorted({a["order_no"] for a in al})
+        dates = sorted(m["orders"][o]["requested_date"] for o in ords)
+        nd = next_distribution(m, pid)
+        p = m["partners"].get(pid, {})
+        lang = "es" if any(a.get("lang") == "es" for a in al) else "en"
+        sev = min(SEV[a["type"]] for a in al)
+        pantries.append({
+            "partner_id": pid, "lang": lang, "severity": sev, "first_order_date": dates[0],
+            "next_distribution": nd,
+            "contact_route": "School counselor (placed the order)" if "counselor" in p.get("orders_placed_by", "").lower()
+                             else ("MCFB Programs (places their orders)" if "MCFB" in p.get("orders_placed_by", "") else "Pantry"),
+            "context": {k: p.get(k) for k in ("type", "has_cooler", "has_freezer", "families_per_week") if p},
+            "orders": [{"order_no": o, "requested_date": m["orders"][o]["requested_date"],
+                        "mode": m["orders"][o]["delivery_or_pickup"]} for o in ords],
+            "alerts": al})
+    due_end = business_days_after(args.as_of, args.window)
+    for p in pantries:
+        p["due_soon"] = p["first_order_date"] <= due_end
+    pantries.sort(key=lambda p: (not p["due_soon"], p["severity"], p["first_order_date"],
+                                 p["next_distribution"] or "9999", p["partner_id"]))
+    for i, p in enumerate(pantries, 1):
+        p["priority"] = i
+
+    out = {"snapshot": SNAPSHOT, "due_window_end": due_end, "pantries": pantries, "b1_likely_cuts": b1, "b2_unposted": b2,
+           "warehouse_lines": warehouse_lines, "b3_confirmed_cuts_replay": stock_info["b3_confirmed_cuts_replay"],
+           "counts": dict(Counter(a["type"] for p in pantries for a in p["alerts"]))}
+    json.dump(out, open(os.path.join(args.work, "pantries.json"), "w"), indent=1)
+    print(f"{len(pantries)} pantries with alerts ({sum(p['due_soon'] for p in pantries)} with orders due by {due_end}). "
+          f"Alert counts: {out['counts']}")
+    print(f"B2 unposted stock worth checking: " + ", ".join(f"{x['item']} (portal {x['portal_shows']}, warehouse {x['warehouse_has']}, asked {x['open_orders_ask']})" for x in b2[:6]))
+    print(f"Next: write {os.path.join(args.work, 'emails.json')} (one email per pantry), then run excel")
+
+
+# ---------------------------------------------------------------- number check for drafts
+def numbers_in(text):
+    return set(re.findall(r"\d+(?:\.\d+)?", text or ""))
+
+
+def allowed_numbers(p):
+    blob = json.dumps(p)
+    ok = numbers_in(blob)
+    for o in p["orders"]:  # dates written as "Dec 16" / "16 de diciembre"
+        ok.add(str(int(o["requested_date"][-2:])))
+    if p.get("next_distribution"):
+        ok.add(str(int(p["next_distribution"][-2:])))
+    return ok
+
+
+def check_draft(p, email):
+    bad = sorted(numbers_in(email.get("subject", "") + " " + email.get("body", "")) - allowed_numbers(p))
+    return bad
+
+
+# ---------------------------------------------------------------- step 3: excel
+def cmd_excel(args):
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    d = load(args.data)
+    m = build(d)
+    P = json.load(open(os.path.join(args.work, "pantries.json")))
+    emails_path = os.path.join(args.work, "emails.json")
+    emails = {e["partner_id"]: e for e in json.load(open(emails_path))["emails"]} if os.path.exists(emails_path) else {}
+
+    wb = Workbook()
+    hdr_font, hdr_fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="2F5D50")
+    wrap = Alignment(wrap_text=True, vertical="top")
+
+    def sheet(ws, title_line, headers, rows, widths):
+        ws.append([title_line])
+        ws["A1"].font = Font(bold=True, size=12)
+        ws.append(headers)
+        for c in ws[2]:
+            c.font, c.fill, c.alignment = hdr_font, hdr_fill, wrap
+        for r in rows:
+            ws.append(r)
+        for i, w in enumerate(widths, 1):
+            ws.column_dimensions[ws.cell(2, i).column_letter].width = w
+        for row in ws.iter_rows(min_row=3):
+            for c in row:
+                c.alignment = wrap
+        ws.freeze_panes = "C3"
+
+    # Tab 1 Partner Alerts
+    ws = wb.active
+    ws.title = "Partner Alerts"
+    rows = []
+    for p in P["pantries"]:
+        e = emails.get(p["partner_id"], {})
+        bad = check_draft(p, e) if e else []
+        rows.append([
+            p["priority"], "YES" if p.get("due_soon") else "", p["partner_id"], p["contact_route"], p["next_distribution"],
+            "\n".join(f"{o['order_no']} {o['mode']} {o['requested_date']}" for o in p["orders"]),
+            ", ".join(sorted({a["type"] for a in p["alerts"]})),
+            "\n".join(f"[{a['type']}] {a['title']}" for a in p["alerts"]),
+            "\n".join(sorted({a["quote"] for a in p["alerts"] if a["quote"]})),
+            "\n".join(a["proof"] for a in p["alerts"]),
+            "Español" if p["lang"] == "es" else "English",
+            e.get("subject", ""), e.get("body", ""),
+            ("CHECK numbers: " + ", ".join(bad)) if bad else ("Numbers match data" if e else "No draft"),
+            "", ""])
+    sheet(ws, f"Partner Alerts - stock as of {P['snapshot']}. Nothing is sent automatically: approve, edit or skip each email.",
+          ["Priority", f"Due by {P.get('due_window_end', '')}", "Partner", "Contact route", "Next distribution", "Open orders", "Alert types", "Alerts",
+           "Pantry's words", "Proof (from the exports)", "Language", "Email subject", "Email body (draft)",
+           "Number check", "Decision", "Told? (date)"],
+          rows, [8, 10, 9, 16, 12, 24, 10, 38, 30, 50, 9, 30, 60, 16, 11, 11])
+    dv = DataValidation(type="list", formula1='"Approve,Edit,Skip"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add(f"O3:O{len(rows) + 2}")
+
+    # Tab 2 Warehouse Sheet
+    ws2 = wb.create_sheet("Warehouse Sheet")
+    rows = []
+    for x in P["b1_likely_cuts"]:
+        plan = "; ".join(f"{c['order_no']} {c['partner_id']} {c['requested_date']}: {c['cases_likely']}/{c['cases_ordered']}"
+                         for c in x["orders_likely_cut"])
+        rows.append(["B1 Likely shortage", x["item_code"], x["item"], x["cases_asked"], x["cases_on_hand"],
+                     x["portal_shows"], x["unposted_cases"], f"{x['cases_short']} short",
+                     f"Proposed fill (date, then order time - lead decides): {plan}"])
+    for x in P["b2_unposted"]:
+        pal = ", ".join(f"{pp['pallet_id']} {pp['cases']}cs @{pp['location']}" for pp in x["pallets"])
+        rows.append(["B2 Not on portal", x["item_code"], x["item"], x["open_orders_ask"], x["warehouse_has"],
+                     x["portal_shows"], x["unposted_cases"],
+                     "Posting covers it" if x["covers_gap"] else "Still short after posting",
+                     f"Can these be posted or offered? {pal}"])
+    for w in P["warehouse_lines"]:
+        rows.append([w["kind"], w["item_code"], w["item"], "", "", "", "", f"{w['order_no']} {w['partner_id']}",
+                     f"Cases: {w['cases']}. {w['note']}"])
+    sheet(ws2, f"Warehouse Sheet - stock as of {P['snapshot']}. Proposals only: the warehouse lead decides every cut, posting and added line.",
+          ["Action", "Item code", "Item", "Open orders ask (cases)", "Warehouse on hand", "Portal shows", "Not on portal",
+           "Gap / order", "Detail"], rows, [22, 9, 24, 12, 12, 10, 10, 20, 90])
+
+    # Tab 3 Call Lookup
+    ws3 = wb.create_sheet("Call Lookup")
+    likely = defaultdict(list)
+    for x in P["b1_likely_cuts"]:
+        for c in x["orders_likely_cut"]:
+            likely[c["order_no"]].append(f"{x['item']} {c['cases_likely']}/{c['cases_ordered']}")
+    alert_by_order = defaultdict(list)
+    for p in P["pantries"]:
+        for a in p["alerts"]:
+            alert_by_order[a["order_no"]].append(a["type"])
+    rows = []
+    for no, o in sorted(m["open_orders"].items(), key=lambda kv: (kv[1]["partner_id"], kv[1]["requested_date"])):
+        items = "; ".join(f"{x['item']} {x['cases']}" for x in cart(m, no))
+        rows.append([o["partner_id"], no, o["status"], o["delivery_or_pickup"], o["requested_date"],
+                     o.get("time_partner_chose", ""), items, "; ".join(likely[no]), o.get("comment_box", ""),
+                     ", ".join(sorted(set(alert_by_order[no])))])
+    sheet(ws3, f"Call Lookup - every open order (status Entered/Reviewed), as of {P['snapshot']}",
+          ["Partner", "Order", "Status", "Mode", "Date", "Time chosen", "Items (cases)", "Likely cuts", "Comment", "Alerts"],
+          rows, [9, 11, 10, 9, 11, 8, 70, 30, 40, 10])
+
+    # Tab 4 Confirmed cuts replay
+    ws4 = wb.create_sheet("B3 Cuts (replay)")
+    rows = [[c["partner_id"], c["order_no"], c["status"], c["mode"], c["requested_date"], c["item"], c["cases_ordered"],
+             c["cases_kept"], c["reason"], c["told"]] for c in P["b3_confirmed_cuts_replay"]]
+    sheet(ws4, "Confirmed cuts after processing - REPLAY of past orders (the sample has no processed open orders yet)",
+          ["Partner", "Order", "Status", "Mode", "Date", "Item", "Ordered", "Kept", "Reason", "Partner told?"],
+          rows, [9, 11, 10, 9, 11, 26, 8, 8, 30, 12])
+
+    out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
+    wb.save(out)
+    print(f"Saved {out}: {len(P['pantries'])} pantry rows, {len(emails)} drafts.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("step", choices=["prepare", "check", "excel"])
+    ap.add_argument("--data", default=".", help="folder with the CSV exports")
+    ap.add_argument("--work", default="alerts_work", help="folder for intermediate JSON and the Excel file")
+    ap.add_argument("--out", help="Excel output path")
+    ap.add_argument("--as-of", default="2026-12-11", help="snapshot date of the exports (YYYY-MM-DD)")
+    ap.add_argument("--window", type=int, default=2,
+                    help="business days ahead that count as 'due soon' (warehouse processes ~48h out)")
+    args = ap.parse_args()
+    {"prepare": cmd_prepare, "check": cmd_check, "excel": cmd_excel}[args.step](args)
+
+
+if __name__ == "__main__":
+    main()
