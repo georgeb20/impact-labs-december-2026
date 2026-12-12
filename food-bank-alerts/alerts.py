@@ -538,24 +538,25 @@ def fmt_date(s):
 
 
 def ask_line(p):
-    """What the Facilitator needs from this pantry, one short line per point."""
+    """What changes for this pantry, one short line per point (most surprising first)."""
     out = []
     for a in p["alerts"]:
         f = a["facts"]
         if a["type"] == "A1" and "total_cases" in f:
-            out.append(f"Said '{a['quote']}': take {f['total_cases']} {f['storage'].lower()} cases or hold?")
+            out.append((0, f"Said '{a['quote']}', but {f['total_cases']} {f['storage'].lower()} cases are coming"))
         elif a["type"] == "A1" and f.get("needs_confirming"):
             where = ", ".join(f.get("found_on_orders_same_week") or []) or "none of their orders"
-            out.append(f"Cancel {plain(f.get('item'))}? It's on {where}, not {a['order_no']}")
-        elif a["type"] == "A2" and f.get("needs_confirming"):
-            out.append(f"Confirm '{a['quote']}'" + (f" = {f['proposed_cases']} case(s)" if f.get("proposed_cases") else ": how many?"))
+            out.append((1, f"Cancel {plain(f.get('item'))} asked on {a['order_no']}, but it's on {where}"))
+        elif a["type"] == "A2":
+            out.append((3, f"'{a['quote']}'" + (f" = {f['proposed_cases']} case(s) {plain(f['item'])}" if f.get("proposed_cases")
+                                                 else ": no amount, not added")))
         elif a["type"] == "A3" and a["title"].startswith("Question"):
-            out.append(f"Answer '{a['quote']}'")
+            out.append((4, f"Asked '{a['quote']}'"))
     short = sorted({plain(a["facts"]["item"]) for a in p["alerts"] if a["type"] == "B1"})
     if short:
-        out.append("May come short: " + ", ".join(short))
+        out.append((2, "May come short: " + ", ".join(short)))
     seen = []
-    for x in out:
+    for _, x in sorted(out):
         if x not in seen:
             seen.append(x)
     return "\n".join(seen)
@@ -579,14 +580,14 @@ def cmd_excel(args):
     P = json.load(open(os.path.join(args.work, "pantries.json")))
     emails_path = os.path.join(args.work, "emails.json")
     emails = {e["partner_id"]: e for e in json.load(open(emails_path))["emails"]} if os.path.exists(emails_path) else {}
-    pantries = sorted(P["pantries"], key=lambda p: (not p.get("reply_needed"), p["severity"], p["first_order_date"], p["partner_id"]))
+    pantries = sorted(P["pantries"], key=lambda p: (p["severity"], p["first_order_date"], p["partner_id"]))
     missing = [p["partner_id"] for p in pantries if p["partner_id"] not in emails]
     if missing:
         print(f"WARNING: {len(missing)} pantries have no draft: {missing[:8]}")
     shortages = scoped_shortages(P)
     n_reply = sum(1 for p in pantries if p.get("reply_needed"))
     start, end = fmt_date(business_days_after(args.as_of, 1)), fmt_date(P["due_window_end"])
-    header = (f"Orders due {start} – {end}  ·  {len(pantries)} pantries to contact ({n_reply} need a reply)  ·  "
+    header = (f"Orders due {start} – {end}  ·  {len(pantries)} pantries to tell what to expect  ·  "
               f"{len(shortages)} items short  ·  nothing goes out without approval  ·  stock as of {P['snapshot']}")
 
     green = "2F5D50"
@@ -607,31 +608,28 @@ def cmd_excel(args):
     wb = Workbook()
     t1 = wb.active
     t1.title = "1. Pantries to contact"
-    top(t1, "Read each draft, set Status, and send approved ones from your own email. Yellow rows need the pantry to answer.")
-    head(t1, ["Type", "Pantry", "Due", "What to ask", "Draft email", "Status"])
+    top(t1, "One email per pantry: what to expect on its order. Read it, set Status, and send approved ones from your own email.")
+    head(t1, ["Pantry", "Due", "What changes", "Draft email", "Status"])
     for p in pantries:
         e = emails.get(p["partner_id"])
         bad = check_draft(p, e) if e else ["no draft"]
         body = f"Subject: {e['subject']}\n\n{e['body']}" if e else "(no draft)"
-        t1.append(["Reply needed" if p.get("reply_needed") else "Heads-up", p["partner_id"],
-                   fmt_date(p["first_order_date"]), ask_line(p), body, "Check numbers" if bad else "Review"])
-        if p.get("reply_needed"):
-            for c in t1[t1.max_row][:4]:
-                c.fill = reply_fill
-    for col, w in zip("ABCDEF", [13, 8, 11, 48, 70, 15]):
+        t1.append([p["partner_id"], fmt_date(p["first_order_date"]), ask_line(p), body,
+                   "Check numbers" if bad else "Review"])
+    for col, w in zip("ABCDE", [8, 11, 50, 72, 15]):
         t1.column_dimensions[col].width = w
     for row in t1.iter_rows(min_row=4):
         for c in row:
             c.alignment = wrap
     t1.freeze_panes = "A4"
-    dv = DataValidation(type="list", formula1='"Review,Check numbers,Approved,Sent,Replied,Skip"', allow_blank=True)
+    dv = DataValidation(type="list", formula1='"Review,Check numbers,Approved,Sent,Pantry replied,Skip"', allow_blank=True)
     t1.add_data_validation(dv)
-    dv.add(f"F4:F{t1.max_row}")
+    dv.add(f"E4:E{t1.max_row}")
     last1 = t1.max_row
 
     # Tab 2
     t2 = wb.create_sheet("2. Warehouse changes")
-    top(t2, "Proposals for the warehouse lead. Pantry status comes from tab 1: act once the pantry has replied.")
+    top(t2, "Proposals for the warehouse lead. Pantry status comes from tab 1 (a pantry that replied may change a row).")
     t2.append([]); t2.append(["Short items (orders due by " + end + ")"]); t2[t2.max_row][0].font = Font(bold=True, size=12)
     head(t2, ["Item", "Asked / on hand", "Orders likely short", "Suggested split (by due date, then order time)"])
     for x, cut in shortages:
@@ -645,7 +643,7 @@ def cmd_excel(args):
     for w in P["warehouse_lines"]:
         k = w["kind"]
         if k.startswith("Hold"):
-            change = f"If pantry says no: hold {w['cases']} frozen cases"
+            change = f"Hold {w['cases']} frozen cases if the pantry replies"
         elif k.startswith("Key in"):
             change = f"Add {plain(w['item'])}" + (f" ({w['cases']} cases)" if isinstance(w["cases"], (int, float)) else " (amount from pantry)")
         elif k.startswith("Swap"):
@@ -658,8 +656,8 @@ def cmd_excel(args):
     for r in sorted(rows):
         t2.append([fmt_date(r[0]) if r[0] != "9999" else "", r[1], r[2], r[3], r[4], None])
         n = t2.max_row
-        t2.cell(n, 6).value = (f"=IFERROR(INDEX('1. Pantries to contact'!$F$4:$F${last1},"
-                               f"MATCH(C{n},'1. Pantries to contact'!$B$4:$B${last1},0)),\"\")")
+        t2.cell(n, 6).value = (f"=IFERROR(INDEX('1. Pantries to contact'!$E$4:$E${last1},"
+                               f"MATCH(C{n},'1. Pantries to contact'!$A$4:$A${last1},0)),\"\")")
     for col, w in zip("ABCDEF", [22, 16, 18, 52, 52, 14]):
         t2.column_dimensions[col].width = w
     for row in t2.iter_rows(min_row=4):
@@ -672,7 +670,7 @@ def cmd_excel(args):
 
     out = args.out or os.path.join(args.work, "morning_alerts.xlsx")
     wb.save(out)
-    print(f"Saved {out}: {len(pantries)} pantries to contact ({n_reply} need a reply), {len(shortages)} items short, "
+    print(f"Saved {out}: {len(pantries)} pantries, {len(shortages)} items short, "
           f"{len(rows)} order changes.")
 
 
