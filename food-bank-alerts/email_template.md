@@ -7,6 +7,4 @@ Hi,
 - Your note "{their words}" = {N} case(s) of {item}; we've asked the warehouse to add it if available.
 - {One-line answer to their question}
 
-Reply only if something here is wrong.
-
 — MCFB Programs
