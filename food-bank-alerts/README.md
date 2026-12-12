@@ -28,7 +28,7 @@ Partners and the distribution calendar are optional.
 
 | Tab | What's on it | Who uses it |
 |---|---|---|
-| **1. Key into Primarius** | Comment-box requests turned into order lines, one row per order: "need 8 gallons of milk" becomes "Milk 1 gal asst: 2 cs (8 gal asked)". 13 orders are ready; 18 that gave no amount are yellow, marked "Set quantity". Programs prints it for the warehouse, which keys orders in today and has no Claude seats. | Warehouse staff, printed |
+| **1. Key into Primarius** | One row per order: the pantry's own comment next to the order lines Claude read from it ("Need 8 gallons of milk" becomes "Milk 1 gal asst: 2 cs (8 gal asked)"). 13 orders are ready; 18 that gave no amount are yellow, marked "amount not given". Programs prints it for the warehouse, which keys orders in today and has no Claude seats. | Warehouse staff, printed |
 | **2. Contact today** | Only the pantries the truck would surprise: 6 of the 47 checked. Each row has the issue in one line and a one-way "what to expect" email (English or Spanish) to approve and send. Red rows are freezer clashes. | Programs Facilitator |
 
 **What counts as urgent:** the truck brings something the pantry said it can't take (freezer full, but frozen cases are coming), an item they tried to cancel is still coming because they wrote it on the wrong order, or a real shortage of something they ordered. Donated mixed pallets that always vary are left out. Routine comment requests go on the key-in sheet, not to the Facilitator. Who gets cut is still the warehouse's call; the tool only warns pantries about it.

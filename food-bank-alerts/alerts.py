@@ -662,17 +662,18 @@ def cmd_excel(args):
         if isinstance(w["cases"], (int, float)) and w["cases"]:
             ready[key].append(f"{plain(w['item'])}: {w['cases']} cs" + (f" ({n})" if n else ""))
         else:
-            vague[key].append(f"{plain(w['item'])}: ? cs" + (f" ({n})" if n else ""))
+            vague[key].append(f"{plain(w['item'])}: amount not given" + (f" ({n})" if n else ""))
     n_req = sum(len(v) for v in ready.values()) + sum(len(v) for v in vague.values())
-    title_row(t1, f"{n_req} comment requests (orders due {start} – {end}) · {len(ready)} orders ready, {len(vague)} need a quantity (yellow)")
-    head(t1, ["Order", "Pantry", "Order lines to add", "Status"])
+    title_row(t1, f"{n_req} comment requests (orders due {start} – {end}) · {len(ready)} orders ready, {len(vague)} need an amount (yellow)")
+    comment = {r["order_no"]: r.get("comment_box", "") for r in load(args.data)["orders"]}
+    head(t1, ["Order", "Pantry", "Pantry's comment", "Order lines to add"])
     for key, lines in sorted(ready.items()):
-        t1.append([key[0], key[1], "\n".join(lines), "Ready"])
+        t1.append([key[0], key[1], comment.get(key[0], ""), "\n".join(lines)])
     for key, lines in sorted(vague.items()):
-        t1.append([key[0], key[1], "\n".join(lines), "Set quantity"])
+        t1.append([key[0], key[1], comment.get(key[0], ""), "\n".join(lines)])
         for c in t1[t1.max_row]:
             c.fill = yellow
-    finish(t1, [12, 9, 70, 14])
+    finish(t1, [12, 9, 40, 60])
 
     # Tab 2: pantries to warn before the truck
     t2 = wb.create_sheet("2. Contact today")
