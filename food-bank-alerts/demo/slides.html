@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morning Alert Check · video slides</title>
+<!--
+  Video slides for the 1:40 demo. Open in Chrome, press F for full screen (or Cmd+Ctrl+F).
+  Arrow keys / space = next slide. Edit TEAM_NAME below before recording.
+-->
+<style>
+  /* One unit --u = 1/100 of a 16:9 stage that always fits the window, so nothing overflows on any screen. */
+  :root { --ink:#14213d; --muted:#5c677d; --accent:#e85d04; --ok:#2a9d8f; --bg:#fbf8f3; --card:#ffffff; --line:#e6e0d6;
+          --u:min(1vw, 1.7778vh); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  .stage { position:relative; width:calc(100 * var(--u)); height:calc(56.25 * var(--u)); }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; padding:calc(4.5 * var(--u)) calc(7 * var(--u)) calc(3.2 * var(--u)); }
+  .slide.on { display:flex; }
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .kicker { font-size:calc(1.9 * var(--u)); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:calc(1.4 * var(--u)); }
+  h1 { font-size:calc(6.2 * var(--u)); line-height:1.04; font-weight:800; letter-spacing:-.02em; }
+  h1.md { font-size:calc(4.6 * var(--u)); }
+  h2 { font-size:calc(3.9 * var(--u)); line-height:1.1; font-weight:800; letter-spacing:-.01em; margin-bottom:calc(2.6 * var(--u)); }
+  .sub { font-size:calc(2.1 * var(--u)); color:var(--muted); margin-top:calc(2 * var(--u)); line-height:1.4; }
+  .row { display:flex; gap:calc(2 * var(--u)); align-items:stretch; }
+  .card { flex:1 1 0; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:calc(1.4 * var(--u)); padding:calc(2 * var(--u)) calc(1.9 * var(--u)); box-shadow:0 calc(.5 * var(--u)) calc(1.6 * var(--u)) rgba(20,33,61,.06); overflow-wrap:break-word; }
+  .card .label { font-size:calc(1.25 * var(--u)); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700; }
+  .card .big { font-size:calc(5.2 * var(--u)); font-weight:800; line-height:1.05; margin-top:calc(.8 * var(--u)); }
+  .card .big.md { font-size:calc(3 * var(--u)); }
+  .card .note { font-size:calc(1.5 * var(--u)); color:var(--muted); margin-top:calc(.8 * var(--u)); line-height:1.35; }
+  .accent { color:var(--accent); } .ok { color:var(--ok); }
+  .arrow { flex:0 0 auto; align-self:center; font-size:calc(2.6 * var(--u)); color:var(--muted); }
+  .flow { gap:calc(1.1 * var(--u)); }
+  .flow .card { padding:calc(1.6 * var(--u)) calc(1.4 * var(--u)); }
+  .flow .t { font-size:calc(1.85 * var(--u)); font-weight:800; line-height:1.15; margin-bottom:calc(.6 * var(--u)); }
+  .flow .d { font-size:calc(1.35 * var(--u)); color:var(--muted); line-height:1.4; }
+  .tag { display:inline-block; white-space:nowrap; font-size:calc(1.05 * var(--u)); font-weight:800; padding:calc(.3 * var(--u)) calc(.8 * var(--u)); border-radius:99px; margin-bottom:calc(1 * var(--u)); letter-spacing:.06em; text-transform:uppercase; }
+  .tag.py { background:#e9f5f3; color:var(--ok); } .tag.ai { background:#fdeee3; color:var(--accent); } .tag.hu { background:#eef0f6; color:var(--ink); }
+  .foot { flex:0 0 auto; display:flex; justify-content:space-between; gap:calc(2 * var(--u)); font-size:calc(1.2 * var(--u)); color:var(--muted); padding-top:calc(1.5 * var(--u)); }
+  .proof { margin-top:calc(2.6 * var(--u)); font-size:calc(1.9 * var(--u)); font-weight:700; }
+  .proof b { color:var(--ok); }
+  .hint { position:fixed; right:8px; bottom:6px; font-size:11px; color:#bbb; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1 · Who you are (0:00–0:10) -->
+<section class="slide on">
+  <div class="main">
+  <div class="kicker">Problem 3 · Partner ordering</div>
+  <h1>Before the Truck</h1>
+  <div class="sub">A morning alert check that warns pantries <b>before</b> the truck, not after.<br>For the Programs Facilitator at the Montgomery County Food Bank.</div>
+  </div>
+  <div class="foot"><span id="team">TEAM_NAME</span><span>Houston Claude Code Impact Lab · Dec 12, 2026</span></div>
+</section>
+
+<!-- 2 · The problem (0:10–0:30) -->
+<section class="slide">
+  <div class="main">
+  <div class="kicker">The problem</div>
+  <h2>Pantries find out at the truck.</h2>
+  <div class="row">
+    <div class="card"><div class="label">The portal</div><div class="big md">Not updated<br>in real time</div><div class="note">Pantries order against stock that may not be there.</div></div>
+    <div class="card"><div class="label">The comment box</div><div class="big md">Retyped<br>by hand</div><div class="note">Warehouse staff read each order and key in what pantries wrote.</div></div>
+    <div class="card"><div class="label">Flour · ordered vs on hand</div><div class="big">108 <span class="accent">/ 74</span></div><div class="note">cases, so someone gets cut</div></div>
+  </div>
+  <div class="sub">The Programs Facilitator hears about it afterward, on the phone.</div>
+  </div>
+  <div class="foot"><span>Sample data from MCFB · stock as of Dec 11, 6:30 AM</span><span></span></div>
+</section>
+
+<!-- 4 · How it works (1:15–1:30) -->
+<section class="slide">
+  <div class="main">
+  <div class="kicker">How it works</div>
+  <h2>Claude reads. Code counts. A person decides.</h2>
+  <div class="row flow">
+    <div class="card"><span class="tag hu">In</span><div class="t">4 exports</div><div class="d">Orders, order lines, portal food list, warehouse pallet list. Files staff already pull.</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag ai">Claude</span><div class="t">Every word</div><div class="d">Reads English &amp; Spanish comments. Drafts the emails.</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag py">Python</span><div class="t">Every number</div><div class="d">Cases from gallons, stock, frozen totals across a pantry's week. Checks every number Claude writes.</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag hu">Out</span><div class="t">Two sheets</div><div class="d"><b>Warehouse:</b> lines to add or remove.<br><b>Facilitator:</b> pantries to contact, emails drafted.</div></div>
+  </div>
+  <div class="proof">Tested on 62 lines staff keyed by hand: <b>62 / 62 items</b> · <b>35 / 35 case counts</b></div>
+  </div>
+</section>
+
+<!-- 5 · What's next (1:30–1:40) -->
+<section class="slide">
+  <div class="main">
+  <div class="kicker">What's next</div>
+  <h1 class="md">It runs itself, every morning.</h1>
+  <div class="row flow" style="margin-top:calc(3 * var(--u))">
+    <div class="card"><span class="tag hu">6:00 AM</span><div class="t">Exports land</div><div class="d">Primarius exports, scheduled to email or a shared folder.</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag py">Scheduled job</span><div class="t">Runs the check</div><div class="d">Same Skill, same rules. No one has to remember.</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag ai">Claude Duet</span><div class="t">Brings the list</div><div class="d">Warehouse sheet and drafted emails, waiting for the Facilitator.</div></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag hu">Person</span><div class="t">Still approves</div><div class="d">Every email, every line.</div></div>
+  </div>
+  </div>
+  <div class="foot"><span>Owner: Programs Facilitator</span><span id="team2">TEAM_NAME</span></div>
+</section>
+
+</div>
+<div class="hint">← → to move · F for full screen</div>
+<script>
+  // Set your team name here before recording.
+  const TEAM_NAME = "Before the Truck · Mary Bittar, George Bittar, Matthew Klayme";
+  document.getElementById('team').textContent = 'Mary Bittar · George Bittar · Matthew Klayme';
+  document.getElementById('team2').textContent = TEAM_NAME;
+  const s=[...document.querySelectorAll('.slide')]; let i=0;
+  const show=n=>{ s[i].classList.remove('on'); i=Math.max(0,Math.min(s.length-1,n)); s[i].classList.add('on'); };
+  const q=+new URLSearchParams(location.search).get('s'); if(q){ show(q-1); document.querySelector('.hint').style.display='none'; }
+  addEventListener('keydown',e=>{
+    if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)) show(i+1);
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)) show(i-1);
+    if(e.key==='f'||e.key==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+    if(e.key==='h'||e.key==='H'){ document.querySelector('.hint').style.display='none'; }
+  });
+</script>
+</body>
+</html>
