@@ -4,7 +4,7 @@ Talk track for `demo/slides.html` (4 slides, about 2 minutes).
 
 ### Slide 1: Before the Truck
 
-Pantry P-009 wrote, “Freezer is full this week.” There was no frozen food on that order. But four other orders had 38 frozen cases on the way. The pantry hadn’t asked to cancel them. So Claude leaves the orders alone and drafts an email asking whether to hold those cases. That’s how Before the Truck helps the Programs Facilitator at Montgomery County Food Bank reach pantries two days before delivery.
+This is Before the Truck. It's a morning alert check for the Programs Facilitator at the Montgomery County Food Bank. Its job is simple: warn pantries about changes to their orders two days before the truck arrives, not after.
 
 ### Slide 2: The problem
 
@@ -12,7 +12,7 @@ Sometimes a pantry finds out it’s short on flour as the truck unloads. The Fac
 
 ### Slide 3: How it works
 
-We use four files staff already pull to check each pantry’s orders together for the whole week. Claude reads comments in English and Spanish. Python totals the cases, checks stock, and verifies every number Claude writes. On the warehouse sheet, the three cases of oats are marked for removal from the order that actually has them. The Facilitator’s sheet includes the draft email about the freezer. In testing, we matched all 62 items and all 35 case counts staff entered by hand.
+We use four files staff already pull to check each pantry’s orders together for the whole week. Claude reads comments in English and Spanish. Python totals the cases, checks stock, and verifies every number Claude writes. On the warehouse sheet, the three cases of oats are marked for removal from the order that actually has them. The Facilitator’s sheet flags P-009, which wrote “freezer is full” while 38 frozen cases are still coming. Claude doesn’t remove the food. It drafts an email asking the pantry what to do. In testing, we matched all 62 items and all 35 case counts staff entered by hand.
 
 ### Slide 4: What’s next
 
@@ -20,7 +20,7 @@ Next, we’ll schedule Primarius to send those four files at six every morning. 
 
 The warning should arrive before the truck.
 
-**Total word count: 310**
+
 
 ### Delivery notes
 
