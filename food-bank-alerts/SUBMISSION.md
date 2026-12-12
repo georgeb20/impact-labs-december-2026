@@ -21,6 +21,6 @@ Claude reads the comments in English and Spanish and writes the emails. Python d
 
 ## What's real and what's faked
 
-**Real:** It runs end to end as an uploaded Skill in the Claude app, on the sample exports. Python does the stock math, and code checks every number in every email. On past orders it matched what staff keyed by hand: 62 of 62 items and 35 of 35 case counts.
+**Real:** Ran end to end as an uploaded Skill in the Claude app.
 
 **Faked:** The data. Everything runs on the event's invented sample exports.
